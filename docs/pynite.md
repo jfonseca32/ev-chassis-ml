@@ -64,5 +64,8 @@ Check section orientation when adding cross-members or inclined rails.
    for example `model.nodes["tip"].DZ["vertical"]` for vertical displacement
    and `model.nodes["root"].RxnFZ["vertical"]` for the vertical support reaction.
 
+The [cantilever benchmark](../tests/verification/test_cantilever.py) checks
+both bending directions against analytical deflections and support reactions.
+
 Further reference: [PyNite model API](https://pynite.readthedocs.io/en/stable/FEModel3D.html)
 and [member axes and rotation](https://pynite.readthedocs.io/en/stable/member.html).

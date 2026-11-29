@@ -1,8 +1,17 @@
+"""Verify a PyNite cantilever model against an analytical beam solution."""
+
 import pytest
 from Pynite import FEModel3D
 
+from chassis.sections import RectangularTube
+
 
 def test_cantilever_tip_loads() -> None:
+    """Check tip deflection and root reactions for loads along global Y and Z.
+
+    Compare PyNite's deflections with the analytical cantilever solution.
+    Check the signed root forces and moments against static equilibrium in the global FLU frame.
+    """
     # SI units: m, N, Pa.
     # Hollow rectangular beam. Runs along global X.
     length = 2.0  # Along X
@@ -14,21 +23,8 @@ def test_cantilever_tip_loads() -> None:
     thickness = 0.004
     load = -1_000.0
 
-    inner_width = width - 2 * thickness
-    inner_height = height - 2 * thickness
-    area = width * height - inner_width * inner_height
-    iy = (width * height**3 - inner_width * inner_height**3) / 12
-    iz = (height * width**3 - inner_height * inner_width**3) / 12
-
-    # Thin walled torsion constant, required by PyNite's section API.
-    median_width = width - thickness
-    median_height = height - thickness
-    torsion_constant = (
-        2
-        * thickness
-        * (median_width * median_height) ** 2
-        / (median_width + median_height)
-    )
+    tube = RectangularTube(width_m=width, height_m=height, thickness_m=thickness)
+    section = tube.properties
 
     model = FEModel3D()
     model.add_node(name="root", X=0, Y=0, Z=0)
@@ -40,7 +36,13 @@ def test_cantilever_tip_loads() -> None:
         nu=poisson_ratio,
         rho=7_850,
     )
-    model.add_section(name="tube", A=area, Iy=iy, Iz=iz, J=torsion_constant)
+    model.add_section(
+        name="tube",
+        A=section.area_m2,
+        Iy=section.iy_m4,
+        Iz=section.iz_m4,
+        J=section.j_m4,
+    )
     model.add_member(
         name="beam",
         i_node="root",
@@ -66,8 +68,12 @@ def test_cantilever_tip_loads() -> None:
 
     root = model.nodes["root"]
     tip = model.nodes["tip"]
-    expected_dz = load * length**3 / (3 * youngs_modulus * iy)
-    expected_dy = load * length**3 / (3 * youngs_modulus * iz)
+
+    # Independent reference inertias from summing the four wall rectangles
+    reference_iy_m4 = 1.6256853333333333e-6
+    reference_iz_m4 = 7.220053333333333e-7
+    expected_dz = load * length**3 / (3 * youngs_modulus * reference_iy_m4)
+    expected_dy = load * length**3 / (3 * youngs_modulus * reference_iz_m4)
 
     assert tip.DZ["vertical"] == pytest.approx(expected_dz, rel=1e-8)
     assert root.RxnFZ["vertical"] == pytest.approx(-load)
