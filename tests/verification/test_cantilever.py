@@ -3,6 +3,7 @@
 import pytest
 from Pynite import FEModel3D
 
+from chassis.materials import REFERENCE_STEEL
 from chassis.sections import RectangularTube
 
 
@@ -15,9 +16,6 @@ def test_cantilever_tip_loads() -> None:
     # SI units: m, N, Pa.
     # Hollow rectangular beam. Runs along global X.
     length = 2.0  # Along X
-    youngs_modulus = 200e9
-    poisson_ratio = 0.30
-    shear_modulus = youngs_modulus / (2 * (1 + poisson_ratio))
     width = 0.060  # Along Y
     height = 0.100  # Along Z
     thickness = 0.004
@@ -30,11 +28,11 @@ def test_cantilever_tip_loads() -> None:
     model.add_node(name="root", X=0, Y=0, Z=0)
     model.add_node(name="tip", X=length, Y=0, Z=0)
     model.add_material(
-        name="steel",
-        E=youngs_modulus,
-        G=shear_modulus,
-        nu=poisson_ratio,
-        rho=7_850,
+        name=REFERENCE_STEEL.name,
+        E=REFERENCE_STEEL.youngs_modulus_pa,
+        G=REFERENCE_STEEL.shear_modulus_pa,
+        nu=REFERENCE_STEEL.poissons_ratio,
+        rho=REFERENCE_STEEL.density_kg_m3,
     )
     model.add_section(
         name="tube",
@@ -47,7 +45,7 @@ def test_cantilever_tip_loads() -> None:
         name="beam",
         i_node="root",
         j_node="tip",
-        material_name="steel",
+        material_name=REFERENCE_STEEL.name,
         section_name="tube",
     )
     model.def_support(
@@ -72,8 +70,9 @@ def test_cantilever_tip_loads() -> None:
     # Independent reference inertias from summing the four wall rectangles
     reference_iy_m4 = 1.6256853333333333e-6
     reference_iz_m4 = 7.220053333333333e-7
-    expected_dz = load * length**3 / (3 * youngs_modulus * reference_iy_m4)
-    expected_dy = load * length**3 / (3 * youngs_modulus * reference_iz_m4)
+    reference_modulus_pa = 200e9
+    expected_dz = load * length**3 / (3 * reference_modulus_pa * reference_iy_m4)
+    expected_dy = load * length**3 / (3 * reference_modulus_pa * reference_iz_m4)
 
     assert tip.DZ["vertical"] == pytest.approx(expected_dz, rel=1e-8)
     assert root.RxnFZ["vertical"] == pytest.approx(-load)
