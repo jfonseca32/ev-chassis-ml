@@ -1,6 +1,7 @@
 """Cross-section properties for chassis beam members."""
 
 from dataclasses import dataclass, field
+from math import pi
 from typing import Protocol
 
 from chassis._validation import require_positive_finite
@@ -48,6 +49,10 @@ class SectionProperties:
             j_m4=self.j_m4,
         )
 
+
+########################################
+######### Cross-section types for beam members
+########################################
 
 class BeamSection(Protocol):
     """Describe a cross-section that provides properties for beam analysis."""
@@ -136,3 +141,51 @@ class RectangularTube:
         )
 
         object.__setattr__(self, "properties", properties)
+
+
+@dataclass(frozen=True, kw_only=True)
+class CircularTube:
+    """Define a uniform, hollow circular beam cross-section.
+
+    Parameters
+    ----------
+    outer_diameter_m : float
+        Outside diameter in meters.
+    thickness_m : float
+        Radial wall thickness in meters.
+
+    Attributes
+    ----------
+    properties : SectionProperties
+        Annular area, equal bending inertias, and exact Saint-Venant
+        torsion constant in SI units.
+
+    Raises
+    ------
+    ValueError
+        If the dimensions are nonfinite, nonpositive, or leave no opening.
+    """
+
+    outer_diameter_m: float
+    thickness_m: float
+    properties: SectionProperties = field(init=False)
+
+    def __post_init__(self) -> None:
+        """Validate the tube and calculate its annular properties."""
+        diameter = self.outer_diameter_m
+        thickness = self.thickness_m
+        require_positive_finite(outer_diameter_m=diameter, thickness_m=thickness)
+        if 2 * thickness >= diameter:
+            raise ValueError("wall thickness must leave a hollow interior")
+        inner = diameter - 2 * thickness
+        inertia = pi * (diameter**4 - inner**4) / 64
+        object.__setattr__(
+            self,
+            "properties",
+            SectionProperties(
+                area_m2=pi * (diameter**2 - inner**2) / 4,
+                iy_m4=inertia,
+                iz_m4=inertia,
+                j_m4=2 * inertia,
+            ),
+        )

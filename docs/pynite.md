@@ -1,6 +1,56 @@
 # PyNite model notes
 
-The project uses the `FEModel3D` class from `Pynite`.
+The project uses the `FEModel3D` class from `Pynite`. Use the typed
+`chassis.solvers.solve_linear` adapter to analyze a `BeamModel`. The adapter
+converts member section orientations to PyNite roll angles and returns
+results keyed by the original node and member IDs.
+
+```python
+from chassis.geometry import build_ladder, reference_ladder_geometry
+from chassis.loads import FIXED_DOFS, LoadCase, NodalLoad, StaticAnalysis, Support
+from chassis.materials import REFERENCE_STEEL
+from chassis.solvers import solve_linear
+
+frame = build_ladder(geometry=reference_ladder_geometry(), material=REFERENCE_STEEL)
+analysis = StaticAnalysis(
+    supports=(
+        Support(node_id="rear_left", restrained=FIXED_DOFS),
+        Support(node_id="rear_right", restrained=FIXED_DOFS),
+    ),
+    cases=(
+        LoadCase(
+            name="demo",
+            loads=(NodalLoad(node_id="front_left", force_n=(0, 0, -1_000)),),
+        ),
+    ),
+)
+result = solve_linear(model=frame, analysis=analysis)
+case = result.cases["demo"]
+print(case.nodes["front_left"].displacement_m)
+```
+
+This example uses an illustrative clamped support setup. Define separate
+analyses when support conditions differ.
+Each case contains the loads to apply together. An analysis can solve
+multiple independent cases with the same supports, returning results by
+case name.
+Look up nodal results with `case.nodes[node_id]` and the tuple of force
+samples along a member with `case.members[member_id]`. Each sample's
+`distance_from_start_m` is measured along that member's local x axis.
+`NodalLoad` targets a node directly. Member point and line loads target
+members, with global load components and distances measured along local x from the member start.
+Set `LoadCase.gravity_m_s2` to include modeled member weight downward.
+If explicit loads already account for that weight, set
+`loads_include_member_weight=True` so an analysis cannot count it twice.
+
+Member forces are sampled in local axes at evenly spaced positions and
+at active member load boundaries. Increasing `force_samples_per_member`
+improves resolution. The values use PyNite's signs and are discrete samples,
+so a sampled maximum can undershoot an interior peak.
+
+If a solve fails, `SolverError` (or its subclass `UnstableModelError`)
+includes the original error and any diagnostics PyNite printed. The raw
+diagnostic text is also available as `error.solver_output`.
 
 ## Coordinate frame and units
 
@@ -56,16 +106,18 @@ Check section orientation when adding cross-members or inclined rails.
 2. Add each nodal force or moment with
    `add_node_load(node_name=..., direction=..., P=..., case=...)`.
    The directions `FX`, `FY`, `FZ`, `MX`, `MY`, and `MZ` are global.
-3. Define named combinations with `add_load_combo(name=..., factors=...)`.
-   For example, the combination `vertical` uses `{"vertical_load": 1.0}`.
-   Combinations share a model’s supports. Use separate models for chassis
-   load cases that require different supports.
-4. Run `model.analyze_linear()`. Read results by **combination name**,
+   `P` is PyNite's keyword for the signed component value in N or N·m.
+3. Register each case internally with `add_load_combo(name=..., factors=...)`.
+   The adapter registers each case with its own name and a factor of 1.0.
+4. Run `model.analyze_linear()`. Read results by **case name**,
    for example `model.nodes["tip"].DZ["vertical"]` for vertical displacement
    and `model.nodes["root"].RxnFZ["vertical"]` for the vertical support reaction.
 
 The [cantilever benchmark](../tests/verification/test_cantilever.py) checks
 both bending directions against analytical deflections and support reactions.
+The [linear adapter benchmarks](../tests/verification/test_linear_beams.py)
+also verify axial loading, section roll, circular-tube torsion, simply
+supported bending, independent load cases, and the instability error.
 
 Further reference: [PyNite model API](https://pynite.readthedocs.io/en/stable/FEModel3D.html)
 and [member axes and rotation](https://pynite.readthedocs.io/en/stable/member.html).
