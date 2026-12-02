@@ -1,6 +1,7 @@
 """Cross-section properties for chassis beam members."""
 
 from dataclasses import dataclass, field
+from typing import Protocol
 
 from chassis._validation import require_positive_finite
 
@@ -46,6 +47,21 @@ class SectionProperties:
             iz_m4=self.iz_m4,
             j_m4=self.j_m4,
         )
+
+
+class BeamSection(Protocol):
+    """Describe a cross-section that provides properties for beam analysis."""
+
+    @property
+    def properties(self) -> SectionProperties:
+        """Return the section properties about the member's local axes.
+
+        Returns
+        -------
+        SectionProperties
+            Area, bending inertias, and torsion constant in SI units.
+        """
+        ...
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -118,5 +134,5 @@ class RectangularTube:
             iz_m4=(height_m * width_m**3 - inner_height * inner_width**3) / 12,
             j_m4=4 * median_area**2 * thickness_m / median_perimeter,
         )
-        
+
         object.__setattr__(self, "properties", properties)
