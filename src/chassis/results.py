@@ -2,7 +2,9 @@
 
 from dataclasses import dataclass
 
-from chassis.model import Vector3
+from chassis.loads import LoadCase
+from chassis.model import BeamModel, Vector3
+from chassis.simulation import Simulation
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -57,22 +59,30 @@ class CaseResult:
 
     Attributes
     ----------
+    model : BeamModel
+        Geometry, sections, and materials shared with the linear result.
+    load_case : LoadCase
+        Applied loads for this solved case.
     nodes : dict of str to NodeResult
         Global nodal results keyed by node ID.
     members : dict of str to tuple of MemberSample
         Samples keyed by member ID, ordered by distance from the member start.
     """
 
+    model: BeamModel
+    load_case: LoadCase
     nodes: dict[str, NodeResult]
     members: dict[str, tuple[MemberSample, ...]]
 
 
 @dataclass(frozen=True, kw_only=True)
 class LinearResult:
-    """Report all requested cases from one linear static analysis.
+    """Record the inputs and solved cases from one linear static analysis.
 
     Attributes
     ----------
+    simulation : Simulation
+        Original model, supports, load cases, and output sampling setting.
     cases : dict of str to CaseResult
         Results keyed by load case name.
     solver_version : str
@@ -81,6 +91,7 @@ class LinearResult:
         Wall time in seconds for validation, assembly, solve, and extraction.
     """
 
+    simulation: Simulation
     cases: dict[str, CaseResult]
     solver_version: str
     elapsed_s: float

@@ -7,7 +7,6 @@ from chassis.loads import (
     MemberLineLoad,
     MemberPointLoad,
     NodalLoad,
-    StaticAnalysis,
     Support,
 )
 
@@ -76,15 +75,3 @@ class TestLoadCase:
         """Reject applying gravity with loads already including member weight."""
         with pytest.raises(ValueError, match="counts member self-weight twice"):
             LoadCase(name="dead", gravity_m_s2=9.81, loads_include_member_weight=True)
-
-
-class TestStaticAnalysis:
-    """Check validation of independent cases under shared supports."""
-
-    def test_rejects_duplicate_case_names(self) -> None:
-        """Reject names that would overwrite a result."""
-        with pytest.raises(ValueError, match="unique case names"):
-            StaticAnalysis(
-                supports=(),
-                cases=(LoadCase(name="service"), LoadCase(name="service")),
-            )

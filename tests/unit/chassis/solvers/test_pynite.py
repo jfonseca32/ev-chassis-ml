@@ -5,10 +5,11 @@ import sys
 import pytest
 from Pynite import FEModel3D
 
-from chassis.geometry import build_ladder, reference_ladder_geometry
-from chassis.loads import LoadCase, StaticAnalysis
-from chassis.materials import REFERENCE_STEEL
+from chassis.geometry import build_ladder
+from chassis.loads import LoadCase
+from chassis.simulation import Simulation
 from chassis.solvers import SolverError, UnstableModelError, solve_linear
+from studies import REFERENCE_STEEL, reference_ladder_geometry
 
 
 @pytest.mark.parametrize(
@@ -52,10 +53,10 @@ def test_solver_errors_retain_printed_diagnostics(
 
     monkeypatch.setattr(FEModel3D, "analyze_linear", fail)
     model = build_ladder(geometry=reference_ladder_geometry(), material=REFERENCE_STEEL)
-    analysis = StaticAnalysis(supports=(), cases=(LoadCase(name="service"),))
+    simulation = Simulation(model=model, supports=(), cases=(LoadCase(name="service"),))
 
     with pytest.raises(error_type) as captured:
-        solve_linear(model=model, analysis=analysis)
+        solve_linear(simulation)
 
     error = captured.value
     assert type(error) is error_type

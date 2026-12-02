@@ -4,7 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from chassis.materials import REFERENCE_STEEL, Material
+from chassis.materials import Material
+from studies import REFERENCE_STEEL
 
 
 class TestMaterial:
@@ -23,6 +24,18 @@ class TestMaterial:
         assert material.shear_modulus_pa == pytest.approx(84e9)
         assert material.yield_strength_pa == 250e6
 
+    def test_accepts_an_explicit_shear_modulus(self) -> None:
+        """Store the supplied modulus even when E and nu give another value."""
+        material = Material(
+            name="Steel with measured shear modulus",
+            youngs_modulus_pa=210e9,
+            poissons_ratio=0.25,
+            density_kg_m3=7_850,
+            shear_modulus_pa=80e9,
+        )
+
+        assert material.shear_modulus_pa == 80e9
+
     @pytest.mark.parametrize(
         ("name", "value"),
         [
@@ -34,6 +47,8 @@ class TestMaterial:
             ("poissons_ratio", 0.5),
             ("poissons_ratio", float("nan")),
             ("yield_strength_pa", 0.0),
+            ("shear_modulus_pa", 0.0),
+            ("shear_modulus_pa", float("inf")),
         ],
     )
     def test_rejects_invalid_fields(self, name: str, value: float | str) -> None:

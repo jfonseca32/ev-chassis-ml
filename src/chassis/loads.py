@@ -27,14 +27,17 @@ _ZERO: Vector3 = (
 
 @dataclass(frozen=True, kw_only=True)
 class Support:
-    """Restrain one or more global degrees of freedom at a node.
+    """Hold selected motion components of one node at zero.
 
     Parameters
     ----------
     node_id : str
         Target node's ID in the beam model.
     restrained : tuple of DegreeOfFreedom
-        Global translation or rotation components held at zero.
+        Components held at zero in global FLU coordinates. ``DX``, ``DY``,
+        and ``DZ`` restrain translation along forward, left, and up.
+        ``RX``, ``RY``, and ``RZ`` restrain rotation about those same axes.
+        Components omitted from this tuple are free at this support.
 
     Raises
     ------
@@ -42,12 +45,19 @@ class Support:
         If the node ID is blank or the restraint list is empty, duplicated,
         or contains an unknown component.
 
-    Notes
-    -----
-    - The class uses node_id instead of a Node instance in order to make sweeping chassis changes easier. E.g. if sweeping number of beams, but applying the same support to rear left node,
-    name the node "rear_left" on all models.
-    - The restraints are applied in the linear static analysis, and the solver will enforce these constraints when assembling the global stiffness matrix and solving for displacements.
-    - The class does not perform any checks on the physical feasibility of the restraints (e.g., whether they would lead to a statically indeterminate structure).
+    Examples
+    --------
+    A vertical support holds only the node's vertical displacement at zero.
+
+    >>> support = Support(node_id="rear_left", restrained=("DZ",))
+    >>> support.restrained
+    ('DZ',)
+
+    A clamp fixes all three translations and all three rotations.
+
+    >>> clamp = Support(node_id="rear_left", restrained=FIXED_DOFS)
+    >>> len(clamp.restrained)
+    6
     """
 
     node_id: str
@@ -265,40 +275,6 @@ class LoadCase:
             raise ValueError("load case counts member self-weight twice")
 
         object.__setattr__(self, "loads", tuple(self.loads))
-
-
-@dataclass(frozen=True, kw_only=True)
-class StaticAnalysis:
-    """Analyze independent load cases under a shared support set.
-
-    Parameters
-    ----------
-    supports : tuple of Support
-        Restrictions that apply to every case in this analysis.
-    cases : tuple of LoadCase
-        At least one named load case. Each case is solved as specified and
-        returned under its own name.
-
-    Raises
-    ------
-    ValueError
-        If no cases are provided, case names repeat, or a node has more
-        than one support definition.
-    """
-
-    supports: tuple[Support, ...]
-    cases: tuple[LoadCase, ...]
-
-    def __post_init__(self) -> None:
-        """Validate unique case names and one support per node."""
-        supports = tuple(self.supports)
-        cases = tuple(self.cases)
-        if not cases or len({case.name for case in cases}) != len(cases):
-            raise ValueError("analysis needs at least one case and unique case names")
-        if len({support.node_id for support in supports}) != len(supports):
-            raise ValueError("specify one support per node")
-        object.__setattr__(self, "supports", supports)
-        object.__setattr__(self, "cases", cases)
 
 
 def _finite_vector(*, value: Vector3, field: str) -> Vector3:

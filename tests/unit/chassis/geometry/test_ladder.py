@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from chassis.geometry import RailStation, build_ladder, reference_ladder_geometry
-from chassis.materials import REFERENCE_STEEL
+from chassis.geometry import RailStation, build_ladder
+from studies import REFERENCE_STEEL, reference_ladder_geometry
 
 
 class TestRailStation:
