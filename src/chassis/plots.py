@@ -2,10 +2,10 @@
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+from typing import Literal
 
 from matplotlib.axes import Axes
 
-from chassis.metrics import BendingMomentAxis
 from chassis.results import CaseResult, LinearResult, MemberSample
 
 
@@ -76,7 +76,7 @@ class PlotMemberMoment(XYPlotter):
         *,
         result: CaseResult,
         member_id: str,
-        component: BendingMomentAxis,
+        component: Literal["My", "Mz"],
         peak: MemberSample,
     ) -> None:
         """Prepare the curve and store the supplied annotation coordinates.

@@ -10,10 +10,12 @@ uv run python -m studies.dataset_baseline
 
 The paper reproduction runs the published regional bending loads and the
 paper's fixed-force torsion case. The dataset baseline reuses bending and
-uses the fixed-torque torsion fixture to produce a one-row ML table. Bending
-and torsion each have a `Simulation` because they use different supports.
-`solve_linear(simulation)` returns the original simulation and all solved
-cases. Metrics and plots use those results directly.
+uses the fixed-torque torsion fixture. Both terminal runners enable the
+solver's completion log, which reports the cases, model size, and elapsed
+time. Bending and torsion each have a `Simulation` because they use different
+supports. In a notebook, call `solve_linear(simulation)` with the same study
+definitions to keep the full `LinearResult` in memory for inspection,
+metrics, and plots.
 
 This notebook example plots the local bending moment of one rail member
 and labels the sample with the largest absolute moment.
@@ -164,9 +166,7 @@ for name, width_m, height_m, thickness_m, youngs_modulus_pa in variants:
 ```
 
 
-## Dataset export
+## Dataset generation
 
-`DatasetRow.from_results` reads the model and metrics from the solved
-bending and fixed-torque results. `to_dataframe` creates one row per design
-for notebook analysis and training. Inputs and targets use explicit SI
-column names.
+The dataset-generation step will repeat the baseline workflow across many
+designs and convert the solved results into a training table.

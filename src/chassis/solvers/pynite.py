@@ -3,6 +3,7 @@
 from contextlib import redirect_stderr, redirect_stdout
 from importlib.metadata import version
 from io import StringIO
+from logging import getLogger
 from math import atan2, degrees, hypot, isfinite
 from time import perf_counter
 
@@ -24,6 +25,7 @@ from chassis.simulation import Simulation
 # PyNite direction codes for global force and moment components
 _FORCES = ("FX", "FY", "FZ")
 _MOMENTS = ("MX", "MY", "MZ")
+_LOGGER = getLogger(__name__)
 
 
 class SolverError(RuntimeError):
@@ -81,6 +83,7 @@ def solve_linear(simulation: Simulation) -> LinearResult:
     -----
     PyNite prints its diagnostics. Capturing them temporarily redirects
     process-wide streams. Use separate processes for concurrent solves.
+    Successful solves emit a completion message at the INFO log level.
     """
     model = simulation.model
     started = perf_counter()  # Time the solver and result extraction for reporting
@@ -157,12 +160,20 @@ def solve_linear(simulation: Simulation) -> LinearResult:
                 solver_output=output.getvalue(),
             ) from error
 
-    return LinearResult(
+    result = LinearResult(
         simulation=simulation,
         cases=results,
         solver_version=version("PyNiteFEA"),
         elapsed_s=perf_counter() - started,
     )
+    _LOGGER.info(
+        "Solved %s in %.3f s (%d nodes, %d members)",
+        ", ".join(results),
+        result.elapsed_s,
+        len(model.nodes),
+        len(model.members),
+    )
+    return result
 
 
 def _build_model(model: BeamModel) -> FEModel3D:
