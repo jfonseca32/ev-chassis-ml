@@ -118,5 +118,5 @@ class RectangularTube:
             iz_m4=(height_m * width_m**3 - inner_height * inner_width**3) / 12,
             j_m4=4 * median_area**2 * thickness_m / median_perimeter,
         )
-        
+
         object.__setattr__(self, "properties", properties)

@@ -41,14 +41,16 @@ class Material:
         """Validate the material inputs and derived shear modulus."""
         if not self.name.strip():
             raise ValueError("name must not be blank")
-        
+
         require_positive_finite(
             youngs_modulus_pa=self.youngs_modulus_pa,
             density_kg_m3=self.density_kg_m3,
             shear_modulus_pa=self.shear_modulus_pa,
-            yield_strength_pa=self.yield_strength_pa if self.yield_strength_pa is not None else 1.0,  # Dummy for validation
+            yield_strength_pa=self.yield_strength_pa
+            if self.yield_strength_pa is not None
+            else 1.0,  # Dummy for validation
         )
-        
+
         if not isfinite(self.poissons_ratio) or not -1.0 < self.poissons_ratio < 0.5:
             raise ValueError("poissons_ratio must be finite and between -1 and 0.5")
 
