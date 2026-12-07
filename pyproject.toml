@@ -3,7 +3,10 @@ name = "ev-chassis-ml"
 version = "0.1.0"
 description = "Beam FEA and machine learning surrogates for an EV ladder-frame chassis."
 requires-python = ">=3.12,<3.13"
-dependencies = ["PyNiteFEA"]
+dependencies = [
+    "pint>=0.26.2",
+    "PyNiteFEA",
+]
 
 [dependency-groups]
 dev = [

@@ -20,7 +20,7 @@ uv sync --locked
 ```bash
 uv run ruff check .
 uv run ruff format --check .
-uv run basedpyright src
+uv run basedpyright --pythonpath .venv/bin/python
 uv run pytest -q
 ```
 

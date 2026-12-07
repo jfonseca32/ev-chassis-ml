@@ -1,7 +1,8 @@
 """Cross-section properties for chassis beam members."""
 
 from dataclasses import dataclass, field
-from math import isfinite
+
+from chassis._validation import require_positive_finite
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -39,7 +40,7 @@ class SectionProperties:
         ValueError
             If any section property is nonfinite or not strictly positive.
         """
-        _require_positive_finite(
+        require_positive_finite(
             area_m2=self.area_m2,
             iy_m4=self.iy_m4,
             iz_m4=self.iz_m4,
@@ -96,9 +97,11 @@ class RectangularTube:
             ``2 * thickness_m >= min(width_m, height_m)``.
         """
         width_m, height_m, thickness_m = self.width_m, self.height_m, self.thickness_m
-        _require_positive_finite(
+
+        require_positive_finite(
             width_m=width_m, height_m=height_m, thickness_m=thickness_m
         )
+
         if 2 * thickness_m >= min(width_m, height_m):
             raise ValueError("wall thickness must leave a hollow interior")
 
@@ -115,22 +118,5 @@ class RectangularTube:
             iz_m4=(height_m * width_m**3 - inner_height * inner_width**3) / 12,
             j_m4=4 * median_area**2 * thickness_m / median_perimeter,
         )
+
         object.__setattr__(self, "properties", properties)
-
-
-def _require_positive_finite(**values: float) -> None:
-    """Validate named physical values.
-
-    Parameters
-    ----------
-    **values : float
-        Values keyed by the field name to show in errors.
-
-    Raises
-    ------
-    ValueError
-        If a value is nonfinite or not strictly positive.
-    """
-    for name, value in values.items():
-        if not isfinite(value) or value <= 0:
-            raise ValueError(f"{name} must be finite and positive")
