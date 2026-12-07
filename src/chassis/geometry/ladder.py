@@ -9,7 +9,9 @@ from chassis.materials import Material
 from chassis.model import BeamMember, BeamModel, Node
 from chassis.sections import RectangularTube
 
-type BraceSpan = tuple[float, float]  # (right_x_m, left_x_m) stations of a diagonal brace
+type BraceSpan = tuple[
+    float, float
+]  # (right_x_m, left_x_m) stations of a diagonal brace
 
 
 @dataclass(frozen=True, kw_only=True)
