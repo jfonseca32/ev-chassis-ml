@@ -13,6 +13,18 @@ dist/
 
 # Local data and generated results
 /data/raw/
-/data/processed/
-/data/generated/
+/data/processed/*
+!/data/processed/materials.csv
+!/data/processed/materials.rejected.csv
+!/data/processed/materials.manifest.json
+/data/generated/*
+!/data/generated/ev_ladder_frame_bending_torsion_v1/
+/data/generated/ev_ladder_frame_bending_torsion_v1/*
+!/data/generated/ev_ladder_frame_bending_torsion_v1/bending.csv
+!/data/generated/ev_ladder_frame_bending_torsion_v1/torsion.csv
+!/data/generated/ev_ladder_frame_bending_torsion_v1/failures.csv
+!/data/generated/ev_ladder_frame_bending_torsion_v1/manifest.json
+!/data/generated/paper_comparison/
+/data/generated/paper_comparison/*
+!/data/generated/paper_comparison/results.csv
 /artifacts/

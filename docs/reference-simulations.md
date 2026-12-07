@@ -1,21 +1,18 @@
 # Reference bending and torsion simulations
 
-Both studies share the [reference ladder geometry and material](../studies/reference_ladder.py).
-Run them from the repository root.
+The paper comparison and dataset sweep share the reference ladder geometry
+and load fixtures. The paper command solves bending and fixed-force torsion
+and saves one row per case in `data/generated/paper_comparison/results.csv`.
 
 ```bash
-uv run python -m studies.paper_reproduction
-uv run python -m studies.dataset_baseline
+uv run python -m studies.paper_comparison --table-7-variants
 ```
 
-The paper reproduction runs the published regional bending loads and the
-paper's fixed-force torsion case. The dataset baseline reuses bending and
-uses the fixed-torque torsion fixture. Both terminal runners enable the
-solver's completion log, which reports the cases, model size, and elapsed
-time. Bending and torsion each have a `Simulation` because they use different
-supports. In a notebook, call `solve_linear(simulation)` with the same study
-definitions to keep the full `LinearResult` in memory for inspection,
-metrics, and plots.
+Without the flag, the output contains two rows for nominal steel. The flag
+adds the two Table 7 rail variants in torsion, with the reported masses
+alongside the modeled values. Use `--output` to choose another CSV or
+Parquet path. Bending and torsion use different support sets, so they have
+separate `Simulation` objects. Both can use the same `BeamModel`.
 
 This notebook example plots the local bending moment of one rail member
 and labels the sample with the largest absolute moment.
@@ -23,14 +20,21 @@ and labels the sample with the largest absolute moment.
 ```python
 from matplotlib import pyplot as plt
 
-from chassis.geometry import build_ladder
-from chassis.metrics import PeakMoment, PeakVerticalDeflection
-from chassis.plots import PlotMemberMoment
+from chassis.models.geometry import build_ladder
+from chassis.models.materials import Material
+from chassis.analysis.metrics import PeakMoment, PeakVerticalDeflection
+from chassis.analysis.plots import PlotMemberMoment
 from chassis.solvers import solve_linear
-from studies import REFERENCE_STEEL, reference_ladder_geometry
-from studies.paper_reproduction import bending_simulation
+from studies import reference_ladder_geometry
+from studies._fixtures import bending_simulation
 
-model = build_ladder(geometry=reference_ladder_geometry(), material=REFERENCE_STEEL)
+material = Material(
+    name="Nominal steel",
+    youngs_modulus_pa=200e9,
+    poissons_ratio=0.30,
+    density_kg_m3=7_850.0,
+)
+model = build_ladder(geometry=reference_ladder_geometry(), material=material)
 result = solve_linear(bending_simulation(model=model))
 case = result.cases["static_bending"]
 node_id, displacement_m = PeakVerticalDeflection(result=case).calculate()
@@ -94,7 +98,7 @@ same rear clamp. All cases omit extra member self-weight. [Nawale et al., Figure
   by the corresponding nominal equivalent stress. It can occur on a different
   member than the peak stress. If a member develops nonzero recovered stress
   and has no yield strength, the case-wide yield check is unavailable.
-  `REFERENCE_STEEL` supplies no yield strength.
+  The nominal material in the paper comparison has no assigned yield strength.
 - Mass sums density × section area × centerline length over all members.
   Connection overlaps, welds, and unmodeled components are excluded.
 
@@ -133,12 +137,13 @@ fixtures. Reproduce the torsion comparison with the separate paper load case.
 from dataclasses import replace
 from math import hypot
 
-from chassis.geometry import build_ladder
-from chassis.metrics import FrameMass, NominalStress
-from chassis.sections import RectangularTube
+from chassis.models.geometry import build_ladder
+from chassis.models.materials import Material
+from chassis.analysis.metrics import FrameMass, NominalStress
+from chassis.models.sections import RectangularTube
 from chassis.solvers import solve_linear
-from studies import REFERENCE_STEEL, reference_ladder_geometry
-from studies.paper_reproduction import torsion_simulation
+from studies import reference_ladder_geometry
+from studies._fixtures import torsion_simulation
 
 variants = (
     ("AISI 4130", 0.079, 0.118, 0.0079, 205e9),
@@ -151,11 +156,19 @@ for name, width_m, height_m, thickness_m, youngs_modulus_pa in variants:
             width_m=width_m, height_m=height_m, thickness_m=thickness_m
         ),
     )
-    material = replace(
-        REFERENCE_STEEL, youngs_modulus_pa=youngs_modulus_pa, shear_modulus_pa=None
+    material = Material(
+        name=name,
+        youngs_modulus_pa=youngs_modulus_pa,
+        poissons_ratio=0.30,
+        density_kg_m3=7_850.0,
     )
     model = build_ladder(geometry=geometry, material=material)
-    simulation = replace(torsion_simulation(model=model), force_samples_per_member=41)
+    simulation = replace(
+        torsion_simulation(
+            model=model, name="paper_torsion", force_per_side_n=11_246.0
+        ),
+        force_samples_per_member=41,
+    )
     solved = solve_linear(simulation)
     case = solved.cases["paper_torsion"]
     max_total_mm = 1e3 * max(
@@ -168,5 +181,37 @@ for name, width_m, height_m, thickness_m, youngs_modulus_pa in variants:
 
 ## Dataset generation
 
-The dataset-generation step will repeat the baseline workflow across many
-designs and convert the solved results into a training table.
+Run the importer and dataset sweep from the repository root.
+
+```bash
+uv run python -m studies.materials
+uv run python -m studies.ev_ladder_frame_bending_torsion.sweep
+```
+
+The importer verifies the authors' pinned CSV and writes the curated catalog,
+rejection log, and provenance manifest to `data/processed/`. The manifest
+records the source revision, file hashes, filters, and counts. Admitted
+records use the isotropic shear modulus and retain the reported value.
+
+By default the sweep samples 2,000 designs with seed 20261206 by Latin
+hypercube. It varies wheelbase, frame width, and rectangular tube dimensions,
+and assigns a catalog material to each model. It uses the paper-derived
+bending fixture and a fixed 5,000 N·m roll torque. Pass `--samples`,
+`--seed`, or `--output` to change the run.
+
+The default output directory is
+`data/generated/ev_ladder_frame_bending_torsion_v1/`. The files are:
+
+- `bending.csv` and `torsion.csv`, one row per successfully solved design in
+  each table. Both include `model_id`, `simulation_id`, `case_name`, and
+  `solver_version`. Metrics can differ by case. Join on `model_id` to form
+  a single training row with bending and torsion targets.
+- `manifest.json` with the run configuration and source fingerprints,
+  `failures.csv` for failed designs, and a local SQLite checkpoint.
+
+Choose training, validation, and test splits when setting up the training
+experiment. Save the assignments by model ID with the training run.
+
+Use a fresh output directory for a new run. To resume an interrupted run,
+repeat the same arguments with `--resume`. The checkpoint requires matching
+inputs, source, and dependency versions.

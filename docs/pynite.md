@@ -6,13 +6,20 @@ converts member section orientations to PyNite roll angles and returns
 results keyed by the original node and member IDs.
 
 ```python
-from chassis.geometry import build_ladder
-from studies import REFERENCE_STEEL, reference_ladder_geometry
-from chassis.loads import FIXED_DOFS, LoadCase, NodalLoad, Support
-from chassis.simulation import Simulation
+from chassis.models.geometry import build_ladder
+from chassis.models.materials import Material
+from studies import reference_ladder_geometry
+from chassis.models.loads import FIXED_DOFS, LoadCase, NodalLoad, Support
+from chassis.models.simulation import Simulation
 from chassis.solvers import solve_linear
 
-frame = build_ladder(geometry=reference_ladder_geometry(), material=REFERENCE_STEEL)
+material = Material(
+    name="Nominal steel",
+    youngs_modulus_pa=200e9,
+    poissons_ratio=0.30,
+    density_kg_m3=7_850.0,
+)
+frame = build_ladder(geometry=reference_ladder_geometry(), material=material)
 simulation = Simulation(
     model=frame,
     supports=(

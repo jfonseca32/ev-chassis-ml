@@ -4,26 +4,29 @@ from dataclasses import replace
 
 import pytest
 
-from chassis.geometry import build_ladder
-from chassis.loads import NodalLoad
-from chassis.metrics import (
+from chassis.analysis.metrics import (
     FrameMass,
     NominalStress,
     PeakVerticalDeflection,
     RelativeTwist,
     TorsionalStiffness,
 )
-from chassis.model import BeamModel
+from chassis.models.geometry import build_ladder
+from chassis.models.loads import NodalLoad
+from chassis.models.model import BeamModel
 from chassis.results import LinearResult
 from chassis.solvers import solve_linear
 from studies import (
     FRONT_AXLE,
     REAR_AXLE,
-    REFERENCE_STEEL,
     reference_ladder_geometry,
 )
-from studies.dataset_baseline import fixed_torque_torsion
-from studies.paper_reproduction import bending_simulation
+from studies._fixtures import (
+    axle_spacing_m,
+    bending_simulation,
+    torsion_simulation,
+)
+from tests._materials import TEST_STEEL
 
 
 def _assert_vertical_equilibrium(*, result: LinearResult) -> None:
@@ -63,10 +66,14 @@ def _assert_vertical_equilibrium(*, result: LinearResult) -> None:
 
 def test_reference_simulations_balance_reactions() -> None:
     """Verify both fixtures and the returned engineering metrics."""
-    model = build_ladder(geometry=reference_ladder_geometry(), material=REFERENCE_STEEL)
+    model = build_ladder(geometry=reference_ladder_geometry(), material=TEST_STEEL)
     bending = bending_simulation(model=model)
     torsion = replace(
-        fixed_torque_torsion(model=model, torque_nm=4_200.0),
+        torsion_simulation(
+            model=model,
+            name="fixed_torque_torsion",
+            force_per_side_n=4_200.0 / axle_spacing_m(model=model, axle=FRONT_AXLE),
+        ),
         force_samples_per_member=6,
     )
     bending_result = solve_linear(bending)
@@ -116,7 +123,11 @@ def _reference_deflection_and_stiffness(*, model: BeamModel) -> tuple[float, flo
         Absolute peak vertical deflection in meters and stiffness in N·m/rad.
     """
     bending = bending_simulation(model=model)
-    torsion = fixed_torque_torsion(model=model)
+    torsion = torsion_simulation(
+        model=model,
+        name="fixed_torque_torsion",
+        force_per_side_n=5_000.0 / axle_spacing_m(model=model, axle=FRONT_AXLE),
+    )
     bending_case = solve_linear(bending).cases[bending.cases[0].name]
     torsion_case = solve_linear(torsion).cases[torsion.cases[0].name]
     _, displacement_m = PeakVerticalDeflection(result=bending_case).calculate()
@@ -129,10 +140,10 @@ def _reference_deflection_and_stiffness(*, model: BeamModel) -> tuple[float, flo
 def test_chassis_response_scales_with_youngs_modulus() -> None:
     """Double elastic stiffness at fixed geometry and loads."""
     geometry = reference_ladder_geometry()
-    baseline = build_ladder(geometry=geometry, material=REFERENCE_STEEL)
+    baseline = build_ladder(geometry=geometry, material=TEST_STEEL)
     stiffer_material = replace(
-        REFERENCE_STEEL,
-        youngs_modulus_pa=2 * REFERENCE_STEEL.youngs_modulus_pa,
+        TEST_STEEL,
+        youngs_modulus_pa=2 * TEST_STEEL.youngs_modulus_pa,
         shear_modulus_pa=None,
     )
     stiffer = build_ladder(geometry=geometry, material=stiffer_material)
@@ -149,8 +160,12 @@ def test_chassis_response_scales_with_youngs_modulus() -> None:
 
 def test_reference_simulation_rejects_near_zero_twist() -> None:
     """Reject a twist too small for a useful torque-to-angle ratio."""
-    model = build_ladder(geometry=reference_ladder_geometry(), material=REFERENCE_STEEL)
-    analysis = fixed_torque_torsion(model=model, torque_nm=1e-10)
+    model = build_ladder(geometry=reference_ladder_geometry(), material=TEST_STEEL)
+    analysis = torsion_simulation(
+        model=model,
+        name="fixed_torque_torsion",
+        force_per_side_n=1e-10 / axle_spacing_m(model=model, axle=FRONT_AXLE),
+    )
     result = solve_linear(analysis).cases[analysis.cases[0].name]
 
     with pytest.raises(ValueError, match="twist is too small"):

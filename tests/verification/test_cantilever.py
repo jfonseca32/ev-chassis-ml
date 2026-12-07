@@ -3,8 +3,8 @@
 import pytest
 from Pynite import FEModel3D
 
-from chassis.sections import RectangularTube
-from studies import REFERENCE_STEEL
+from chassis.models.sections import RectangularTube
+from tests._materials import TEST_STEEL
 
 
 def test_cantilever_tip_loads() -> None:
@@ -28,11 +28,11 @@ def test_cantilever_tip_loads() -> None:
     model.add_node(name="root", X=0, Y=0, Z=0)
     model.add_node(name="tip", X=length, Y=0, Z=0)
     model.add_material(
-        name=REFERENCE_STEEL.name,
-        E=REFERENCE_STEEL.youngs_modulus_pa,
-        G=REFERENCE_STEEL.shear_modulus_pa,
-        nu=REFERENCE_STEEL.poissons_ratio,
-        rho=REFERENCE_STEEL.density_kg_m3,
+        name=TEST_STEEL.name,
+        E=TEST_STEEL.youngs_modulus_pa,
+        G=TEST_STEEL.shear_modulus_pa,
+        nu=TEST_STEEL.poissons_ratio,
+        rho=TEST_STEEL.density_kg_m3,
     )
     model.add_section(
         name="tube",
@@ -45,7 +45,7 @@ def test_cantilever_tip_loads() -> None:
         name="beam",
         i_node="root",
         j_node="tip",
-        material_name=REFERENCE_STEEL.name,
+        material_name=TEST_STEEL.name,
         section_name="tube",
     )
     model.def_support(

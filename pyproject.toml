@@ -7,8 +7,10 @@ dependencies = [
     "matplotlib",
     "pandas>=3.1.2",
     "pint>=0.26.2",
+    "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "PyNiteFEA",
+    "scipy>=1.18.1",
 ]
 
 [dependency-groups]
