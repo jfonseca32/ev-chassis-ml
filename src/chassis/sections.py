@@ -54,6 +54,7 @@ class SectionProperties:
 ######### Cross-section types for beam members
 ########################################
 
+
 class BeamSection(Protocol):
     """Describe a cross-section that provides properties for beam analysis."""
 

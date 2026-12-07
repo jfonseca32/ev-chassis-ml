@@ -68,7 +68,7 @@ def solve_linear(
     force_samples_per_member : int, optional
         Number of equally spaced internal-force samples per member,
         including both ends. Point-load positions and line-load
-        endpoints are included as additional samples. Analogous to the 
+        endpoints are included as additional samples. Analogous to the
         number of points in a bending moment diagram or the resol.
 
     Returns
@@ -119,9 +119,7 @@ def solve_linear(
     # Apply loads and record their positions along each member for result extraction
     load_positions_by_case: dict[str, dict[str, set[float]]] = {}
     for case in analysis.cases:
-        load_positions_by_case[case.name] = _add_case(
-            backend, case
-        )
+        load_positions_by_case[case.name] = _add_case(backend, case)
 
         # PyNite solves combinations internally, each public case has unit factor
         backend.add_load_combo(name=case.name, factors={case.name: 1.0})
@@ -414,7 +412,9 @@ def _read_case(
             length_m * (i / (force_samples_per_member - 1))
             for i in range(force_samples_per_member)
         }  # Evenly spaced positions along the member, including both ends
-        sample_positions_m.update(extra_positions_m.get(member_id, ()))  # Extra positions from applied loads
+        sample_positions_m.update(
+            extra_positions_m.get(member_id, ())
+        )  # Extra positions from applied loads
 
         members[member_id] = tuple(
             MemberSample(
