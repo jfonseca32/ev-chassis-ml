@@ -1,0 +1,910 @@
+source_row,material_id,name,reason
+111,511DB36A18F840F493E796205FB3375F,Steel SAE 30201,reported G differs from isotropic G by 900.9%
+112,C820422DF6594CE48208EE78C63F88C3,Steel SAE 30201,reported G differs from isotropic G by 900.9%
+113,082215F3E66545348DCC7F2A8D2D29E0,Steel SAE 30201,reported G differs from isotropic G by 900.9%
+114,630B52F32CF347E3A846427EFDFC32CB,Steel SAE 30201,reported G differs from isotropic G by 900.9%
+115,C51342B8B71E4AA6972005DB91BE8E62,Steel SAE 30201,reported G differs from isotropic G by 900.9%
+116,C9648FA9B9F249499DC713C2748A77D0,Steel SAE 30202,reported G differs from isotropic G by 900.9%
+117,2FD9E4EDBF2244D6BE185B798FB83793,Steel SAE 30202,reported G differs from isotropic G by 900.9%
+118,51B16BB19AD34DAA92DD3659C2FDB3F8,Steel SAE 30301,reported G differs from isotropic G by 900.9%
+119,819598B841CD48E3902451D26CCB333E,Steel SAE 30301,reported G differs from isotropic G by 900.9%
+120,77A7B865F48C4497B581FFF6BF6F18C4,Steel SAE 30301,reported G differs from isotropic G by 900.9%
+121,B4C8C7C886D34158A666A42E042213ED,Steel SAE 30301,reported G differs from isotropic G by 900.9%
+122,5E71D9C8D57F4992BE9F12922A94BEE1,Steel SAE 30301,reported G differs from isotropic G by 900.9%
+123,0517E01F31F644EAB31FCB2999A64AC3,Steel SAE 30302,reported G differs from isotropic G by 900.9%
+124,0E625643E5534CC0B92EDAB787824020,Steel SAE 30302,reported G differs from isotropic G by 900.9%
+125,8FC17E7034DB4529A188DB7DC6720D73,Steel SAE 30302B,reported G differs from isotropic G by 900.9%
+126,6CCBB0F496D64C6EA71B2E75C76FA0F5,Steel SAE 30303,reported G differs from isotropic G by 900.9%
+127,6E889E820D974516A9CF03B271A6C03E,Steel SAE 30304,reported G differs from isotropic G by 900.9%
+128,BC6CFCE37E9B4DA0B864F2FB40722808,Steel SAE 30304L,reported G differs from isotropic G by 900.9%
+129,373B847B50794DA990E9FBADAFB020CD,Steel SAE 30305,reported G differs from isotropic G by 900.9%
+130,FDAA4C64583B482C801BA7EE173FD876,Steel SAE 30308,reported G differs from isotropic G by 900.9%
+131,AE5E236D6CD94CEA887FB09A4669D04B,Steel SAE 30309,reported G differs from isotropic G by 900.9%
+132,BC2959E1EF8C408EA2F6D02DD321BFE8,Steel SAE 30310,reported G differs from isotropic G by 900.9%
+133,7387DCA5E54C41EDBF5501E86C56DCAF,Steel SAE 30314,reported G differs from isotropic G by 900.9%
+134,03A4FAFAA2354ABBA7C8AA7225DDD6C6,Steel SAE 30316,reported G differs from isotropic G by 900.9%
+135,795E6C75AF4C48EDA86F32FDC34DA73D,Steel SAE 30316L,reported G differs from isotropic G by 900.9%
+136,5E210758EF6941ED925F476D4D0E1D1C,Steel SAE 30317,reported G differs from isotropic G by 900.9%
+137,A1E7F46F815F4E4FAE46A7231BB5099D,Steel SAE 30321,reported G differs from isotropic G by 900.9%
+138,C82FBBCDC40E4B2CB87AA5D1B4333084,Steel SAE 30347,reported G differs from isotropic G by 900.9%
+139,D6F2306ABB324C57A10425AA5F95B3A9,Steel SAE 30348,reported G differs from isotropic G by 900.9%
+140,9BB2104B1A754907AD9BA3021C49F1C7,Steel SAE 51403,reported G differs from isotropic G by 899.7%
+141,C6E2E39527334C8E894612FC38DCBC0E,Steel SAE 51403,reported G differs from isotropic G by 899.7%
+142,823FEBE6673A4112996EE5B4F5AB5DD7,Steel SAE 51405,reported G differs from isotropic G by 899.7%
+143,80978696C32542F782EBAAEF63DF6C2B,Steel SAE 51410,reported G differs from isotropic G by 899.7%
+144,4B8B7D0FFB4940A999524B05A37F4FE9,Steel SAE 51410,reported G differs from isotropic G by 899.7%
+145,0F4ED5D8DDDA49878B98737B31EE7704,Steel SAE 51414,reported G differs from isotropic G by 899.7%
+146,368F676CFAE249A7B63D9784E030FBF3,Steel SAE 51414,reported G differs from isotropic G by 899.7%
+147,0B4576C8E3494CA59998B37C43635B84,Steel SAE 51416,reported G differs from isotropic G by 899.7%
+148,DF6116BAEBB94C7CB67DC8A355A4AD9A,Steel SAE 51416,reported G differs from isotropic G by 899.7%
+149,020644C15E8441C981E4E8FF82DD281C,Steel SAE 51420,reported G differs from isotropic G by 899.7%
+150,DFDD071158E2431C82CD795AB2DC3DC9,Steel SAE 51420,reported G differs from isotropic G by 899.7%
+151,B588F89B72494AD89979B5A898971A81,Steel SAE 51430,reported G differs from isotropic G by 899.7%
+152,D07DDC26D233420EA0F49B857B60E5F4,Steel SAE 51430F,reported G differs from isotropic G by 899.7%
+153,DBB66391CD104B1EA25903F80285091D,Steel SAE 51431,reported G differs from isotropic G by 899.7%
+154,988683DFB80F4128A10413EB124AFC62,Steel SAE 51431,reported G differs from isotropic G by 899.7%
+155,D970A9AC0D854EBB97207E5C6EB2D265,Steel SAE 51440A,reported G differs from isotropic G by 899.7%
+156,C027925F385841D0AD1F968DEBCD254E,Steel SAE 51440A,reported G differs from isotropic G by 899.7%
+157,FA49D603FF3347E4B5CC986E959A8EFC,Steel SAE 51440C,reported G differs from isotropic G by 899.7%
+158,DBA461E8D56645BC9FF0B36FE711A2A2,Steel SAE 51440C,reported G differs from isotropic G by 899.7%
+159,D23675EDD65E421BB310370F720AB7D0,Steel SAE 51446,reported G differs from isotropic G by 899.7%
+160,56F7E502ED9C4D97A0FE7DA3746354EA,Steel SAE 51501,reported G differs from isotropic G by 899.7%
+161,814DE2AA2A454B22AA6F8FC935716E8C,Steel SAE 51502,reported G differs from isotropic G by 899.7%
+162,1A53531B65474FC4B0AFD796A607847B,Grey cast iron class 20,outside the screened steel and aluminum alloy families
+163,67B793906A16472EAA330F83B53F2B8B,Grey cast iron class 25,outside the screened steel and aluminum alloy families
+164,54D9A9F3004F4D2993FB2D4A4BA00F7E,Grey cast iron class 30,outside the screened steel and aluminum alloy families
+165,C656AC5B4EDA4BDC9317FA1E80FAA176,Grey cast iron class 35,outside the screened steel and aluminum alloy families
+166,9F8C072E415F470F9371F8204FCD29FD,Grey cast iron class 40,outside the screened steel and aluminum alloy families
+167,DC242B42288B4E17A62AF551DFAE29B0,Grey cast iron class 50,outside the screened steel and aluminum alloy families
+168,623ABE2B6CFA4DAFA2B7AA4D494B6BDE,Grey cast iron class 60,outside the screened steel and aluminum alloy families
+169,09EB41BD19C947EDBB7978D6AA9CA9FC,Malleable cast iron,outside the screened steel and aluminum alloy families
+170,FF3F801C63B4429E979B9E84FE006818,Malleable cast iron,outside the screened steel and aluminum alloy families
+171,10602E22027C46F39CCD78971940298D,Malleable cast iron,outside the screened steel and aluminum alloy families
+172,9C42EE2F144D41B88593917BD5613DC9,Malleable cast iron,outside the screened steel and aluminum alloy families
+173,CFC0876E42824F0B863D89CE76BB772A,Nodular cast iron,outside the screened steel and aluminum alloy families
+174,83A69C294D084DF6BF26418BF8FEAC5A,Nodular cast iron,outside the screened steel and aluminum alloy families
+175,8D21E01514AC4A40BDF16CF6E6EF5597,Nodular cast iron,outside the screened steel and aluminum alloy families
+176,0E7E6F42B8364BB198D862DA0B262E35,Nodular cast iron,outside the screened steel and aluminum alloy families
+177,B9CF1F99A73C47B8AB2698249F843DD3,Copper Alloy C80100,outside the screened steel and aluminum alloy families
+178,0E041E89343849A7BE8C850C10A34091,High-Copper Alloy C81300,outside the screened steel and aluminum alloy families
+179,D0553F51250E456AA8B54835AB572E33,High-Copper Alloy C81500,outside the screened steel and aluminum alloy families
+180,0D8DE0B29EF24661BA704748332A5BC4,High-Copper Alloy C81700,outside the screened steel and aluminum alloy families
+181,840F372D379146F68A91A79126A11145,Red brass C83300,outside the screened steel and aluminum alloy families
+182,8C254890422F48F38E9B0EF4A3F3AA85,Red brass C83400,outside the screened steel and aluminum alloy families
+183,72620708CE07415AB164155A108F2696,Red brass C83600,outside the screened steel and aluminum alloy families
+184,52E2C8E7BE1A46CF8600AF45032B557A,Red brass C83800,outside the screened steel and aluminum alloy families
+185,49CD50A5574645B2AF1A104282B874FA,Semi-red Brass C84200,outside the screened steel and aluminum alloy families
+186,7EA0EEC4B6944E33BE865E010AD9E1FE,Semi-red Brass C84400,outside the screened steel and aluminum alloy families
+187,4752F3A9E6C843D6AD2FD79532E5DA03,Semi-red Brass C84500,outside the screened steel and aluminum alloy families
+188,C2C45302018642DF8C107C2BB95112C6,Semi-red Brass C84800,outside the screened steel and aluminum alloy families
+189,47F50A9EA5EA431BA6969263CD54D141,Yellow Brass C85200,outside the screened steel and aluminum alloy families
+190,DD97A6D584FD4B61AD281DA8F28B12DD,Yellow Brass C85400,outside the screened steel and aluminum alloy families
+191,CCEAA2C520AA479FB737388690EFAF73,Yellow Brass C85500,outside the screened steel and aluminum alloy families
+192,90BBFEA4894D4DD8862B8D5371A7B002,Yellow Brass C85700,outside the screened steel and aluminum alloy families
+193,BFE334ACA0B54774859C664D0E3426AB,Yellow Brass C85800,outside the screened steel and aluminum alloy families
+194,DE3571FA018D40DCAF02BC37995A5363,Manganese Bronze C86100,outside the screened steel and aluminum alloy families
+195,4FD004DD88A4473183268E6E46EAE803,Manganese Bronze C86200,outside the screened steel and aluminum alloy families
+196,28162DEB693D4A308083CCA71154EF44,Manganese Bronze C86300,outside the screened steel and aluminum alloy families
+197,ACC010BBCB3E454E97BF8A4C4E3CC68C,Manganese Bronze C86400,outside the screened steel and aluminum alloy families
+198,5CFBDD9CC5CC4DA5958A7A687DD79517,Manganese Bronze C86500,outside the screened steel and aluminum alloy families
+199,48D71221F8034321AFCDF00564E7EE5E,Manganese Bronze C86700,outside the screened steel and aluminum alloy families
+200,2A00A95E6A7346C09D15CE4A04792CB8,Manganese Bronze C86800,outside the screened steel and aluminum alloy families
+201,BFBDD1F0C3134BE38D0F28016F8C2EB7,Silicon Brass C87200,outside the screened steel and aluminum alloy families
+202,543461221FE44E8892BD2EAABA2C454B,Silicon Bronze C87400,outside the screened steel and aluminum alloy families
+203,06423909CD5E4B179CE6A6F996E2C553,Silicon Bronze C87500,outside the screened steel and aluminum alloy families
+204,A4FEDB7FBA8B4AC590AA9563FD3D184F,Silicon Bronze C87600,outside the screened steel and aluminum alloy families
+205,139BCFF222284DBD98BAA9E3F857BB56,Silicon Bronze C87800,outside the screened steel and aluminum alloy families
+206,85923B91FFE5458286C4CB03007E6211,Silicon Bronze C87900,outside the screened steel and aluminum alloy families
+207,B254908C64FD4FEC8043D0EC958A5787,Tin Bronze C90200,outside the screened steel and aluminum alloy families
+208,3F835BA072C846D8909CCB0913244F68,Tin Bronze C90300,outside the screened steel and aluminum alloy families
+209,D853C626418E4F92AC4CA6DD96300058,Tin Bronze C90500,outside the screened steel and aluminum alloy families
+210,168BB968EE264903AF3F5CF520FC04B7,Tin Bronze C90700,outside the screened steel and aluminum alloy families
+211,FDA4A4CF34C3484089B5C890AE92A129,Tin Bronze C90900,outside the screened steel and aluminum alloy families
+212,C19D25CCB1694F929A72BF66861D3185,Tin Bronze C91000,outside the screened steel and aluminum alloy families
+213,ADF81B163E9E47BBB5FBFC742B0DD5DA,Tin Bronze C91100,outside the screened steel and aluminum alloy families
+214,34F910C00BDB47C7BE63F86065FCE685,Tin Bronze C91300,outside the screened steel and aluminum alloy families
+215,653438ABB233404C846F4A75BB658CDA,Tin Bronze C91600,outside the screened steel and aluminum alloy families
+216,44C1B61500B7478FAFA99E1F94505A59,Tin Bronze C91700,outside the screened steel and aluminum alloy families
+217,B6DC3EA524CE4DF890E15A703E481415,Leaded Tin Bronze C92200,outside the screened steel and aluminum alloy families
+218,5922217CDFA04199B1611AF54C155E32,Leaded Tin Bronze C92300,outside the screened steel and aluminum alloy families
+219,E8DC0675A7AE4CF1AF0F7A407140E88D,Leaded Tin Bronze C92500,outside the screened steel and aluminum alloy families
+220,C90F115B8C8049999FF4D66D1E627DB0,Leaded Tin Bronze C92600,outside the screened steel and aluminum alloy families
+221,F28DCCD7B2454F398F9D5233A3D5E232,Leaded Tin Bronze C92700,outside the screened steel and aluminum alloy families
+222,291AACC414564C1B95431B7BCEA28BCD,Leaded Tin Bronze C92800,outside the screened steel and aluminum alloy families
+223,C54141AC30F74D0081501D67CFEEB99B,Leaded Tin Bronze C92900,outside the screened steel and aluminum alloy families
+224,BC5A694EF6BE4BCFB6F8C13646C96D50,High Leaded Tin Bronze C93200,outside the screened steel and aluminum alloy families
+225,E790E6AB328B41C596708723469882CD,High Leaded Tin Bronze C93400,outside the screened steel and aluminum alloy families
+226,EBFFE24015C94EADBCDE92E27DC178C6,High Leaded Tin Bronze C93500,outside the screened steel and aluminum alloy families
+227,8240CB5CC4CF4AB8A062B5AD55531810,High Leaded Tin Bronze C93700,outside the screened steel and aluminum alloy families
+228,34B98918283F448F81AF9D34973B4999,High Leaded Tin Bronze C93800,outside the screened steel and aluminum alloy families
+229,716F36482DE6420A8BAF4267CDD3A18D,High Leaded Tin Bronze C93900,outside the screened steel and aluminum alloy families
+230,F0F15E0A8B114DCEB171FEB7376EC6BE,High Leaded Tin Bronze C94300,outside the screened steel and aluminum alloy families
+231,05627635D32842E2A786C8108410CFC6,High Leaded Tin Bronze C94400,outside the screened steel and aluminum alloy families
+232,439B189A5C5C4E01B127DFC674D23059,High Leaded Tin Bronze C94500,outside the screened steel and aluminum alloy families
+233,6BB2AE9CD6FA40E4A0E8044C9351F761,Nickel-Tin Bronze C94700,outside the screened steel and aluminum alloy families
+234,9D9A67ECF3374DD687CF35CF019DDD43,Nickel-Tin Bronze C94800,outside the screened steel and aluminum alloy families
+235,1C140125E5C549199970D39D5DDD3F7E,Aluminum Bronze C95200,outside the screened steel and aluminum alloy families
+236,E8AFEF8067534C838F4E98D1B82B89CA,Aluminum Bronze C95300,outside the screened steel and aluminum alloy families
+237,E5546C9A520043CBA3FCC30711919129,Aluminum Bronze C95400,outside the screened steel and aluminum alloy families
+238,B565BE7A443340169C74BBBF4658AA0A,Aluminum Bronze C95500,outside the screened steel and aluminum alloy families
+239,66BBEB82DD3A4103BB8E1CC8C993E643,Aluminum Bronze C95600,outside the screened steel and aluminum alloy families
+240,73276228ABF345D98BEC32D08820704E,Aluminum Bronze C95700,outside the screened steel and aluminum alloy families
+241,A8376D14D9934FAE864A885300C4540E,Aluminum Bronze C95800,outside the screened steel and aluminum alloy families
+242,987E68DD26F641D1B216E0B46B3A26F1,Copper-Nickel C96200,outside the screened steel and aluminum alloy families
+243,9C2FF8FE2C124FE7B1E12F6F574F53C5,Copper-Nickel C96300,outside the screened steel and aluminum alloy families
+244,4355834A3E9D473A83F58029DAE26274,Copper-Nickel C96400,outside the screened steel and aluminum alloy families
+245,420B7197C68B4B92951A2BA9DE0637F6,Copper-Nickel C96600,outside the screened steel and aluminum alloy families
+246,D24E0619F681498A913BE1B0160F75CF,Nickel Silver C97300,outside the screened steel and aluminum alloy families
+247,7A4078EC8928471FBD876FC0E8426A4B,Nickel Silver C97400,outside the screened steel and aluminum alloy families
+248,143657E1185C4AC99BA5A79C48EC459D,Nickel Silver C97600,outside the screened steel and aluminum alloy families
+249,A161E15E3741491D88ADB1A0ED84A96E,Nickel Silver C97800,outside the screened steel and aluminum alloy families
+250,91625CF659564EABA1F6FDD65C55AD06,Special Alloy C99300,outside the screened steel and aluminum alloy families
+251,14B3583D3BC44CEBB4D6B57344D6EBE6,Special Alloy C99400,outside the screened steel and aluminum alloy families
+252,FF03C11DCB5042278E421E37C2FA97BE,Special Alloy C99500,outside the screened steel and aluminum alloy families
+253,BAB9AA2219D04A829C3F82AE71DF3E04,Special Alloy C99700,outside the screened steel and aluminum alloy families
+254,88279DA54CA34E9C9506121FFA495E4D,Special Alloy C99750,outside the screened steel and aluminum alloy families
+255,06F4EFE939A64FD8AD2256FDA4F3B3DF,Copper Alloy C10100,outside the screened steel and aluminum alloy families
+256,AAA4629A8B474F07827208FFE8153C69,Copper Alloy C15000,outside the screened steel and aluminum alloy families
+257,6E881FC61E034889B2B3CC52E5C0ABEF,Copper Alloy C15500,outside the screened steel and aluminum alloy families
+258,B91821A1CD9F498D81C12D9229DDF8AA,Copper Alloy C15715,outside the screened steel and aluminum alloy families
+259,67E375202A84473684CF2DAE610BDCE0,Copper Alloy C15720,outside the screened steel and aluminum alloy families
+260,29899B14DC1146D583C49A2FBB944DBC,Copper Alloy C15760,outside the screened steel and aluminum alloy families
+261,8312CDE800BD425CA0C6728B50EB2691,Copper Alloy C16200,outside the screened steel and aluminum alloy families
+262,ABA48E213AE447AD801250CCFCE78813,Copper Alloy C16500,outside the screened steel and aluminum alloy families
+263,01E640A28CDF470F9544E5D6DFDAB4FD,Copper Alloy C17000,outside the screened steel and aluminum alloy families
+264,D383785060D8424FB39199B9E7FCCAC0,Copper Alloy C17300,outside the screened steel and aluminum alloy families
+265,66C69B28EC3E4FA6B58701B14FAEF367,Copper Alloy C17500,outside the screened steel and aluminum alloy families
+266,44E9D2704D564789B73E4D393F652CFD,Copper Alloy C18200,outside the screened steel and aluminum alloy families
+267,7348C728921E478388135514793ACEE7,Copper Alloy C18900,outside the screened steel and aluminum alloy families
+268,25D0039141B24A909409D7384E25F716,Copper Alloy C19000,outside the screened steel and aluminum alloy families
+269,01309A47EC11439BBBC345E2ADACADEC,Copper Alloy C19100,outside the screened steel and aluminum alloy families
+270,A6E0574CEBF04A5DA507F595533FAA8B,Copper Alloy C19200,outside the screened steel and aluminum alloy families
+271,50C517B22B0446C3869E95AED3668A25,Copper Alloy C19400,outside the screened steel and aluminum alloy families
+272,A704046CDCFD4380BA01F6281D0BA4A2,Copper Alloy C19500,outside the screened steel and aluminum alloy families
+273,5EC4C301DD884ADC90001D28806DA196,Copper Alloy C21000,outside the screened steel and aluminum alloy families
+274,231251F25A9D4FD7A39EDC87D614639C,Commercial bronze C22000,outside the screened steel and aluminum alloy families
+275,6A26D0014A7E413EB7CE1DCC3BE4FEF1,Red brass C23000,outside the screened steel and aluminum alloy families
+276,ED07348F13104EACB33DC29DF30B76E0,Low brass C24000,outside the screened steel and aluminum alloy families
+277,ECFD6B4BA60149FFA5FF8C79D7715EE2,Cartridge brass C26000,outside the screened steel and aluminum alloy families
+278,B96C2F6EEB044EA38DA1DD30F0862E4C,Yellow brass C26800,outside the screened steel and aluminum alloy families
+279,AE2F32E30D034471B73966074E78AB99,Muntz metal C28000,outside the screened steel and aluminum alloy families
+280,2379783731BA42F5A1C8590FFADF56E7,Leaded commercial bronze C31400,outside the screened steel and aluminum alloy families
+281,70F7C60D28C1438D9F1F84621F175578,Low-leaded brass C33000,outside the screened steel and aluminum alloy families
+282,E4FA2318F091409A9972B1AA1064763A,High-leaded brass C34200,outside the screened steel and aluminum alloy families
+283,C2D164067DA748D8ADDFB23E9A1B402D,Medium-leaded brass C35000,outside the screened steel and aluminum alloy families
+284,1C1570732C8642FA9251598E595DB4BF,Leaded Muntz metal C36500,outside the screened steel and aluminum alloy families
+285,523FE598A3D449BD9943D5E0A779752E,Architectural bronze C38500,outside the screened steel and aluminum alloy families
+286,AB6D77E7E62F4AB9AB97C6651F1FBEEF,Copper Alloy C40500,outside the screened steel and aluminum alloy families
+287,7434A393DE784E54A8EF0BAC874176EE,Copper Alloy C40800,outside the screened steel and aluminum alloy families
+288,4A075CF11C3C4C5C8185E166EF549B94,Copper Alloy C41100,outside the screened steel and aluminum alloy families
+289,4541DA54473A41CD8C66170E9BB44FF0,Copper Alloy C41300,outside the screened steel and aluminum alloy families
+290,BF30475757D84DCBA632A47C3316EBBE,Copper Alloy C41500,outside the screened steel and aluminum alloy families
+291,10D141A9545047199449C9E75B7A46D5,Copper Alloy C42200,outside the screened steel and aluminum alloy families
+292,76F1CA4056D2432586B668056696B027,Copper Alloy C42500,outside the screened steel and aluminum alloy families
+293,59F0D33D89BF45E6B1A4189B8366A5FB,Copper Alloy C43000,outside the screened steel and aluminum alloy families
+294,1685F2A660A04C3F9F06CAA16E3CA15A,Copper Alloy C43400,outside the screened steel and aluminum alloy families
+295,6034F99B6D72422FAAE1BE805884946B,Copper Alloy C43500,outside the screened steel and aluminum alloy families
+296,0C1A2059F9C54B4184B792FDACC373EF,Copper Alloy C44300,outside the screened steel and aluminum alloy families
+297,D02392212A1149A2932151894D961760,Copper Alloy C46400,outside the screened steel and aluminum alloy families
+298,9622979E589E467F9722C75940FBC236,Copper Alloy C48200,outside the screened steel and aluminum alloy families
+299,49E22F723EA8477FB5896CE6222F9482,Copper Alloy C48500,outside the screened steel and aluminum alloy families
+300,F72D6ECD6CFC43C1B1695D07B50DE81D,Copper Alloy C50500,outside the screened steel and aluminum alloy families
+301,2170D77797604F41A9D0309FD8486ECF,Copper Alloy C51000,outside the screened steel and aluminum alloy families
+302,1CDE63BB5BE44CE895E151A74A122F87,Copper Alloy C51100,outside the screened steel and aluminum alloy families
+303,F8D8C7E9308D44A09568B4F2883693C2,Copper Alloy C52100,outside the screened steel and aluminum alloy families
+304,75EBA115239C4D3E86D3D1DBF542925C,Copper Alloy C52400,outside the screened steel and aluminum alloy families
+305,67CDA87894BB4E1DB63A9CF08309F3ED,Copper Alloy C54400,outside the screened steel and aluminum alloy families
+306,07BDEB8F130D45C3B3C193E84DFA8D4E,Copper Alloy C60800,outside the screened steel and aluminum alloy families
+307,3AFD7A2C929B434989BF73A261280045,Copper Alloy C61000,outside the screened steel and aluminum alloy families
+308,5AE6A5EB75BE45A682E647E85C0E895F,Copper Alloy C61300,outside the screened steel and aluminum alloy families
+309,D1B3605E03044500A1F4ECCAFC35EF14,Copper Alloy C61400,outside the screened steel and aluminum alloy families
+310,190F58293CEA418895431AC9C2CD01D8,Copper Alloy C61500,outside the screened steel and aluminum alloy families
+311,D8E47D214FDC425FA8643CA7517481D6,Copper Alloy C61800,outside the screened steel and aluminum alloy families
+312,0281F74DF5284667A96A6C8C4CAA8520,Copper Alloy C61900,outside the screened steel and aluminum alloy families
+313,95CC9FAF89D14F8DB2E405722FE024BF,Copper Alloy C62300,outside the screened steel and aluminum alloy families
+314,B763EBACF6094717BB36F3A0FB48D263,Copper Alloy C62400,outside the screened steel and aluminum alloy families
+315,6C73BC23E3704A5799CD258F739EE098,Copper Alloy C62500,outside the screened steel and aluminum alloy families
+316,5B244F27FC35439F8EFFD275474DF067,Copper Alloy C63000,outside the screened steel and aluminum alloy families
+317,5A5BA7DDD93549E883DFC6A0AF67ADF9,Copper Alloy C63200,outside the screened steel and aluminum alloy families
+318,60C45065D8534EB7A110FCB18FC894BD,Copper Alloy C63800,outside the screened steel and aluminum alloy families
+319,DA8CDEF6DBED4CF5BC72666158B84DD6,Copper Alloy C64200,outside the screened steel and aluminum alloy families
+320,D13277000764457BAB78F2140BD9048B,Copper Alloy C65100,outside the screened steel and aluminum alloy families
+321,C8965A5A03DD4721A2BFDE5C944DAFC8,Copper Alloy C65500,outside the screened steel and aluminum alloy families
+322,4768D96BCC3D46CAB715576A4933AAFA,Copper Alloy C66700,outside the screened steel and aluminum alloy families
+323,A21031D731FD4135BD126CFAB94AC7F6,Copper Alloy C67400,outside the screened steel and aluminum alloy families
+324,95D7AB7D0F384388BBF3901A37758795,Copper Alloy C67500,outside the screened steel and aluminum alloy families
+325,EE7AE57157734108A576C898FAC7D709,Copper Alloy C68700,outside the screened steel and aluminum alloy families
+326,B9E78501C5EF4F5296E3089F0FDC4D30,Copper Alloy C68800,outside the screened steel and aluminum alloy families
+327,34C9C38F8C544ABCB8F0BBFE1588C25E,Copper Alloy C69000,outside the screened steel and aluminum alloy families
+328,ABE229C0F8F2486F9E06160F08011EF9,Copper Alloy C69400,outside the screened steel and aluminum alloy families
+329,6ADE5E6F707F4575B7AF265B8F10B6EF,Copper Alloy C70400,outside the screened steel and aluminum alloy families
+330,B0C03D767AB14D0A96F819235CC69899,Copper Alloy C70600,outside the screened steel and aluminum alloy families
+331,3DEA6C378C1C4C13A062CE6431709FF4,Copper Alloy C71000,outside the screened steel and aluminum alloy families
+332,67491C74D59C4C66931130EC631DD42B,Copper Alloy C71500,outside the screened steel and aluminum alloy families
+333,4B12052BDD66497A83A6729EE235114E,Copper Alloy C72200,outside the screened steel and aluminum alloy families
+334,29F6C301BDAD49C0A7E5C5A1D24CAF89,Copper Alloy C72500,outside the screened steel and aluminum alloy families
+335,8F2E56251AEC4837925EE620CE4015BB,Copper Alloy C73500,outside the screened steel and aluminum alloy families
+336,0D43AC38BD784A3FA53E84209FE33EBF,Copper Alloy C74500,outside the screened steel and aluminum alloy families
+337,35DDFB3352474A7EBF817A55D9E09693,Copper Alloy C75200,outside the screened steel and aluminum alloy families
+338,6B563D6EF61948EABB418F61322C2CD3,Copper Alloy C75400,outside the screened steel and aluminum alloy families
+339,372107C8B92645B6A99976CB9DEC7F91,Copper Alloy C75700,outside the screened steel and aluminum alloy families
+340,4EE0B4B7AC00413DBCA17156D942780A,Copper Alloy C76390,outside the screened steel and aluminum alloy families
+341,A8102CA2D64243448C3467CD1535BE27,Copper Alloy C77000,outside the screened steel and aluminum alloy families
+342,6AABCCDBF6E948EAA4B9DB70C0136E5F,Copper Alloy C78200,outside the screened steel and aluminum alloy families
+587,3C488C5C26D143B3B505C1CA35771778,Magnesium Alloy AM100A-T61,outside the screened steel and aluminum alloy families
+588,B80B6168C8F0402B8C0795201AE4F482,Magnesium Alloy AZ63A-T6,outside the screened steel and aluminum alloy families
+589,DC61F129C498489BB57D978FE03726A7,Magnesium Alloy AZ81A-T4,outside the screened steel and aluminum alloy families
+590,4FF7360B2A5A429CB2849CBAF27A0FE5,Magnesium Alloy AZ91C-T6,outside the screened steel and aluminum alloy families
+591,9A2DD4E6614045E790FAE32E0685DC02,Magnesium Alloy AZ91E-T6,outside the screened steel and aluminum alloy families
+592,FFAC1E4970FA4FDEB58634AD80497C7D,Magnesium Alloy AZ92A-T6,outside the screened steel and aluminum alloy families
+593,D5F139FDF43B436CAF953AD0DE012573,Magnesium Alloy EZ33A-T5,outside the screened steel and aluminum alloy families
+594,E865A290B1EF46E0B6267F6244348757,Magnesium Alloy HK31A-T6,outside the screened steel and aluminum alloy families
+595,E193781C82084F85840316FFC55F0D92,Magnesium Alloy HZ32A-T6,outside the screened steel and aluminum alloy families
+596,C58FB76987CC4D269BEA9A833BCF31BF,Magnesium Alloy K1A-F,outside the screened steel and aluminum alloy families
+597,EE5BCE7BA21F4C64A64F8F36A0B74DDD,Magnesium Alloy QE22A-T6,outside the screened steel and aluminum alloy families
+598,71E87F1F41944346A5DC5B3E741C3C11,Magnesium Alloy QH21A-T6,outside the screened steel and aluminum alloy families
+599,53F37F86FF904FB0B8249A716141536E,Magnesium Alloy ZE41A-T5,outside the screened steel and aluminum alloy families
+600,9CB1FC9EACC94708AD634E8EFCD049CD,Magnesium Alloy ZE63A-T6,outside the screened steel and aluminum alloy families
+601,9679B7B8943F4D3B9A44D1A962014F82,Magnesium Alloy ZH62A-T5,outside the screened steel and aluminum alloy families
+602,8A5984D36F024B68959D92F14F5E0FE1,Magnesium Alloy ZK51A-T5,outside the screened steel and aluminum alloy families
+603,BA2BB3CD65824D8B8DCF11277E816F72,Magnesium Alloy ZK61A-T6,outside the screened steel and aluminum alloy families
+604,50E727792D384091ABE69B8DAB880759,Magnesium Alloy WE54A-F,outside the screened steel and aluminum alloy families
+605,6C84266CBB604518BA20A89C6892219F,Magnesium Alloy AZ91A-F,outside the screened steel and aluminum alloy families
+606,2AAAE986CC524A629D9643CC9978D360,Magnesium Alloy AZ91B-FAZ91B-F,outside the screened steel and aluminum alloy families
+607,5A52A3182F224106AAEABB306B574F0A,Magnesium Alloy AZ91D-F,outside the screened steel and aluminum alloy families
+608,C0B43964050A4712B9D0589854058460,Magnesium Alloy AM60A-F,outside the screened steel and aluminum alloy families
+609,6D79A65EFB3A49159A82DFF8AF5656B5,Magnesium Alloy AM60B-F,outside the screened steel and aluminum alloy families
+610,C289E696BE2B4954A261FDAFFD99591B,Magnesium Alloy AS41A-F,outside the screened steel and aluminum alloy families
+611,A49F7E61985E439F8DD7A47AACE586C4,Magnesium Alloy AZ10A-F,outside the screened steel and aluminum alloy families
+612,652ED194ECF04777AC7D2E5BA4C6D5C2,Magnesium Alloy AZ31B-F,outside the screened steel and aluminum alloy families
+613,7428DAB2A6194AD48F8F21DCC87AE852,Magnesium Alloy AZ31C-F,outside the screened steel and aluminum alloy families
+614,9537602CD30C4A209D798BE2D35BC3E8,Magnesium Alloy AZ61A-F,outside the screened steel and aluminum alloy families
+615,586233667EF243F1918E74946CD42CD8,Magnesium Alloy AZ80A-T5,outside the screened steel and aluminum alloy families
+616,C6595A721E9440758D397A87792631F3,Magnesium Alloy HM31A-F,outside the screened steel and aluminum alloy families
+617,5F123877F7D24FBAAD0C9905B5CE33CA,Magnesium Alloy M1A-F,outside the screened steel and aluminum alloy families
+618,96933249EE8C4CD09833B32ADD48939D,Magnesium Alloy ZK40A-T5,outside the screened steel and aluminum alloy families
+619,BF2D9FD7CEEA46C488078C3B5CAF3A7D,Magnesium Alloy ZK60A-F,outside the screened steel and aluminum alloy families
+620,02986D5E5B374888BC90EA9DB92C7806,Magnesium Alloy AZ31B-H24,outside the screened steel and aluminum alloy families
+621,CF310C55B980453796F634364704AE53,Magnesium Alloy AZ31C-H24,outside the screened steel and aluminum alloy families
+622,011E96752FC34FC7A80C26795860E79C,Magnesium Alloy HK31A-H24,outside the screened steel and aluminum alloy families
+623,40B6720DA08246E886DEE9AFAA10222A,Magnesium Alloy HM21A-T8,outside the screened steel and aluminum alloy families
+624,496A5ED6722F4BE4A2AEAA28D7B9B0E5,EN 11SMn30,outside the screened steel and aluminum alloy families
+625,90B900083DA34934BB4A944014CD4A34,EN 10S2O,outside the screened steel and aluminum alloy families
+626,F4F0FD3528164BD897DD368AACF045A3,EN 35S20,outside the screened steel and aluminum alloy families
+627,2359822D08374A14AEAC8432CABC6368,EN FeP01,outside the screened steel and aluminum alloy families
+628,82DF1CA802884945B54A82F2CFC6D891,EN FeP03,outside the screened steel and aluminum alloy families
+629,D57E257F20CC4F3DB3C766A4F7B51221,EN FeP04,outside the screened steel and aluminum alloy families
+630,F92198DE0ED749308B904B22BBEBE22C,EN SPT360,outside the screened steel and aluminum alloy families
+631,E48404E001CF43F9B48E42EB671272FC,EN P235GH,outside the screened steel and aluminum alloy families
+632,24ED149DAF5B4988826EBF57B3A53590,EN S235JRG1,outside the screened steel and aluminum alloy families
+633,E867DB190E844FD58E36AC64A5DD4DED,EN S235JRH,outside the screened steel and aluminum alloy families
+634,B19F417B0D49482894D537ACFA71F976,EN S235JRG2,outside the screened steel and aluminum alloy families
+635,A2F1B53665C8413086A382EFE8238CBB,EN S235JO,outside the screened steel and aluminum alloy families
+636,F32C3857F49E41BBB911D5E2D8D40CC5,EN P265GH,outside the screened steel and aluminum alloy families
+637,AC460D935EF54A9B88544FF810BD1127,EN S275JR,outside the screened steel and aluminum alloy families
+638,B702F127F2BD4D03822DCF4B71355EBA,EN S275J2G3,outside the screened steel and aluminum alloy families
+639,5629EF30DC784A16AE998B1A860066ED,EN S275J2HG3,outside the screened steel and aluminum alloy families
+640,5956B716EA90473BB8CD79EBBA38A779,EN S355J2G3,outside the screened steel and aluminum alloy families
+641,1C81E13E28824277BCC51C99C665B3F1,EN S355J2H,outside the screened steel and aluminum alloy families
+642,9A5EEA78B8C14D61B4EE2CB2908018F1,EN S355JO,outside the screened steel and aluminum alloy families
+643,9CCC3DAD75EA47879D9C634F3C48AFAA,EN S355JOH,outside the screened steel and aluminum alloy families
+644,A2C9F6CFB1C64788AE9E9A1F48206388,EN SPT410,outside the screened steel and aluminum alloy families
+645,F222CC331504467C8FC3DED0D9B0D843,EN SPT510,outside the screened steel and aluminum alloy families
+646,2B754C3F930944EB92E1F860BE17AE2D,EN E295,outside the screened steel and aluminum alloy families
+647,0F901471E39B4891863A49A876874220,EN E355,outside the screened steel and aluminum alloy families
+648,60F32C738B964275A206F1CDDB9E291A,EN E360,outside the screened steel and aluminum alloy families
+649,21A99E435BE5406FBD43A8D870020848,EN C10E,outside the screened steel and aluminum alloy families
+650,BAB2983F5C3D4658BFDE28DA81DC16AD,EN C15E,outside the screened steel and aluminum alloy families
+651,19C0B804086E42DCA10491BBA2E04E29,EN C22,outside the screened steel and aluminum alloy families
+652,6E2D944DEC174D3984DC0A4923F5ABCD,EN C25,outside the screened steel and aluminum alloy families
+653,3462EA1A413645BBB857E19ABBC57EB6,EN C30,outside the screened steel and aluminum alloy families
+654,BCAC6F7D033F427A9F51BDF5E1B11110,EN C35,outside the screened steel and aluminum alloy families
+655,4A96FF894F654FB0B944B469C389931C,EN C40,outside the screened steel and aluminum alloy families
+656,59270565A38948478C6D8908A576BF84,EN C45,outside the screened steel and aluminum alloy families
+657,6BE8C9461500420CB32736314D3608A9,EN C50,outside the screened steel and aluminum alloy families
+658,25F60F5027F64ABD96BE506602BB5A5E,EN C55,outside the screened steel and aluminum alloy families
+659,A25081F726314001A5D36C23DEE74CA4,EN C60,outside the screened steel and aluminum alloy families
+660,A440B59F68984EA88F7957FF9D662A2B,EN P295GH,outside the screened steel and aluminum alloy families
+661,44FA255DF890439D961E244436E4969E,EN 28Mn6,outside the screened steel and aluminum alloy families
+662,790806754D444BFEAA270708FB544444,EN 17Cr3,outside the screened steel and aluminum alloy families
+663,01BA5F53481940D0A5472EB0DF9E9F55,EN 34Cr4,outside the screened steel and aluminum alloy families
+664,45BEEAA4F7914080B610CE7A8A8BCEDC,EN 37Cr4,outside the screened steel and aluminum alloy families
+665,6010A1DFDADE4F03BA3FBDC0D3743683,EN 41Cr4,outside the screened steel and aluminum alloy families
+666,520C06A6BAB7439B8335B6170049C40A,EN 16MnCr5,outside the screened steel and aluminum alloy families
+667,2B15DBCE29724F739A0F67692F662FA3,EN 20MnCr5,outside the screened steel and aluminum alloy families
+668,55F02C7175BB4845A98758D361C2DD62,EN 16Mo3,outside the screened steel and aluminum alloy families
+669,BC9250FA8B204C1894D25E6B79ACA72A,EN 13CrMo4,outside the screened steel and aluminum alloy families
+670,2760A1BEAFA9492B8B06FB6DAEAB7F83,EN 25CrMo4,outside the screened steel and aluminum alloy families
+671,89AD3D8E0A2A430595FA4AEA998A69EA,EN 34CrMo4,outside the screened steel and aluminum alloy families
+672,C36A98E5588B41A6A12422AB1D7CF844,EN 42CrMo4,outside the screened steel and aluminum alloy families
+673,710299537A334320A3623E59BE751871,EN S355J2G1W,outside the screened steel and aluminum alloy families
+674,F2F8DEF8BD324DEA959210CB6A4E7838,EN S355J0WP,outside the screened steel and aluminum alloy families
+675,80AB7648AEA6445694F13226AAEFEC7F,EN 51CrV4,outside the screened steel and aluminum alloy families
+676,DB99A908C8D14C87975F5147B9BD5A77,EN 10CrMo9-10,outside the screened steel and aluminum alloy families
+677,9E37EDFEFC1445C483AC30C6DEDC766B,EN 11CrMo9-10,outside the screened steel and aluminum alloy families
+678,138D812F07AB416AB463791CA7C491A8,EN 16NiCr4,outside the screened steel and aluminum alloy families
+679,A5C812CE42D3462D81098CB51D036BCC,EN 12Ni14,outside the screened steel and aluminum alloy families
+680,7E6C75AFF57641F3882DA131FD622FFA,EN 34CrNiMo6,outside the screened steel and aluminum alloy families
+681,F174A00FB10040D99872BF866444261C,EN 30CrNiMo8,outside the screened steel and aluminum alloy families
+682,496C02F7442541748CB71233A0054097,EN 12Ni19,outside the screened steel and aluminum alloy families
+683,5F97BDB4F65940518B5BF4F8E5B7B0EC,EN X8Ni9,outside the screened steel and aluminum alloy families
+684,B2A1E48B0B204BE3BD65A6EB30A85ACF,EN X6Cr13,outside the screened steel and aluminum alloy families
+685,AC514ACF5FCF432282E33AF0F6930DEA,EN X12Cr13,outside the screened steel and aluminum alloy families
+686,6434334227E24F6CA2347FAD0502F8C0,EN X20Cr13,outside the screened steel and aluminum alloy families
+687,71CC033017AD404C828F702B905F4AC6,EN X30Cr13,outside the screened steel and aluminum alloy families
+688,1D71BBCEC2EE4490A4500D136C6828D4,EN X6Cr17,outside the screened steel and aluminum alloy families
+689,84F6ACBFC0CF4E6395B4F92CEB11423C,EN X17CrNi16-2,outside the screened steel and aluminum alloy families
+690,E26A226C50574AF59134D7BF3619B1F1,EN X5CrNi18-10,outside the screened steel and aluminum alloy families
+691,57B4505C99E049FC9551AB6962801497,EN X8CrNiS18-9,outside the screened steel and aluminum alloy families
+692,CBEEB275FD574B04914F167DF935366F,EN X6CrNiTi18-10,outside the screened steel and aluminum alloy families
+693,5A3646F7BBF141709D8ACEC6AE99C79E,EN X2CrNi19-11,outside the screened steel and aluminum alloy families
+694,3F9F152CE7BF46A897B3DEA95585BDBC,EN X2CrNiN18-10,outside the screened steel and aluminum alloy families
+695,E003D30CA9ED48C78FCFAEB28908072A,EN X5CrNiMo17-12-2,outside the screened steel and aluminum alloy families
+696,636E51C0C9354CACBC643A0A7A6A81BF,EN X6CrNiMoTi17-12-2,outside the screened steel and aluminum alloy families
+697,2225ECE949314512BF5694EBA0B416A5,EN X2CrNiMo17-12-2,outside the screened steel and aluminum alloy families
+698,1A51255F5CEB4DB1A073AD308BFFE364,EN X2CrNiMo18-14-3,outside the screened steel and aluminum alloy families
+699,9791D8528C314FC3BD027CF5B06A8D8F,EN X3CrNiMo17-13-3,outside the screened steel and aluminum alloy families
+700,EF3968EC9BF84123A771E664ACC429DE,EN X2CrNiMoN17-11-2,outside the screened steel and aluminum alloy families
+701,75051A164E174F6892A8FFD577FC2D7E,EN X2CrNiMoN17-13-3,outside the screened steel and aluminum alloy families
+702,81FBB357C50744B6B1CBF90E2379491C,EN X2CrNiMoN22-5-3,outside the screened steel and aluminum alloy families
+703,9B95B62720FB45BE8832AF1F00A62242,EN X12CrMnNiN18-9-5,outside the screened steel and aluminum alloy families
+704,C0F4154C89784069A14C9A32F2CBDD04,Grey cast iron,outside the screened steel and aluminum alloy families
+705,2C467C9CBA4F449AA13EC0116C8974AA,Grey cast iron,outside the screened steel and aluminum alloy families
+706,E5E86B5128584526A180C027C62AB562,Grey cast iron,outside the screened steel and aluminum alloy families
+707,DB4673C07A114B05B9607EC42694CE8F,Grey cast iron,outside the screened steel and aluminum alloy families
+708,AB6B9B6C0CA4463FACAE9329194C4A1E,Grey cast iron,outside the screened steel and aluminum alloy families
+709,7DBFB04C1FC64CEDBA13D0E270AC81E7,Nodular cast iron,outside the screened steel and aluminum alloy families
+710,116555FA870F415AA8C737D5FCC805E2,Nodular cast iron,outside the screened steel and aluminum alloy families
+711,7E6649032AB14C3F9230505A8676E601,Nodular cast iron,outside the screened steel and aluminum alloy families
+712,D3F1A1C807034BC0A534DE04E49756D0,Nodular cast iron,outside the screened steel and aluminum alloy families
+713,0523743E36A34D3D86DBD2082B086F59,Malleable cast iron,outside the screened steel and aluminum alloy families
+714,4E3DCEFBB9204870B94C71AD5222F168,Malleable cast iron,outside the screened steel and aluminum alloy families
+715,FE7FF532746E4CF5844BA08CE3E023C5,DIN 9SMn28,outside the screened steel and aluminum alloy families
+716,2C6DEC2C54214F3C90940A36A525637B,DIN 10S2O,outside the screened steel and aluminum alloy families
+717,5B4E7DF92C2643898F27C68CFE64005F,DIN 35S20,outside the screened steel and aluminum alloy families
+718,753D817841D24C27A3E927D2FF411722,DIN USt1303,outside the screened steel and aluminum alloy families
+719,DAF3736C7E6D423EBFF65DE11BE3BE0A,DIN St1405,outside the screened steel and aluminum alloy families
+720,2DD721EBB06240B69DACC272CB8505D3,DIN St1203,outside the screened steel and aluminum alloy families
+721,153048B527FE42908AB60A008FAA0F44,DIN USt34-2,outside the screened steel and aluminum alloy families
+722,5036373A6396468E901409826B62E7D6,DIN St34-2BK,outside the screened steel and aluminum alloy families
+723,46D4E5EB4CDB47AB839368AC95D7AF58,DIN St37.0,outside the screened steel and aluminum alloy families
+724,95C62314D552429FA1095D4F802F99A6,DIN HI,outside the screened steel and aluminum alloy families
+725,6CA0A8468F464BE3A8AE9D2C9DDDCAB3,DIN St37-2,outside the screened steel and aluminum alloy families
+726,92592623D229456BAC231D80C7CDBBCB,DIN St37-2BK,outside the screened steel and aluminum alloy families
+727,47CC051C3B764C7E85720C46AD2EBC1C,DIN RSt37-2,outside the screened steel and aluminum alloy families
+728,460865409E8F4CA695EAEF6780D22D29,DIN St37-3,outside the screened steel and aluminum alloy families
+729,C8ED00D82DF54A9D96C357AF4F8EAF41,DIN HII,outside the screened steel and aluminum alloy families
+730,1291522DB47944A086849FC9279F7C26,DIN St44-2,outside the screened steel and aluminum alloy families
+731,060B53CEBC6148B48B83E603E5F55686,DIN St44.0,outside the screened steel and aluminum alloy families
+732,B800C69322CC4B758C436882825C2998,DIN St44-3,outside the screened steel and aluminum alloy families
+733,DE3BBE82780444C4A14D8D940120CBB4,DIN St50-2,outside the screened steel and aluminum alloy families
+734,9D142F88A1334581B35A1C9D8B1F8649,DIN St52-3,outside the screened steel and aluminum alloy families
+735,E8C08C4798D6433B93782FE4443B80D3,DIN St52.0,outside the screened steel and aluminum alloy families
+736,C9E238938A98409DB2F15524021B07E0,DIN St52-3BK,outside the screened steel and aluminum alloy families
+737,7771FA0D03754033B2E18BA6731562C3,DIN St60-2,outside the screened steel and aluminum alloy families
+738,ADB03AA31129495E8E1FBC6F039C6B25,DIN St70-2,outside the screened steel and aluminum alloy families
+739,2E35C06B85C746159D01D9ACC5F2E753,DIN Ck10,outside the screened steel and aluminum alloy families
+740,EF9F8066CC454980B17BC7EFDC390D93,DIN Ck15,outside the screened steel and aluminum alloy families
+741,8C6C540279BD498A99B82EDFF052CEBD,DIN Ck22,outside the screened steel and aluminum alloy families
+742,D6D0B490B8B2419183D7BCF2129C43FC,DIN Ck25,outside the screened steel and aluminum alloy families
+743,C514F71B343148CCA28673A84DE9AF95,DIN Ck30,outside the screened steel and aluminum alloy families
+744,86B945E2C1724C33A3587436B716C7B2,DIN Ck35,outside the screened steel and aluminum alloy families
+745,5C4FF234703545289EE19A0833101B5E,DIN Cf35,outside the screened steel and aluminum alloy families
+746,398C1E1FD3E04EDD8BFA0F64CA7DB4E3,DIN Ck40,outside the screened steel and aluminum alloy families
+747,9E0DD94A67B54CDD9C790D1BF3907F4D,DIN Ck45,outside the screened steel and aluminum alloy families
+748,87E9DC38DF644E869AFDDA1DC8DFF406,DIN Ck45,outside the screened steel and aluminum alloy families
+749,1BB6F38364A249D0BE83019F28A7D732,DIN Cf45,outside the screened steel and aluminum alloy families
+750,4A9342B25BD74BD2A1DA32574D54326B,DIN Ck50,outside the screened steel and aluminum alloy families
+751,BA9CC68145EA469B878B8F69081B1F75,DIN Cf53,outside the screened steel and aluminum alloy families
+752,BC22FCA532E240DF80FA93C5E93493FD,DIN Ck55,outside the screened steel and aluminum alloy families
+753,AC779B077202436BB66B8EFAD451F5DD,DIN Ck60,outside the screened steel and aluminum alloy families
+754,817CE32212934D66984CD889FCAB0890,DIN Ck60,outside the screened steel and aluminum alloy families
+755,F7F9DEA5FDFB45D39AA5E4035F90FA3D,DIN Ck60,outside the screened steel and aluminum alloy families
+756,2EAB133B84AD44AA96A30F0218CDCE42,DIN 17Mn4,outside the screened steel and aluminum alloy families
+757,FFBC4E94E5F448D3B038350B5D4F6092,DIN 28Mn6,outside the screened steel and aluminum alloy families
+758,A5F18F6ADFDA486EAC6B0C9D6C414A9C,DIN 17Cr3,outside the screened steel and aluminum alloy families
+759,D46C2765CB1A45DABA3B8B320EA26CE4,DIN 34Cr4,outside the screened steel and aluminum alloy families
+760,CBE804E8EDD24674B4845427E0D7F1E9,DIN 37Cr4,outside the screened steel and aluminum alloy families
+761,79234A5681094DFEB5322196ED69FBB0,DIN 37Cr4,outside the screened steel and aluminum alloy families
+762,87E460E8514848A5979B5C0EE40875F7,DIN 37Cr4,outside the screened steel and aluminum alloy families
+763,E296EBBDE42B41F79772BEFCD98C8FB2,DIN 38Cr4,outside the screened steel and aluminum alloy families
+764,018AB2D4F4BF4C059822204F2B34036B,DIN 41Cr4,outside the screened steel and aluminum alloy families
+765,808F0457BD5048C6B243839C90D796E7,DIN 42Cr4,outside the screened steel and aluminum alloy families
+766,C6D2296C3D724B26843190B898FBEA66,DIN 37CrS4,outside the screened steel and aluminum alloy families
+767,4355A43BF3624316B39C5E175EFAEE57,DIN 41CrS4,outside the screened steel and aluminum alloy families
+768,23D1D92AC5F144C98FFC11C4F7F61F06,DIN 55Cr3,outside the screened steel and aluminum alloy families
+769,E7E8267080CB49159F0667806C88FFAE,DIN 16MnCr5,outside the screened steel and aluminum alloy families
+770,A26ABE82DCCB41F882C7ADD8BE05D5A6,DIN 20MnCr5,outside the screened steel and aluminum alloy families
+771,18A461D0377E48D09A0A54EC633B1053,DIN 54SiCr6,outside the screened steel and aluminum alloy families
+772,6149B8C0E9D9402F97F6FA4225A8C9A6,DIN 15Mo3,outside the screened steel and aluminum alloy families
+773,548FA7C3DA3E4D77BA606B9FC2462B3E,DIN 13CrMo4,outside the screened steel and aluminum alloy families
+774,3E35A028495C4529BE06B3BE70671837,DIN WTSt52-3,outside the screened steel and aluminum alloy families
+775,BADCBF83DAE549AF971A538D56499070,DIN 25CrMo4,outside the screened steel and aluminum alloy families
+776,F5DD0CE18CCA4AB0963DC070B3FDE622,DIN 34CrMo4,outside the screened steel and aluminum alloy families
+777,62B92DCEAA254E9CACC84EBA2B3D62C2,DIN 42CrMo4,outside the screened steel and aluminum alloy families
+778,017E161FC1AB481BAA3085A93FBB348D,DIN 41CrMo4,outside the screened steel and aluminum alloy families
+779,A6CADCF413164B0BA1A25D170A349604,DIN 49CrMo4,outside the screened steel and aluminum alloy families
+780,AAB410FF9584401AB8D5496136B30582,DIN 30CrV9,outside the screened steel and aluminum alloy families
+781,F602C0CB5D64499391D247D56AAC63C4,DIN 42CrV6,outside the screened steel and aluminum alloy families
+782,E6148F6E86804EA39789EB3C25E764B1,DIN 42CrV6,outside the screened steel and aluminum alloy families
+783,2D0193ACC9B24753A7BF3C717ABB7297,DIN 50CrV4,outside the screened steel and aluminum alloy families
+784,35908EEF82FA4FB0B26745D38E6F2869,DIN 10CrMo9-10,outside the screened steel and aluminum alloy families
+785,106995BA190344E19AFB67748C8552D2,DIN 41CrAlMo7,outside the screened steel and aluminum alloy families
+786,E69F23C5E3BB412D9DA061F86BD84B08,DIN 32CrMo12,outside the screened steel and aluminum alloy families
+787,1148310FC45847F885F33111221D8935,DIN 31CrMo12,outside the screened steel and aluminum alloy families
+788,2D84CF3A0A1A488BAC8C15B9583815E9,DIN 17CrNiMo6,outside the screened steel and aluminum alloy families
+789,F405DAFDFAA84640BA5DE23442FB6C64,DIN 10Ni14,outside the screened steel and aluminum alloy families
+790,0BAB34FE953946D6B92D4AADB8484755,DIN 34CrNiMo6,outside the screened steel and aluminum alloy families
+791,D10071F738114EA3A8DAB3F35292FF5F,DIN 30CrNiMo8,outside the screened steel and aluminum alloy families
+792,39CBE7CC69134E52A9F51BDF30DD2E23,DIN 12Ni19,outside the screened steel and aluminum alloy families
+793,0E0A43E9812245E69548E949D588DAEE,DIN X8Ni9,outside the screened steel and aluminum alloy families
+794,628657BBE8014D89827B813875ADAD00,DIN X6Cr13,outside the screened steel and aluminum alloy families
+795,295573032E8640EF91D5012A85CE17D1,DIN X6Cr17,outside the screened steel and aluminum alloy families
+796,6A48AEBF08924431B12DFDAB344CBEE9,DIN X10Cr13,outside the screened steel and aluminum alloy families
+797,DC25B5D2FCFC485A9EFBCAE206C76F27,DIN X20Cr13,outside the screened steel and aluminum alloy families
+798,5F3256712F114411887EEC9780C0D94F,DIN X30Cr13,outside the screened steel and aluminum alloy families
+799,203736B8838A4EE9BEA1883B9A95DBB8,DIN X45CrSi93,outside the screened steel and aluminum alloy families
+800,6C4F4BDA088B4F36A8E809EDB80E04B3,DIN X6CrAl13,outside the screened steel and aluminum alloy families
+801,37C3E72BAF744E028DADFDE7E246961C,DIN X20CrNi172,outside the screened steel and aluminum alloy families
+802,B41AFDB601F440E9A14E47573E5892AF,DIN X85CrMoV182,outside the screened steel and aluminum alloy families
+803,9B053F4E56E845EF8295E4A285397E0E,DIN X5CrNi1810,outside the screened steel and aluminum alloy families
+804,0A8BCDF382474A5EAA67736E4AFE8399,DIN X10CrNiS189,outside the screened steel and aluminum alloy families
+805,41074C92CC2E433EA5CE8790FBB0877F,DIN X6CrNiTi1810,outside the screened steel and aluminum alloy families
+806,F4C192049277430C876F6626D3D46626,DIN X2CrNi1911,outside the screened steel and aluminum alloy families
+807,F69AEB2481DA4C0CB6D710A90ED5D243,DIN X2CrNiN1810,outside the screened steel and aluminum alloy families
+808,3F4672A8B7E641D3ADD6704197F09BC4,DIN X5CrNiMo17122,outside the screened steel and aluminum alloy families
+809,263AE97BC29342EE8CEB18991CFB1E52,DIN X6CrNiMoTi17122,outside the screened steel and aluminum alloy families
+810,8ED00023D84045898C15D0D060B8E14B,DIN X2CrNiMo17132,outside the screened steel and aluminum alloy families
+811,1DC972DDDF644E2DA1DD6196F0F5CEB6,DIN X2CrNiMo18143,outside the screened steel and aluminum alloy families
+812,6363DF516C5D4E189029B7E6AAD1AC9F,DIN X5CrNiMo17133,outside the screened steel and aluminum alloy families
+813,64D59CE9736142A6A95E9494EDA35736,DIN X2CrNiMoN17122,outside the screened steel and aluminum alloy families
+814,AF88CF32573E4E10A619AEC9D9DC27B9,DIN X2CrNiMoN17133,outside the screened steel and aluminum alloy families
+815,B6FF6CED94CD4037A777F44672FD1A20,DIN X2CrNiMoN17135,outside the screened steel and aluminum alloy families
+816,EAAEB66F2BC64E3F85B747F1BB1C86D6,DIN X8CrMnNi188,outside the screened steel and aluminum alloy families
+817,73FFC08359D84E30961BBB085E50F5C3,DIN X53CrMnNiN219,outside the screened steel and aluminum alloy families
+818,315D13BE33A64CD381800BBED59F1D98,DIN GG - 15,outside the screened steel and aluminum alloy families
+819,B9D2881D5CCF445E94B9D329EA0FC072,DIN GG - 20,outside the screened steel and aluminum alloy families
+820,39B4E041AEFE4513992D38FF49625B0C,DIN GG - 25,outside the screened steel and aluminum alloy families
+821,421CD252FD114CF59B4B1EA2BDA1E792,DIN GG - 30,outside the screened steel and aluminum alloy families
+822,671C969C73D845AB99728BAEFF4FE7BA,DIN GG - 35,outside the screened steel and aluminum alloy families
+823,B4E67D1F8B5C4102929F06003EC9D570,DIN GGG - 50,outside the screened steel and aluminum alloy families
+824,F22AF5BA4B864B409D0617B664502E51,DIN GGG - 60,outside the screened steel and aluminum alloy families
+825,D2E88FD9BB6849A69C01DEAF48A64170,DIN GGG - 70,outside the screened steel and aluminum alloy families
+826,7C0C12B6DF9F4687B8A3D2426801747B,DIN GGG - 80,outside the screened steel and aluminum alloy families
+827,19680BEF68984882AAEAAC894650F1C5,DIN GTS - 40,outside the screened steel and aluminum alloy families
+828,39F59032E799471AB11F855D01D3AB23,DIN GTS - 50,outside the screened steel and aluminum alloy families
+829,75D52A8C440D479089A42EA73CDA8B7D,BS 230M07,outside the screened steel and aluminum alloy families
+830,80BB6BEED53048A49BA680CBB5400394,BS 212M36,outside the screened steel and aluminum alloy families
+831,0DEB09DD2058411FB5B89B9A937D0DB2,BS CR3GP,outside the screened steel and aluminum alloy families
+832,45DDDDC410AE4593AC71EF32DDB031BB,BS CR2PL,outside the screened steel and aluminum alloy families
+833,AE2436BCFA414E55A6751E8DC734F1C1,BS CR4GP,outside the screened steel and aluminum alloy families
+834,0B4CAFB4A1494962894DF9D4C1C6B979,BS CEW2BK,outside the screened steel and aluminum alloy families
+835,35367EBEC90145EBA0714768C3021E3D,BS CFS3NBK,outside the screened steel and aluminum alloy families
+836,7486F3A4E4914BB998B31D31D2631839,BS Grade 360,outside the screened steel and aluminum alloy families
+837,DCC947E951F34314BAC53803D040A81D,BS CEW3BK,outside the screened steel and aluminum alloy families
+838,C4EA4D96CA964ED495B520A7980424D6,BS 40B,outside the screened steel and aluminum alloy families
+839,02EC7AD97AD045F58041835975A7E00A,BS 40C,outside the screened steel and aluminum alloy families
+840,7217DB29FEA64BE79991220CA0C37198,BS Grade 430,outside the screened steel and aluminum alloy families
+841,0834785AEF91469BBB827349BCE7FDF4,BS 43B,outside the screened steel and aluminum alloy families
+842,2C9014DF534A4AF994FB347639CAC8C4,BS CFS6NBK,outside the screened steel and aluminum alloy families
+843,2A596BF1A0264F6AA8912F95B04C03F0,BS 43D,outside the screened steel and aluminum alloy families
+844,2C5F755936634A42AB7CE6B0CE3BACC1,BS 50B,outside the screened steel and aluminum alloy families
+845,D7CD41EB8C804FD8A0606A3B14BE0037,BS 50C,outside the screened steel and aluminum alloy families
+846,8FA9F4D20A8C4EECB7BAFF960DC7283B,BS 50D,outside the screened steel and aluminum alloy families
+847,3E70C0D41B894904937B577F2A82711A,BS CFS8NBK,outside the screened steel and aluminum alloy families
+848,500F402474A14F549BE14D6B3E046111,BS CEW5BK,outside the screened steel and aluminum alloy families
+849,D974FBBAF91F4404B3EE6F467D22396D,BS 55C,outside the screened steel and aluminum alloy families
+850,A343C36BE2644119AE9A1006816D700E,BS 55E,outside the screened steel and aluminum alloy families
+851,E734157F9FBD4939AFF3341432BAEB1A,BS 070M26,outside the screened steel and aluminum alloy families
+852,F2EF47866E394D26B4F475D7F3268AC3,BS 080M30,outside the screened steel and aluminum alloy families
+853,2865648283A7480CA34BD5B0EC5D8785,BS 080M36,outside the screened steel and aluminum alloy families
+854,AE1BF9864AEA43DABAE352F9F30A1E94,BS 080A35,outside the screened steel and aluminum alloy families
+855,01EBF32EDED24F6D9DCB9E123851857B,BS 080M40,outside the screened steel and aluminum alloy families
+856,DE550B472460410299C1E22E9A83DB1D,BS 080M46,outside the screened steel and aluminum alloy families
+857,14F96F25166A42439BF253A0A93F9800,BS 060A47,outside the screened steel and aluminum alloy families
+858,1B7045AE71C94EE2B973B0A0ADA74EE6,BS 080M50,outside the screened steel and aluminum alloy families
+859,2B20E451315B4505A031289E09F6FD98,BS 060A57,outside the screened steel and aluminum alloy families
+860,293F1DF9DBA846C5BB5383CDD2A4F051,BS 070M55,outside the screened steel and aluminum alloy families
+861,5A4FCD16440844BCAA6F86F6F2ED5CE8,BS 150M19,outside the screened steel and aluminum alloy families
+862,81E6CA9AA5EA4282A2C35356AA77190F,BS 251A58,outside the screened steel and aluminum alloy families
+863,38BA4687674943F88E69AADF4B11C03A,BS 530A36,outside the screened steel and aluminum alloy families
+864,A573913C110948EEB6A81946B4922E5D,BS 530M40,outside the screened steel and aluminum alloy families
+865,BC178276A1D54F8EA3B4617E9D08F77C,BS 530M40,outside the screened steel and aluminum alloy families
+866,04BED8AD04184C4BA75D239F030C4665,BS 525A60,outside the screened steel and aluminum alloy families
+867,4AE1DD81FC064300B3EC6A0C4AB9A93D,BS 708A25,outside the screened steel and aluminum alloy families
+868,23D76C96B0EE4AD68298AFAF51A8E4B4,BS 708A37,outside the screened steel and aluminum alloy families
+869,456E757EF05D47D4A15AA19E2000A21D,BS 708M40,outside the screened steel and aluminum alloy families
+870,1012817F644D41CFB9913D6830C79CEA,BS 708M40,outside the screened steel and aluminum alloy families
+871,8D4AADB71DE54BA1B321B6976432F2D4,BS 735A51,outside the screened steel and aluminum alloy families
+872,6FEC26ACDFAB4904AE30C09EF84E4C8E,BS 905M39,outside the screened steel and aluminum alloy families
+873,0F9770F3EA654AD384F5041C9D10373D,BS 722M22,outside the screened steel and aluminum alloy families
+874,EDED3AECAEF7435C8F87718F355C13C4,BS 722M24,outside the screened steel and aluminum alloy families
+875,07747B01E7EA411FA26300F4511B9D2B,BS 817M40,outside the screened steel and aluminum alloy families
+876,ABD4A0740F21403FAC2247080232062C,BS 403S17,outside the screened steel and aluminum alloy families
+877,C13F709B439946F98FA84910E588F615,BS 410S21,outside the screened steel and aluminum alloy families
+878,BF4AE013B68C4138A3132DCCF768DA22,BS 420S37,outside the screened steel and aluminum alloy families
+879,22EA81A0B1904D9CA5207F4733E87A14,BS 430S17,outside the screened steel and aluminum alloy families
+880,A70E929E35A4473F886D61E2373D5331,BS 401S45,outside the screened steel and aluminum alloy families
+881,7286C586786C46C1BB6AF87F846A700F,BS 431S29,outside the screened steel and aluminum alloy families
+882,42AFC27D7763421DA2513E58C7948D3E,BS 304S15,outside the screened steel and aluminum alloy families
+883,DE04F22800C443C580B4D2158A0B4DB0,BS 303S31,outside the screened steel and aluminum alloy families
+884,72B583C497E74CAF8165DC5D1B1812ED,BS 321S31,outside the screened steel and aluminum alloy families
+885,0D90EDA85A5F4EB08749068A009B58BB,BS 304S11,outside the screened steel and aluminum alloy families
+886,5A8104E593A84702AAF43A589C484DD1,BS 310S31,outside the screened steel and aluminum alloy families
+887,A796DA2908F54745921497E0D127941E,BS 316S11,outside the screened steel and aluminum alloy families
+888,CBDE813232064B41997A3C2F745A9455,BS 316S31,outside the screened steel and aluminum alloy families
+889,4680262FEB4A4FC8A8C3CB694A3ACD13,BS 349S54,outside the screened steel and aluminum alloy families
+890,86F6C89E0E6C460896C217BD13D227F2,Grey cast iron,outside the screened steel and aluminum alloy families
+891,3D9E7890661246A4B0695F57B5B0E928,Grey cast iron,outside the screened steel and aluminum alloy families
+892,8C25BAE9266745C9A6C346BF8A7FEAB2,Grey cast iron,outside the screened steel and aluminum alloy families
+893,6424907FA7D5403B8939E9E41E463036,Grey cast iron,outside the screened steel and aluminum alloy families
+894,C18AF1D1F41147888EFD60CB0062549F,Grey cast iron,outside the screened steel and aluminum alloy families
+895,C2B99A98DD704343B6D8B20DD446509E,Nodular cast iron,outside the screened steel and aluminum alloy families
+896,26E4DB40EA2748799C24FEA7B75859F9,Nodular cast iron,outside the screened steel and aluminum alloy families
+897,90A3EBB6F59C44CBB60C1A37A84AF0F0,Nodular cast iron,outside the screened steel and aluminum alloy families
+898,AFADC0227D134D729262951DB0321342,Nodular cast iron,outside the screened steel and aluminum alloy families
+899,317662996418427C88ADEEFBC7918FB6,Malleable cast iron,outside the screened steel and aluminum alloy families
+900,A7AF53FD316149678711552C14012834,Malleable cast iron,outside the screened steel and aluminum alloy families
+901,D7661E1A858C4AB6B0066BB624C7D3FD,CSN 10370,outside the screened steel and aluminum alloy families
+902,752BBEB335E749FB934A6538F7B65D41,CSN 11110,outside the screened steel and aluminum alloy families
+903,BABA28E25972478490DECA95179DBB2D,CSN 11110,outside the screened steel and aluminum alloy families
+904,3A16734656314656A39D15FB6C5ACB13,CSN 11120,outside the screened steel and aluminum alloy families
+905,370F0432806344DCBBA8BB75DDCC91F4,CSN 11140,outside the screened steel and aluminum alloy families
+906,1D63EED662084277BD79644AD7C7B12B,CSN 11301,outside the screened steel and aluminum alloy families
+907,854EF13992D046A9ADD93B0D1D4DAA46,CSN 11305,outside the screened steel and aluminum alloy families
+908,B4D9F92FAFC2476A8EDC9AE6BF5E440E,CSN 11321,outside the screened steel and aluminum alloy families
+909,6D78A3206DDC4526AF8DB6258EBC29E9,CSN 11343,outside the screened steel and aluminum alloy families
+910,4D6AEBE5539340DCA0795CE8F15B4292,CSN 11353,outside the screened steel and aluminum alloy families
+911,DB5C76F007DF477C87371EF0C52CCB00,CSN 11368,outside the screened steel and aluminum alloy families
+912,00CEC88C0A774F8081254D2E4486EA9E,CSN 11373,outside the screened steel and aluminum alloy families
+913,08CBB25EDC544416A785BE74DE6D4235,CSN 11378,outside the screened steel and aluminum alloy families
+914,32EA85DB37E649CAA3012421660FC314,CSN 11418,outside the screened steel and aluminum alloy families
+915,18A1DDA397B94D398194A0D2424BD3C6,CSN 11423,outside the screened steel and aluminum alloy families
+916,AC927F8962CD4EA499C12C53270479AB,CSN 11448,outside the screened steel and aluminum alloy families
+917,E1915739E73B425284DA612D17D919EC,CSN 11453,outside the screened steel and aluminum alloy families
+918,F2F3E05E6BC5493C8B7A09BF552AE71D,CSN 11500,outside the screened steel and aluminum alloy families
+919,3207F3443BC944D6A71BE094218A32EE,CSN 11503,outside the screened steel and aluminum alloy families
+920,2DD5A71625024C9E96FA482F6A23CE4A,CSN 11523,outside the screened steel and aluminum alloy families
+921,16EB035812B44324BCD673AC0E1C3F0A,CSN 11600,outside the screened steel and aluminum alloy families
+922,7C15C7F066F94306893EFA9BB9360CA1,CSN 11600,outside the screened steel and aluminum alloy families
+923,B3589CC8EF9A441AA52E0118F2DDC630,CSN 11700,outside the screened steel and aluminum alloy families
+924,3C0A46967BE1471E9C80154AA48E323C,CSN 11700,outside the screened steel and aluminum alloy families
+925,9802A02A30884E78BFE92B588959CCD3,CSN 12010,outside the screened steel and aluminum alloy families
+926,7FBE7CDD68BD4827BE6CB8E1242E336D,CSN 12020,outside the screened steel and aluminum alloy families
+927,682A45A3B8F840F69DC62C751EEBA74F,CSN 12020,outside the screened steel and aluminum alloy families
+928,04DC15FE834F403D9D4CF400B2D09294,CSN 12024,outside the screened steel and aluminum alloy families
+929,05829745D8D44E28A0C19EEBB50A33AF,CSN 12030,outside the screened steel and aluminum alloy families
+930,8B858F398EFF4ECCBC07DCE18D567060,CSN 12031,outside the screened steel and aluminum alloy families
+931,A875E1D07AA34B14A63AE63EE1C07479,CSN 12040,outside the screened steel and aluminum alloy families
+932,B9CF9E072CAE4A9487D66ADFDECC59F8,CSN 12041,outside the screened steel and aluminum alloy families
+933,200B37DE443445FAA4388F72DDD0A838,CSN 12050,outside the screened steel and aluminum alloy families
+934,EB9664C296164812BE5308AEF71BD443,CSN 12050,outside the screened steel and aluminum alloy families
+935,5134A9086DDC4CA58CB62F1DDB69161A,CSN 12051,outside the screened steel and aluminum alloy families
+936,3A9F4DBCD4514504AAD429A3951186AB,CSN 12060,outside the screened steel and aluminum alloy families
+937,DA7DBCE9D78943369999A9D9F4E67B77,CSN 12061,outside the screened steel and aluminum alloy families
+938,1E85BE23A7F24714B2D73874CEAB59BF,CSN 12071,outside the screened steel and aluminum alloy families
+939,E518BE37B85441789E82A00D5E8D8CFA,CSN 13030,outside the screened steel and aluminum alloy families
+940,D4C62B03381F496290BC3D4AF3FA6BF4,CSN 13141,outside the screened steel and aluminum alloy families
+941,2C6905335F7A41FEB4E74FC6BF9E8F48,CSN 13180,outside the screened steel and aluminum alloy families
+942,384DA5B37A2749CD914FDD72C3B2F35F,CSN 13220,outside the screened steel and aluminum alloy families
+943,06F490BB8D244A5BA8F3895B7F1377BC,CSN 13221,outside the screened steel and aluminum alloy families
+944,1029CA87EA944C6AA950206A5C7563C7,CSN 13240,outside the screened steel and aluminum alloy families
+945,7B332A55B6D3414FB534A85C951B3571,CSN 13242,outside the screened steel and aluminum alloy families
+946,0BC41A8309794912B659CC7B6DB9C709,CSN 13251,outside the screened steel and aluminum alloy families
+947,5ABC833B24BA48ABA0780E851E4536FB,CSN 13270,outside the screened steel and aluminum alloy families
+948,DFC06C81A4C14137BDAA705AC21AB8E0,CSN 14120,outside the screened steel and aluminum alloy families
+949,AD915B0D96FC47478B9EBB7085F047D7,CSN 14140,outside the screened steel and aluminum alloy families
+950,83FA2F0623674B699D2282545F792329,CSN 14140,outside the screened steel and aluminum alloy families
+951,EB8F03A50031447BAB40882262C24B09,CSN 14140,outside the screened steel and aluminum alloy families
+952,6A660927ED404768A5CD2847FF82AB6F,CSN 14141,outside the screened steel and aluminum alloy families
+953,E8B880AB764A4F9D8A638EC807F113F0,CSN 14146,outside the screened steel and aluminum alloy families
+954,BAEA4E2EBC1F4D75920461C87C729C6A,CSN 14148,outside the screened steel and aluminum alloy families
+955,5C14EF8D49D24D1FBC3C6C684948763C,CSN 14220,outside the screened steel and aluminum alloy families
+956,EF74302A92834C2682E6CFCB4C5FDF03,CSN 14220,outside the screened steel and aluminum alloy families
+957,C90C788C805D4147ABFD370456925229,CSN 14221,outside the screened steel and aluminum alloy families
+958,2A545C9ECB71499E8386FDC34C6C2DE2,CSN 14223,outside the screened steel and aluminum alloy families
+959,8141DB0C951D4A0A926D524A0334C2C0,CSN 14230,outside the screened steel and aluminum alloy families
+960,38D673E274C24473B1C276B309AE3056,CSN 14260,outside the screened steel and aluminum alloy families
+961,9AFF196AE4324ED3912DA059A8E3215D,CSN 14262,outside the screened steel and aluminum alloy families
+962,292F060254C4455F875D0F0B90640D86,CSN 15020,outside the screened steel and aluminum alloy families
+963,C7CE2826803E4C408128F4F6BB7BAE40,CSN 15121,outside the screened steel and aluminum alloy families
+964,FF2A4783912E442A8318F7AE266B8874,CSN 15127,outside the screened steel and aluminum alloy families
+965,0D323F4BEB9E4948AA9E7D79F842808A,CSN 15130,outside the screened steel and aluminum alloy families
+966,34702A70056143E78F52B5D87038ABE9,CSN 15131,outside the screened steel and aluminum alloy families
+967,570E0AEA3F4C43B1940F45F657B5F587,CSN 15141,outside the screened steel and aluminum alloy families
+968,1E6C35A6DEDF4DF8B9FAB70A0343BD86,CSN 15142,outside the screened steel and aluminum alloy families
+969,A74A248857C247619ED42FB0899EE115,CSN 15217,outside the screened steel and aluminum alloy families
+970,57D8B085DC9D4CAB8FDBF53EAB7EE4C6,CSN 15222,outside the screened steel and aluminum alloy families
+971,8BE78BB91D31425A9FA6DCA4E7E8080C,CSN 15230,outside the screened steel and aluminum alloy families
+972,F1863159D961412D983261D160296842,CSN 15230,outside the screened steel and aluminum alloy families
+973,F0C2CEDE8F094078927E546F496F91A4,CSN 15241,outside the screened steel and aluminum alloy families
+974,40AFCA2B21F74E238846D31A3326E63F,CSN 15241,outside the screened steel and aluminum alloy families
+975,693D02403B4E4CF7B78F7331181A6B60,CSN 15241,outside the screened steel and aluminum alloy families
+976,D2C13AF6C2DF4DF09981877790E98045,CSN 15260,outside the screened steel and aluminum alloy families
+977,37BF4E537333483F92F99B14D39A7E6D,CSN 15313,outside the screened steel and aluminum alloy families
+978,6FF182E35B814CEC8BDE2069BD38D096,CSN 15330,outside the screened steel and aluminum alloy families
+979,0DE715941D354FB5AA7CC63F4F6925E5,CSN 15340,outside the screened steel and aluminum alloy families
+980,DA5EBAD9FB5645E3968B6D345277EB50,CSN 15432,outside the screened steel and aluminum alloy families
+981,25838820E91047819DDE322E300D32D8,CSN 16220,outside the screened steel and aluminum alloy families
+982,B32C6452023E4F60A7F3F21FE4664206,CSN 16223,outside the screened steel and aluminum alloy families
+983,C61ABE047B114D0D8DC8F78CB713DFA9,CSN 16321,outside the screened steel and aluminum alloy families
+984,D373ABC2B07F40E9B03246966AB4C9F5,CSN 16326,outside the screened steel and aluminum alloy families
+985,0829A7D8687C408AA22C10EC4B8E5727,CSN 16329,outside the screened steel and aluminum alloy families
+986,28501D72F4DC4A9FA1CB4A6F868B78D8,CSN 16343,outside the screened steel and aluminum alloy families
+987,6DCF6963342F4600B9EA0778F7D9F809,CSN 16420,outside the screened steel and aluminum alloy families
+988,75C66ECB2FBC43C581BD39A867852B5F,CSN 16430,outside the screened steel and aluminum alloy families
+989,AEB126458B7E4A61A1AEDDED8287AE65,CSN 16527,outside the screened steel and aluminum alloy families
+990,6BBE0D49855541AEABB5DCB24939F4EB,CSN 16640,outside the screened steel and aluminum alloy families
+991,B7A8C8390B3446D6A44E1AFE4BEDF66E,CSN 17020,outside the screened steel and aluminum alloy families
+992,C7FBE24001EC4209A1028D335F31F2B2,CSN 17021,outside the screened steel and aluminum alloy families
+993,C4CAD1DBCF6D41F7859386FCFC2D17BF,CSN 17022,outside the screened steel and aluminum alloy families
+994,16F3B2BFC6284AD0BC47B86D40F8EB3D,CSN 17023,outside the screened steel and aluminum alloy families
+995,3B3FC581B8A14EA19DD114CE4AC8BED0,CSN 17040,outside the screened steel and aluminum alloy families
+996,77A679AFD6E843988578CE612F90F4F1,CSN 17041,outside the screened steel and aluminum alloy families
+997,53C1804272C5409283766ED247812947,CSN 17113,outside the screened steel and aluminum alloy families
+998,A5027A557A2C48D1B67070321B943812,CSN 17115,outside the screened steel and aluminum alloy families
+999,A69001FF84164B5588EF5A1EDCBD04E7,CSN 17125,outside the screened steel and aluminum alloy families
+1000,263BE14D7BFB49D292017CEB5B26A6A7,CSN 17145,outside the screened steel and aluminum alloy families
+1001,3AC594E9A229489E89900C44FC73C9CA,CSN 17150,outside the screened steel and aluminum alloy families
+1002,F77B764D8BE6413DA06BA4BC77EAD81B,CSN 17240,outside the screened steel and aluminum alloy families
+1003,651D04A0068A42F69E5E44FCE301BB60,CSN 17241,outside the screened steel and aluminum alloy families
+1004,0B13F5E98BF443E29FF78C5492B96A1C,CSN 17243,outside the screened steel and aluminum alloy families
+1005,BB6FCC0057F44567B485C3145B5163FB,CSN 17246,outside the screened steel and aluminum alloy families
+1006,9E3327F24ADC45CC8CE9B145FEAC918C,CSN 17247,outside the screened steel and aluminum alloy families
+1007,45A71A3054364ED1A15E923C07502694,CSN 17248,outside the screened steel and aluminum alloy families
+1008,BAC76EEBD62745F8A7EFBBA36C2EC284,CSN 17249,outside the screened steel and aluminum alloy families
+1009,3699070D572F479DBC459037492AEB77,CSN 17251,outside the screened steel and aluminum alloy families
+1010,2AA7848914EB4459975FC390A231EE8B,CSN 17253,outside the screened steel and aluminum alloy families
+1011,423C4BB556F24A43A31C76B990C88912,CSN 17255,outside the screened steel and aluminum alloy families
+1012,694A4083E7B24A31B9622E97ABC338BB,CSN 17256,outside the screened steel and aluminum alloy families
+1013,67424346CF40493686753327AF959D44,CSN 17259,outside the screened steel and aluminum alloy families
+1014,6BE0AFED85484C78AAAF172E3574E5AD,CSN 17265,outside the screened steel and aluminum alloy families
+1015,30DA2B0FA43E4CDCA1B6B20661035623,CSN 17346,outside the screened steel and aluminum alloy families
+1016,B8A6680CFE084B609F5A92ED0FD86CE1,CSN 17348,outside the screened steel and aluminum alloy families
+1017,3ED8501337E64261A21D85135E6D65EA,CSN 17359,outside the screened steel and aluminum alloy families
+1018,8F0A2C451F734FC0B179F0E5B7B059E6,CSN 17460,outside the screened steel and aluminum alloy families
+1019,BD311D6521CE4B0891AF68E593010401,CSN 17465,outside the screened steel and aluminum alloy families
+1020,2027771B87F347B2ACDE214C4D189F23,CSN 17501,outside the screened steel and aluminum alloy families
+1021,5DD753EDE31A46DF95541C6415DBEE06,CSN 422303,outside the screened steel and aluminum alloy families
+1022,A8B96C59993A4799AB967BCC23F86478,CSN 422304,outside the screened steel and aluminum alloy families
+1023,BC16650AE8DB4E8FAA01B8BA97B064EF,CSN 422305,outside the screened steel and aluminum alloy families
+1024,02E2F87FA2C8495EA1E5A000C8360791,CSN 422306,outside the screened steel and aluminum alloy families
+1025,2B94A61AB7B145CD887861F61DABC17D,CSN 422307,outside the screened steel and aluminum alloy families
+1026,0AFCAEACB18A413094FD6BBEBBB33058,CSN 422308,outside the screened steel and aluminum alloy families
+1027,C0BDB10A9D384DD2BC20BFAE193551DB,CSN 422410,outside the screened steel and aluminum alloy families
+1028,ED4091A5F2A74FA18DC358833B127594,CSN 422415,outside the screened steel and aluminum alloy families
+1029,7B01B6F42A724187B771D020A47C6736,CSN 422420,outside the screened steel and aluminum alloy families
+1030,1D567C80CB2F4570B6E3AE479108699D,CSN 422425,outside the screened steel and aluminum alloy families
+1031,6775D75F4BF74FD39C58610A50B206D0,CSN 422430,outside the screened steel and aluminum alloy families
+1032,5B878211071A45CA9BF6A20C5CE7229D,CSN 422435,outside the screened steel and aluminum alloy families
+1033,A138AEE30EE344628020468E5B9CC81E,CSN 422540,outside the screened steel and aluminum alloy families
+1034,3ACE818248164777880BA472C8E88A83,CSN 422555,outside the screened steel and aluminum alloy families
+1035,3270BB229B5E4453BD0271068AB02F35,CSN 422630,outside the screened steel and aluminum alloy families
+1036,8813715C67F14F34865BAB3811F70142,CSN 422640,outside the screened steel and aluminum alloy families
+1037,CEFAD4E4C80F4A2E9DD6F01721ECABE6,CSN 422650,outside the screened steel and aluminum alloy families
+1038,119AFD29295D46E58F2D0A9F78B3B595,CSN 242660,outside the screened steel and aluminum alloy families
+1039,C1D542A037EE4FB1A45BD459879079D7,CSN 422670,outside the screened steel and aluminum alloy families
+1040,2F6D798074A54D37AA2E199E08C671E0,CSN 422709,outside the screened steel and aluminum alloy families
+1041,7721896BB67C4CCDA25400CA27D207AF,CSN 422712,outside the screened steel and aluminum alloy families
+1042,7AC05927168C42ECACECEF29DA110574,CSN 422713,outside the screened steel and aluminum alloy families
+1043,D978D513855746EF9C1B0254F61CD469,CSN 422724,outside the screened steel and aluminum alloy families
+1044,F6F9EF914E124CE49BE7891BDCDEAC1C,CSN 422735,outside the screened steel and aluminum alloy families
+1045,D0C1D6C5F84248C082DD304A031E5CBF,CSN 422739,outside the screened steel and aluminum alloy families
+1046,ED509ECB7171419EA0334BF083C3567E,CSN 422753,outside the screened steel and aluminum alloy families
+1047,AF922B67291945C9956EF2D4BA766652,CSN 422906,outside the screened steel and aluminum alloy families
+1048,34401E7E9B1642EFAE72AD0DE084DA87,CSN 422912,outside the screened steel and aluminum alloy families
+1049,859E137DFFE04DFB8461352B0C002474,CSN 423042,outside the screened steel and aluminum alloy families
+1050,4087F3BE460F45E0867A6D3F4AB5FE6A,CSN 423044,outside the screened steel and aluminum alloy families
+1051,587D8BBFC1574EFBAA4F98FDD9A22681,CSN 423045,outside the screened steel and aluminum alloy families
+1052,F4EA505848784527A3EE92D93F7DBFE0,CSN 423047,outside the screened steel and aluminum alloy families
+1053,1C15B7832BE34F069BF4B7B3E6F3EA6D,CSN 423115,outside the screened steel and aluminum alloy families
+1054,AC598EFC3BF1449EBCC741EA3BFD563D,CSN 423119,outside the screened steel and aluminum alloy families
+1055,912E8971379D4093B4C795EA3BE9587B,CSN 423123,outside the screened steel and aluminum alloy families
+1056,CDE3F912DA91420D8415F1D2BEDE1A50,CSN 423135,outside the screened steel and aluminum alloy families
+1057,FF3EFB0BF43C4631A6A0C57983787EE0,CSN 423137,outside the screened steel and aluminum alloy families
+1058,F1718157E6214ADD94D6951AF0D4DE3C,CSN 423145,outside the screened steel and aluminum alloy families
+1059,3A0C044CD363433591DC44A41370F39E,CSN 423147,outside the screened steel and aluminum alloy families
+1060,FF82575C911C4912A53C30C686EC1F66,CSN 423210,outside the screened steel and aluminum alloy families
+1061,6E28130A64F149149AE39A1B6255F836,CSN 423212,outside the screened steel and aluminum alloy families
+1062,3550D6C5984E4AE88445F840BBA39CF8,CSN 423213,outside the screened steel and aluminum alloy families
+1063,09F1C1C04FD5467087E12BD8657AE377,CSN 423214,outside the screened steel and aluminum alloy families
+1064,C2C61F5AF1914C7B9452ED3E7A511C53,CSN 423256,outside the screened steel and aluminum alloy families
+1065,B6981ECDA26049DEA1A160322B4E4322,CSN 423311,outside the screened steel and aluminum alloy families
+1066,D03194C50E95478A9B1ACCE0EC637552,CSN 424201,outside the screened steel and aluminum alloy families
+1067,37C3DC6995574699B4D1A8D7375711FE,CSN 424203,outside the screened steel and aluminum alloy families
+1068,C672729BC0ED45DBAFADEB6AEC8C9540,CSN 424204,outside the screened steel and aluminum alloy families
+1069,8A7B805D106A481A90F2A3DA5A329DDF,CSN 424250,outside the screened steel and aluminum alloy families
+1070,28B5BBCFF79241EE90433038032F3A5A,CSN 424401,outside the screened steel and aluminum alloy families
+1071,709299E63BFF489DB47DEF5F2ADD03FB,CSN 424413,outside the screened steel and aluminum alloy families
+1072,E654D3F2BB924C22B307E8F58E4C0ADC,CSN 424415,outside the screened steel and aluminum alloy families
+1128,5A5EEA773D294C6E90E7E6EEA6ABBC5F,Steel 45 GOST 1050-88,duplicate grade with identical effective properties
+1212,0D6F5ADF90A04F798C3A8BB7D181B234,Steel 12ChN2 GOST 4543-71,duplicate grade with identical effective properties
+1340,002FA3936335435CA4CB5D7D02B2DB1C,Steel 35GL GOST 977-88,duplicate grade with identical effective properties
+1341,1AD0EDAD51484E5FB59A2BA8CC1B377C,Steel 30GSL GOST 977-88,duplicate grade with identical effective properties
+1367,378C59F3080F45BD92DB764A3BE3222D,Grey cast iron 10 GOST1412-85,outside the screened steel and aluminum alloy families
+1368,359F3D6CC51343B8B468797280C0C33A,Grey cast iron 15 GOST1412-85,outside the screened steel and aluminum alloy families
+1369,16B32086564B407F9F97ACE7F7E043B9,Grey cast iron 18 GOST1412-85,outside the screened steel and aluminum alloy families
+1370,90587431694643E69859C9144E9777C1,Grey cast iron 20 GOST1412-85,outside the screened steel and aluminum alloy families
+1371,2F0C24FD01FC458FA7268473FFCE0717,Grey cast iron 21 GOST1412-85,outside the screened steel and aluminum alloy families
+1372,49E038A93B73430F8F749FE2E87DF041,Grey cast iron 24 GOST1412-85,outside the screened steel and aluminum alloy families
+1373,E9A1864FDFC24A84A0004B1337C34B1B,Grey cast iron 25 GOST1412-85,outside the screened steel and aluminum alloy families
+1374,A4079BA342F0442C8647B1B5293836F9,Grey cast iron 30 GOST1412-85,outside the screened steel and aluminum alloy families
+1375,D0607A869A074E79AD2440F15FCE3A6C,Grey cast iron 35 GOST1412-85,outside the screened steel and aluminum alloy families
+1376,6522A2E656D74E2D9CAE49358C70D04E,Nodular cast iron 35 GOST7293-85,outside the screened steel and aluminum alloy families
+1377,4908371116314E59919DFBF156C3357D,Nodular cast iron 40 GOST7293-85,outside the screened steel and aluminum alloy families
+1378,84C104060E4B48E0AC702B40F6745DB6,Nodular cast iron 45 GOST7293-85,outside the screened steel and aluminum alloy families
+1379,510F06113FBD46538285DB950924F7EE,Nodular cast iron 50 GOST7293-85,outside the screened steel and aluminum alloy families
+1380,75E4CD3582FC466E8418E37EE88328BC,Nodular cast iron 60 GOST7293-85,outside the screened steel and aluminum alloy families
+1381,9FB21269EF1C41CBBA560ED32905D79C,Nodular cast iron 70 GOST7293-85,outside the screened steel and aluminum alloy families
+1382,BBEA1C4BE76E465698B2DD266AA8AA5C,Nodular cast iron 80 GOST7293-85,outside the screened steel and aluminum alloy families
+1383,5B818D04F5EE44D4A2949CE0FCDB1580,Nodular cast iron 100 GOST7293-85,outside the screened steel and aluminum alloy families
+1384,16B1D6A898D9430D9F90DCEAD7AFBB3D,Malleable cast iron 30-6,outside the screened steel and aluminum alloy families
+1385,D62CBE05EB014486AEE2C4CB7ED7411A,Malleable cast iron 33-8,outside the screened steel and aluminum alloy families
+1386,E0476B44DF084095AD3C4F5DF1186E0E,Malleable cast iron 35-10,outside the screened steel and aluminum alloy families
+1387,87E3834056014CE3A7C00F7CE69C7179,Malleable cast iron 37-12,outside the screened steel and aluminum alloy families
+1388,74B46BED07944C8AAFB9D037B92CBD2E,Malleable cast iron 45-7,outside the screened steel and aluminum alloy families
+1389,767B09EECFD940DC80E13A5525CA88EA,Malleable cast iron 50-5,outside the screened steel and aluminum alloy families
+1390,960DFBEC653447748E8761C312BBA522,Malleable cast iron 55-4,outside the screened steel and aluminum alloy families
+1391,0824EF2715414C3B8A69801C2CA2FD6B,Malleable cast iron 60-3,outside the screened steel and aluminum alloy families
+1392,687B63FA75DA4B78A46A4F631E2B6486,Malleable cast iron 65-3,outside the screened steel and aluminum alloy families
+1393,C5EBD58F6FCA4E98853A41E00C8295E0,Malleable cast iron 70-2,outside the screened steel and aluminum alloy families
+1394,41D68BECADF84126BD3766E311463381,Malleable cast iron 80-1.5,outside the screened steel and aluminum alloy families
+1395,C6EB559ED97E4E6B90352E1BB2F1DCA0,Malleable cast iron 40,outside the screened steel and aluminum alloy families
+1396,8624AB6182104C25907EF2E40B0D904C,NF 13MF4,outside the screened steel and aluminum alloy families
+1397,81C8B967CECD4C7792BBEA3CD1916F99,NF 35MF6,outside the screened steel and aluminum alloy families
+1398,273B970D6A2848F7B375CAA3B50BDCE7,NF XE,outside the screened steel and aluminum alloy families
+1399,A4E34084A66E4888BA1ADE0A4945F876,NF ZE,outside the screened steel and aluminum alloy families
+1400,4F6B02A5645643F9AD66E12517BF03F8,NF ZES,outside the screened steel and aluminum alloy families
+1401,926A5E7CA86948B4A4538338D5512194,NF A34-2,outside the screened steel and aluminum alloy families
+1402,ECF18B41205A4E518A74699BE37E6195,NF A37CP,outside the screened steel and aluminum alloy families
+1403,9E7EDC0104F945399A208627A77B80FC,NF A42CP,outside the screened steel and aluminum alloy families
+1404,500BD88596814FFA84621A76E01B1ADE,NF E24-2,outside the screened steel and aluminum alloy families
+1405,6997EB67121241B7905C2C7F45102E64,NF E24-3,outside the screened steel and aluminum alloy families
+1406,0C7D5CE6258242DA9FC0D6D00F4FA6D7,NF E28-2,outside the screened steel and aluminum alloy families
+1407,9CA148643BA74BF593035B669021839F,NF E28-4,outside the screened steel and aluminum alloy families
+1408,492653734E424A3083F53D1278F71099,NF A50-2,outside the screened steel and aluminum alloy families
+1409,95AEF5B2922F4827B55DFADEC2903E29,NF E36-3,outside the screened steel and aluminum alloy families
+1410,0A1B3109077F4DB1A2FC2794B75D2EB1,NF E36-4,outside the screened steel and aluminum alloy families
+1411,A77B87544CEC4750AE6EBC9D644D90BD,NF A60-2,outside the screened steel and aluminum alloy families
+1412,6AAFE3CC6EB94C4AAA1CA37D35670E27,NF A70-2,outside the screened steel and aluminum alloy families
+1413,1DBE0753C6944FC693FBA767EE19D331,NF XC10,outside the screened steel and aluminum alloy families
+1414,805879A506C045CC9FD999C58C570035,NF XC12,outside the screened steel and aluminum alloy families
+1415,AF4058C54D56458981CF5CAA7AED7614,NF XC18,outside the screened steel and aluminum alloy families
+1416,CBEAEFF8C5904BB0AD6BD048860C8B31,NF XC25,outside the screened steel and aluminum alloy families
+1417,171AD0D73B894088A6DE42D8DD5F4BC7,NF XC32,outside the screened steel and aluminum alloy families
+1418,FC96299A8A5A49F39F5A16C7CF6D4E1B,NF XC38H1,outside the screened steel and aluminum alloy families
+1419,2B2B087AD0634E339949EBFB029F732E,NF XC42TS,outside the screened steel and aluminum alloy families
+1420,57DF3CC42B604AACAB47611A706042E0,NF XC42H1,outside the screened steel and aluminum alloy families
+1421,5B0EF16408EA4D5996C2B3CABC58EB55,NF XC48H1,outside the screened steel and aluminum alloy families
+1422,8383AF04ED7B4DAB973C50C6A328AD96,NF XC42TS,outside the screened steel and aluminum alloy families
+1423,3D29E6F0C69744F3BA5334D03E721D7F,NF XC55H1,outside the screened steel and aluminum alloy families
+1424,3FA5409570264516A7A9A2C72B53A847,NF 52M4TS,outside the screened steel and aluminum alloy families
+1425,C85FE7A980DD49DA88D4D6193A9DB3BD,NF XC55H1,outside the screened steel and aluminum alloy families
+1426,EC37F3FC74C043FCA2105F9A2849480E,NF A48CP,outside the screened steel and aluminum alloy families
+1427,2A73E8AC51ED4624B1AEB8541310E706,NF 35M5,outside the screened steel and aluminum alloy families
+1428,DF825B8FAB6A4886A33A9DE53A170A13,NF 51S7,outside the screened steel and aluminum alloy families
+1429,04E58DE9E71C4BF78D727C334A27273B,NF 32C4,outside the screened steel and aluminum alloy families
+1430,784E2640430B45DC98AD3219EBE887B3,NF 38C4,outside the screened steel and aluminum alloy families
+1431,73251E953EBF4CBBAB6D5F80E814B135,NF 42C4,outside the screened steel and aluminum alloy families
+1432,CA8FAEBE9DAA4B07A71F819F19A73A60,NF 35CD4TS,outside the screened steel and aluminum alloy families
+1433,D3BF80E2D7B0435B9BD52D9AF9C32843,NF 42C4TS,outside the screened steel and aluminum alloy families
+1434,F50EE4E9BB464916B7664C72651351DD,NF 16MC5,outside the screened steel and aluminum alloy families
+1435,4384B88F4A69496DB15AD25FF397B987,NF 20MC5,outside the screened steel and aluminum alloy families
+1436,B6883BED822C4B96AB9F733D6CEC3867,NF 55C3,outside the screened steel and aluminum alloy families
+1437,A449A9B3FFEC4F8E834E602182603AE4,NF 15D3,outside the screened steel and aluminum alloy families
+1438,493669A90D964101ADB5F7E222721A0F,NF 15CD405,outside the screened steel and aluminum alloy families
+1439,1055AD3803E54A45A453D33C97D56A1C,NF 25CD4,outside the screened steel and aluminum alloy families
+1440,3F02C0E48F1D4AD2B22AF17180EA5F3C,NF 34CD4,outside the screened steel and aluminum alloy families
+1441,E48005D9413946F5B05B5C1FB7052F09,NF 42CD4,outside the screened steel and aluminum alloy families
+1442,CA0EE04DEF584D8C87FB31773FD61779,NF 42CD4TS,outside the screened steel and aluminum alloy families
+1443,629AD5668F4B41F79CBF5974C27865A2,NF 50CV4,outside the screened steel and aluminum alloy families
+1444,9A2029B38BE24DA0BFDE7E3B3A679CE6,NF 40CAD612,outside the screened steel and aluminum alloy families
+1445,33BE111F10CB43E58663FB92FBBC5C6D,NF 30CD12,outside the screened steel and aluminum alloy families
+1446,997848CD492E4D53AD288A91E36EC0D3,NF 30CD12,outside the screened steel and aluminum alloy families
+1447,00AE0B08C7184E1BB0A20E1B73100DAC,NF 16NC6,outside the screened steel and aluminum alloy families
+1448,5CDE4EA017454F3891AEFE820E48674F,NF 18NCD6,outside the screened steel and aluminum alloy families
+1449,0466BBAAD38E4DBF83A8D68F4DEB8420,NF 30CND8,outside the screened steel and aluminum alloy families
+1450,060E6DD253E14BB29E8D876EE8729C77,NF Z6C13,outside the screened steel and aluminum alloy families
+1451,21D4C3E488AC467A83F147C94D297B9C,NF Z12C13,outside the screened steel and aluminum alloy families
+1452,7A28DAD01BCC4E47B4D822916BA75DB6,NF Z20C13,outside the screened steel and aluminum alloy families
+1453,04555AE0F7944934AB49F4BD65ECE485,NF Z30C13,outside the screened steel and aluminum alloy families
+1454,EC51A4A74F44463E881C911EB14178C7,NF Z8C17,outside the screened steel and aluminum alloy families
+1455,BFED92D6523D4167AA447AFCD85F5072,NF Z8CA7,outside the screened steel and aluminum alloy families
+1456,A4712E15F40C4074A9C3ECE84DEE2608,NF Z45CS9,outside the screened steel and aluminum alloy families
+1457,8C2AD3EA7AD14D5CAB373ED9D5ACE868,NF Z6CA13,outside the screened steel and aluminum alloy families
+1458,01676EBBB1F042EFA98BA872771B3BF6,NF Z10C13,outside the screened steel and aluminum alloy families
+1459,19B3B864CE2F46D2917BD4664C14249E,NF Z85CDMV1802,outside the screened steel and aluminum alloy families
+1460,4B0780266B1D408EB95C2688CBDEB102,NF Z6CN1809,outside the screened steel and aluminum alloy families
+1461,AAF68F1D36354838BA414DD5A86B7AE4,NF Z6CNT1810,outside the screened steel and aluminum alloy families
+1462,0EBB5EFB5D9B4E72913E9881C2E9814B,NF Z6CNT1812,outside the screened steel and aluminum alloy families
+1463,9770E5E27C864CEA9B161EC3426F4C75,NF Z2CN1810,outside the screened steel and aluminum alloy families
+1464,336EE4CBB4C74A05ADE8FF5A3BB891A4,NF Z15CN2413,outside the screened steel and aluminum alloy families
+1465,EBEC197738424256A4585052F34F070B,NF Z12NCS3516,outside the screened steel and aluminum alloy families
+1466,E02C8EC2F62641F18C1AABF31BAEE50A,NF Z12CN2520,outside the screened steel and aluminum alloy families
+1467,D11335907A4B4510BC70E33D54967736,NF Z12CNS2520,outside the screened steel and aluminum alloy families
+1468,B33AC16721584C39A3E8E32D91CD0675,NF Z15CN2413,outside the screened steel and aluminum alloy families
+1469,0D9C3185ED374C3B8B96377D40966ACC,NF Z12CNS2520,outside the screened steel and aluminum alloy families
+1470,FA449B42D2BB446F8049AF8003F633FA,NF Z6CND1711,outside the screened steel and aluminum alloy families
+1471,949D4BDBA08E4B8DAF93C6CF33C50147,NF Z6CNDT1712,outside the screened steel and aluminum alloy families
+1472,2D8139E3C74C40799803C80CA98803D2,NF Z2CND1712,outside the screened steel and aluminum alloy families
+1473,4AEB88226BC14E07BDA04DAC9B94B30F,NF Z2CND1713,outside the screened steel and aluminum alloy families
+1474,0A6346969D934CB998FEFC2250A221C8,NF Z6CND1712,outside the screened steel and aluminum alloy families
+1475,70307CBCDAB74DEF9A0AB8B129318C3A,NF Z52CMN2109,outside the screened steel and aluminum alloy families
+1476,1F7022793F9342B99BF942687CD74843,Grey cast iron,outside the screened steel and aluminum alloy families
+1477,CE5FA787565F424A8F54B07501500EEC,Grey cast iron,outside the screened steel and aluminum alloy families
+1478,5201E2D06852461D8BF61168905148D2,Grey cast iron,outside the screened steel and aluminum alloy families
+1479,BAFA2D33315647A4940E74811A280523,Grey cast iron,outside the screened steel and aluminum alloy families
+1480,832DC0C9F0A44DCF80676E8786CFAC68,Grey cast iron,outside the screened steel and aluminum alloy families
+1481,8BC84ECD53F64BDF909E167213C951A0,Nodular cast iron,outside the screened steel and aluminum alloy families
+1482,D74C239CD0E44161A6C12E40909A6FC1,Nodular cast iron,outside the screened steel and aluminum alloy families
+1483,FB5801FD2C434341870B833064262563,Nodular cast iron,outside the screened steel and aluminum alloy families
+1484,96C324E568964ABFA8EC6AAFCB82E5DC,Nodular cast iron,outside the screened steel and aluminum alloy families
+1485,573EF7A0920C4898A9EE0BDCC47621E3,Malleable cast iron,outside the screened steel and aluminum alloy families
+1486,29363DDA42D843F6A20F03575C46B200,Malleable cast iron,outside the screened steel and aluminum alloy families
+1487,84A5B57AC48042329F772DF2A89A6F9F,JIS SUM22,outside the screened steel and aluminum alloy families
+1488,27F6E3159CDA4745B95206BCE17BBC52,JIS SS330,outside the screened steel and aluminum alloy families
+1489,4FD5F5159E6B441F81C80ECAA09BB227,JIS STKM13B,outside the screened steel and aluminum alloy families
+1490,62FE32693E1747F2A8651EFE6A70CC04,JIS STKM12A,outside the screened steel and aluminum alloy families
+1491,FBFF2B9CDF1B4703802F31A2B95A3D6D,JIS STKM12C,outside the screened steel and aluminum alloy families
+1492,25FCBEC50DD548CB8303419974A2389B,JIS SS400,outside the screened steel and aluminum alloy families
+1493,72FB776E349D4D6382425785236CEE04,JIS SS490,outside the screened steel and aluminum alloy families
+1494,2CABD25535754213AAE34AE590B7DBE4,JIS SM52OC,outside the screened steel and aluminum alloy families
+1495,45A488DE794A40FFB99F591916C651BE,JIS SM52OB,outside the screened steel and aluminum alloy families
+1496,28C9E1477A1B44A29477C36EDC5E9863,JIS STKM16A,outside the screened steel and aluminum alloy families
+1497,E971D3F29E1847238635244DD653AA16,JIS STKM16C,outside the screened steel and aluminum alloy families
+1498,C384299AD405495E8A23922207BC711D,JIS SM570,outside the screened steel and aluminum alloy families
+1499,96107C1A28904BDF81A513A5BC342B7F,JIS S10C,outside the screened steel and aluminum alloy families
+1500,EC968BA8A3924971913CA54B8FBDDC3A,JIS S15C,outside the screened steel and aluminum alloy families
+1501,949808FE81AD4CD6AFF6D2C6FAF00222,JIS S22C,outside the screened steel and aluminum alloy families
+1502,6C5059A1445E4BE79AFFEE7AC364E777,JIS S25C,outside the screened steel and aluminum alloy families
+1503,64ACC014EA604B75BB439221025F94BA,JIS S30C,outside the screened steel and aluminum alloy families
+1504,7234FA7A51714F27B041AD6F1240BCE2,JIS S35C,outside the screened steel and aluminum alloy families
+1505,DA7D5B2D89424CB88E032E8F14F6A2BD,JIS S40C,outside the screened steel and aluminum alloy families
+1506,DC184B0FF63C4791A4214B153B61D0BF,JIS S45C,outside the screened steel and aluminum alloy families
+1507,0A9241E8035D4A608024121C94F61CF2,JIS S50C,outside the screened steel and aluminum alloy families
+1508,317167E0CF49482893DE8D074141FA85,JIS S55C,outside the screened steel and aluminum alloy families
+1509,4189EC72A329451283D3B07C61C179E9,JIS S58C,outside the screened steel and aluminum alloy families
+1510,365E2A99044045F0999F29F58D45B207,JIS SMn433,outside the screened steel and aluminum alloy families
+1511,6351DF6BAAB34E12B4DF7F7B7FFE6E95,JIS SCr430,outside the screened steel and aluminum alloy families
+1512,7F837835F76E4AC498C97362AD3B3A0D,JIS SCr435,outside the screened steel and aluminum alloy families
+1513,975966BAA97E49E389DFF6053A64A5F7,JIS SCr440,outside the screened steel and aluminum alloy families
+1514,BCBB45125B8F4221B558041B51A5F7CB,JIS SMnC420,outside the screened steel and aluminum alloy families
+1515,EE5CCFBA6A894DC182FF60C8862DA43E,JIS SUP9,outside the screened steel and aluminum alloy families
+1516,4934B8795B784840936AC0AB862B495E,JIS SCM430,outside the screened steel and aluminum alloy families
+1517,F743BD558296479285D99874027B2B46,JIS SCM435,outside the screened steel and aluminum alloy families
+1518,4A854143030C479E883A8EEC733C7D82,JIS SCM440,outside the screened steel and aluminum alloy families
+1519,E001CCC3CE2C4AAA9253F61C7A529BFC,JIS SCM445,outside the screened steel and aluminum alloy families
+1520,246BFE5B80D744C8B05EFACE150CF829,JIS SUP10,outside the screened steel and aluminum alloy families
+1521,30334525EB2C48A782D5DB170CB2326F,JIS SNC815,outside the screened steel and aluminum alloy families
+1522,54F6674CB72F465C8D8E1CC5B86D7000,JIS SNCM815,outside the screened steel and aluminum alloy families
+1523,A164112854AA482BBC92DAD34B921CA7,JIS SNCM447,outside the screened steel and aluminum alloy families
+1524,0B70C2A36C4F43FB81DA06EC5E6B6D74,JIS SNCM630,outside the screened steel and aluminum alloy families
+1525,BFC77E56419445E2912EE11EEF61B603,JIS SUS403,outside the screened steel and aluminum alloy families
+1526,0BD88296A1234E8AAF72F46BC5CE5AA6,JIS SUS405,outside the screened steel and aluminum alloy families
+1527,5A9511B9BF3845B3BA57053D27017330,JIS SUS410,outside the screened steel and aluminum alloy families
+1528,660B259F0FF544658C6DF771B5023075,JIS SUS420J1,outside the screened steel and aluminum alloy families
+1529,3F31BCD9146043B3AFAD5694A6A3AAD5,JIS SUS420J2,outside the screened steel and aluminum alloy families
+1530,E3B2F49211F347E3AE0A24270BD6ED3C,JIS SUS430,outside the screened steel and aluminum alloy families
+1531,935026D873D04E8E8A0CEC6950382B31,JIS SUS431,outside the screened steel and aluminum alloy families
+1532,8CE9044C3D91492C8FCE47EF916C9AC5,JIS SUS304,outside the screened steel and aluminum alloy families
+1533,1B5CEDFF22BC4E038F06CFEACFCC5A51,JIS SUS303,outside the screened steel and aluminum alloy families
+1534,F5F706AC513342E8877C7D43CCC4DCE4,JIS SUS316,outside the screened steel and aluminum alloy families
+1535,3F6D20D73891443F80ABA9B2778B45F3,JIS SUS316L,outside the screened steel and aluminum alloy families
+1536,83C189AD11584A7AAAFE2F1D0C1507D1,JIS SUS321,outside the screened steel and aluminum alloy families
+1537,FA98CF08227343118E4045B8C2C2BC97,JIS SUS304L,outside the screened steel and aluminum alloy families
+1538,3A8F73A3EC134C5BA72A6597D0D0007D,JIS SUS3093,outside the screened steel and aluminum alloy families
+1539,51BC6B90F8184AFAA0409A8465A5BA9B,JIS SUH1,outside the screened steel and aluminum alloy families
+1540,AC7E5EE7FEAE4945A12C5B7CA7668E43,JIS SUH330,outside the screened steel and aluminum alloy families
+1541,31BA73C9A4E34E4DBF78C950F4C0EA1A,JIS SUH310,outside the screened steel and aluminum alloy families
+1542,F7A9289885CD48DC8F7CE65138DD61A2,JIS SUH35,outside the screened steel and aluminum alloy families
+1543,4CB7C0895D3C4E369E4B87B756F26725,Grey cast iron,outside the screened steel and aluminum alloy families
+1544,C56510CA1A514586B57FA1DEDEF9381F,Grey cast iron,outside the screened steel and aluminum alloy families
+1545,E954C28700D9457484FBE1A6EC3F7C08,Grey cast iron,outside the screened steel and aluminum alloy families
+1546,5F3EA6C8EE4F4129A1C3D20B8AF50999,Grey cast iron,outside the screened steel and aluminum alloy families
+1547,48002D4F94F84AC9B4820173CB6B720B,Grey cast iron,outside the screened steel and aluminum alloy families
+1548,FF34D361E5F340F2A9E6595868F01D7B,Nodular cast iron,outside the screened steel and aluminum alloy families
+1549,512A80EC21EA416BA2725B38BA8096EF,Nodular cast iron,outside the screened steel and aluminum alloy families
+1550,38526441BA8741CA979DBF870D0B8A9B,Nodular cast iron,outside the screened steel and aluminum alloy families
+1551,CAC03D7EB1AA45E68EFF92A2EF4C3D9B,Nodular cast iron,outside the screened steel and aluminum alloy families
+1552,45C82A36EC644F8BB6170A99ED819B62,Malleable cast iron,outside the screened steel and aluminum alloy families
+1553,BC74F870412F4DDBADDEF1063C1C079F,Malleable cast iron,outside the screened steel and aluminum alloy families

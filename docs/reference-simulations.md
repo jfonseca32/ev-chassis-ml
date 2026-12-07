@@ -185,7 +185,7 @@ Run the importer and dataset sweep from the repository root.
 
 ```bash
 uv run python -m studies.materials
-uv run python -m studies.ev_ladder_frame_bending_torsion.sweep
+uv run python -m studies.ev_ladder_frame_bending_torsion
 ```
 
 The importer verifies the authors' pinned CSV and writes the curated catalog,

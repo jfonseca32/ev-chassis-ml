@@ -1,6 +1,5 @@
 """Generate the course EV ladder-frame bending and torsion dataset."""
 
-from argparse import ArgumentParser
 from contextlib import closing
 from csv import DictReader
 from dataclasses import replace
@@ -24,7 +23,7 @@ from chassis.results.export import CaseRow, case_rows, write_case_table
 from chassis.solvers import SolverError, solve_linear
 from studies._case_metrics import case_responses, torsion_responses
 from studies._fixtures import bending_simulation, torsion_simulation
-from studies.materials import CATALOG_PATH, CatalogEntry
+from studies.materials import CatalogEntry
 from studies.reference_ladder import reference_ladder_geometry
 
 # Sample section width and height before thickness. Those dimensions set each
@@ -51,7 +50,6 @@ CASE_TABLES = dict(
         strict=True,
     )
 )
-OUTPUT_DIRECTORY = Path("data/generated/ev_ladder_frame_bending_torsion_v1")
 SCHEMA_VERSION = 2
 type Row = dict[str, object]
 
@@ -421,25 +419,3 @@ def run_sweep(
     print(f"Saved {completed}/{count} designs to {output} ({len(failures)} failures)")
     if not completed:
         raise ValueError(f"all designs failed; see {output / 'failures.csv'}")
-
-
-def main() -> None:
-    """Parse the sweep settings and run the dataset generator."""
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--samples", type=int, default=2_000)
-    parser.add_argument("--seed", type=int, default=20_261_206)
-    parser.add_argument("--catalog", type=Path, default=CATALOG_PATH)
-    parser.add_argument("--output", type=Path, default=OUTPUT_DIRECTORY)
-    parser.add_argument("--resume", action="store_true")
-    args = parser.parse_args()
-    run_sweep(
-        count=args.samples,
-        seed=args.seed,
-        catalog=args.catalog,
-        output=args.output,
-        resume=args.resume,
-    )
-
-
-if __name__ == "__main__":
-    main()

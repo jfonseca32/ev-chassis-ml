@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "samples": 10000,
+  "seed": 20261206,
+  "bounds_m": {
+    "wheelbase_m": [
+      1.8,
+      3.0
+    ],
+    "overall_width_m": [
+      1.2,
+      1.8
+    ],
+    "rail_width_m": [
+      0.05,
+      0.14
+    ],
+    "rail_height_m": [
+      0.075,
+      0.2
+    ],
+    "rail_thickness_m": [
+      0.003,
+      0.012
+    ],
+    "crossmember_width_m": [
+      0.04,
+      0.1
+    ],
+    "crossmember_height_m": [
+      0.06,
+      0.15
+    ],
+    "crossmember_thickness_m": [
+      0.002,
+      0.008
+    ]
+  },
+  "max_wall_ratio": 0.1,
+  "torque_nm": 5000.0,
+  "topology": "five_crossmember_reference_ladder",
+  "cases": [
+    "static_bending",
+    "fixed_torque_torsion"
+  ],
+  "case_tables": {
+    "static_bending": "bending.csv",
+    "fixed_torque_torsion": "torsion.csv"
+  },
+  "catalog_sha256": "1263689b996f60cb53cf49a0e0d576af933c622f612b0f95a7f052c0f43dd240",
+  "catalog_provenance": {
+    "source_url": "https://raw.githubusercontent.com/purushottamnawale/material-selection-using-machine-learning/3eed7a5ba6618c418f4231724b2aec3225fc7fe5/Data.csv",
+    "source_revision": "3eed7a5ba6618c418f4231724b2aec3225fc7fe5",
+    "source_sha256": "14c0b5ef03dd27e2c0b8ac0108de38e717805341d406da8293aaf21e2a91048c",
+    "catalog_sha256": "1263689b996f60cb53cf49a0e0d576af933c622f612b0f95a7f052c0f43dd240",
+    "max_shear_relative_error": 0.1,
+    "admitted": 643,
+    "rejected": 909,
+    "families": {
+      "steel": 399,
+      "aluminum": 244
+    }
+  },
+  "source_and_lock_sha256": "ad2155c758993c5f9f7a49e0b2d96e6d739abe36eb1fccaa25f93ee4e9b46841",
+  "versions": {
+    "PyNiteFEA": "3.2.1",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1"
+  },
+  "config_hash": "e321f878970d7748ac518631adf778b3d709d8b3d0b733c42c8f1d8225032681",
+  "completed": 10000,
+  "failed": 0,
+  "invocation_wall_time_s": 433.63122986099916
+}
