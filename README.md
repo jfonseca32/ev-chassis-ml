@@ -6,6 +6,8 @@ provide the training targets for static bending and torsion.
 
 Models use the right-handed FLU frame (+X forward, +Y left, +Z up).
 See the [PyNite model notes](docs/pynite.md) for modeling conventions.
+See the [reference ladder geometry](docs/reference-model.md) for the CAD
+mapping, assumptions, and a Python example.
 
 ## Setup
 
