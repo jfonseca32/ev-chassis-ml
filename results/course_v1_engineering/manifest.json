@@ -1,0 +1,17 @@
+{
+  "training_run": "results/course_v1_geometry",
+  "input_sha256": {
+    "manifest.json": "9442fd8a7bb29bbee81971e96c818bc442ba1f560c9ce5a1ed56cab2cc554bfe",
+    "bending.csv": "6eaae5d83abcf113aa97ecf2fe79a71366fb3b0baaa3b497c6735ca1940d0f12",
+    "torsion.csv": "b0702a08dd78e2da4a3cf95b038a536e6d9e1237ea7636ce824d4f3cac801f8f"
+  },
+  "split_sha256": "29ab6c220d2da6efea9a03426de4071874e4748abecc3a01bbcad9ca45082637",
+  "batch_size": 24,
+  "evaluation_budget": 220,
+  "material_id": "F9E910B846F2467A9FD07A4BEB721A84",
+  "screening_limits": {
+    "deflection_mm": 3.0,
+    "stiffness_nm_per_deg": 5000.0,
+    "yield_factor": 2.0
+  }
+}

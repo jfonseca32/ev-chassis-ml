@@ -8,6 +8,12 @@ from chassis.models.model import BeamModel
 from chassis.models.simulation import Simulation
 from studies.reference_ladder import FRONT_AXLE, REAR_AXLE
 
+BENDING_REGION_LOADS_N = (
+    ("crossmember-0", 5_199.30),
+    ("crossmember-2", 10_349.55),
+    ("crossmember-4", 3_335.40),
+)
+
 
 def torsion_simulation(
     *, model: BeamModel, name: str, force_per_side_n: float
@@ -147,11 +153,7 @@ def bending_simulation(*, model: BeamModel) -> Simulation:
             node_id=node_id,
             force_n=(0.0, 0.0, -force_n / 2),
         )
-        for member_id, force_n in (
-            ("crossmember-0", 5_199.30),
-            ("crossmember-2", 10_349.55),
-            ("crossmember-4", 3_335.40),
-        )
+        for member_id, force_n in BENDING_REGION_LOADS_N
         for node_id in (
             crossmembers[member_id].start_node_id,
             crossmembers[member_id].end_node_id,

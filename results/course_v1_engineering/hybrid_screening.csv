@@ -1,0 +1,9 @@
+model,split,slice,n,false_passes,false_fails,accepted,rejected,deferred,buffered_false_passes,buffered_false_fails,empirical_coverage,utilization_log_buffer
+physics_ridge,calibration,all,1500,3,5,917,503,80,1,1,0.9506666666666667,0.06641566939110966
+physics_ridge,calibration,near_limit,59,2,3,4,2,53,1,0,0.9661016949152542,0.06641566939110966
+physics_ridge,test,all,1500,2,7,908,517,75,0,0,0.944,0.06641566939110966
+physics_ridge,test,near_limit,60,2,7,4,0,56,0,0,0.95,0.06641566939110966
+exact_bending_ml_torsion,calibration,all,1500,2,3,916,503,81,1,1,0.9506666666666667,0.06641566939110966
+exact_bending_ml_torsion,calibration,near_limit,59,1,1,4,2,53,1,0,0.9661016949152542,0.06641566939110966
+exact_bending_ml_torsion,test,all,1500,2,5,909,516,75,0,0,0.944,0.06641566939110966
+exact_bending_ml_torsion,test,near_limit,60,2,5,4,0,56,0,0,0.95,0.06641566939110966
