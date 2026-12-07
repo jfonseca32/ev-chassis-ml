@@ -1,0 +1,7 @@
+method,workload,designs_per_call,repeats,median_call_ms,median_ms_per_design
+pynite,single,1,3,40.59710200090194,40.59710200090194
+pynite,batch,24,3,899.9709959971369,37.4987914998807
+physics_ridge,single,1,9,2.160787997127045,2.160787997127045
+physics_ridge,batch,24,9,2.6215920006507076,0.10923300002711282
+exact_bending_ml_torsion,single,1,9,2.034966993960552,2.034966993960552
+exact_bending_ml_torsion,batch,24,9,3.0072790032136254,0.12530329180056773

@@ -1,0 +1,53 @@
+model,target,parameters,mean_mae,sd_mae
+median,bending_deflection_mm,{},2.193013048240715,0.14533719041237914
+median,bending_stress_mpa,{},17.354540833987237,0.15118644020735747
+median,torsional_stiffness_nm_per_deg,{},7930.528697650051,243.65827938976392
+median,torsion_stress_mpa,{},18.492147890202954,0.41656156543669803
+ridge,bending_deflection_mm,"{""alpha"": 0.03}",0.08609337131220735,0.004476096247459134
+ridge,bending_deflection_mm,"{""alpha"": 0.3}",0.08611939681416651,0.00447555370136469
+ridge,bending_deflection_mm,"{""alpha"": 2.0}",0.08629152732759861,0.004469115515318346
+ridge,bending_stress_mpa,"{""alpha"": 0.03}",0.6597242682289371,0.01670310703713751
+ridge,bending_stress_mpa,"{""alpha"": 0.3}",0.6600011906641544,0.016720575291528914
+ridge,bending_stress_mpa,"{""alpha"": 2.0}",0.6617591138882906,0.01682854022155275
+ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 0.03}",663.3408497642625,30.93507746611736
+ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 0.3}",663.2569166987703,30.981564125213627
+ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 2.0}",662.7643143012675,31.259889647984732
+ridge,torsion_stress_mpa,"{""alpha"": 0.03}",6.565183518276359,0.12989074851717716
+ridge,torsion_stress_mpa,"{""alpha"": 0.3}",6.565120906371533,0.12990421998012078
+ridge,torsion_stress_mpa,"{""alpha"": 2.0}",6.564727972867851,0.12998851703344222
+extra_trees,bending_deflection_mm,"{""min_samples_leaf"": 1}",0.2010279248992581,0.012426208814089743
+extra_trees,bending_deflection_mm,"{""min_samples_leaf"": 4}",0.23956938640387038,0.016928547730706272
+extra_trees,bending_deflection_mm,"{""min_samples_leaf"": 12}",0.35019185283294924,0.02536051549458273
+extra_trees,bending_stress_mpa,"{""min_samples_leaf"": 1}",1.2108251199665112,0.022767795011867556
+extra_trees,bending_stress_mpa,"{""min_samples_leaf"": 4}",1.4120480813176366,0.04251920767000599
+extra_trees,bending_stress_mpa,"{""min_samples_leaf"": 12}",2.08617756920536,0.038710328106043884
+extra_trees,torsional_stiffness_nm_per_deg,"{""min_samples_leaf"": 1}",1482.4344651075241,61.717567350526195
+extra_trees,torsional_stiffness_nm_per_deg,"{""min_samples_leaf"": 4}",1698.7315356131178,73.99871412275688
+extra_trees,torsional_stiffness_nm_per_deg,"{""min_samples_leaf"": 12}",2120.102295293797,86.24476733553102
+extra_trees,torsion_stress_mpa,"{""min_samples_leaf"": 1}",4.028774054027484,0.05383443878075322
+extra_trees,torsion_stress_mpa,"{""min_samples_leaf"": 4}",4.5914549919909975,0.07779064078249524
+extra_trees,torsion_stress_mpa,"{""min_samples_leaf"": 12}",5.687270670799864,0.07816078080194139
+physics_ridge,bending_deflection_mm,"{""alpha"": 0.03, ""degree"": 2}",0.031100608375673165,0.0017942178078108615
+physics_ridge,bending_deflection_mm,"{""alpha"": 0.3, ""degree"": 2}",0.031059194511295008,0.0017726795360040743
+physics_ridge,bending_deflection_mm,"{""alpha"": 2.0, ""degree"": 2}",0.031149281789741138,0.0018114548435165312
+physics_ridge,bending_deflection_mm,"{""alpha"": 0.03, ""degree"": 3}",0.015273392524497352,0.001084911901122252
+physics_ridge,bending_deflection_mm,"{""alpha"": 0.3, ""degree"": 3}",0.015148047661442147,0.0010764465806348798
+physics_ridge,bending_deflection_mm,"{""alpha"": 2.0, ""degree"": 3}",0.01650686365257285,0.0010922553903382841
+physics_ridge,bending_stress_mpa,"{""alpha"": 0.03, ""degree"": 2}",0.0027700971631209933,5.421796627468214e-05
+physics_ridge,bending_stress_mpa,"{""alpha"": 0.3, ""degree"": 2}",0.002758528830217879,5.4615603669969486e-05
+physics_ridge,bending_stress_mpa,"{""alpha"": 2.0, ""degree"": 2}",0.0027242075134159285,4.5120674920636314e-05
+physics_ridge,bending_stress_mpa,"{""alpha"": 0.03, ""degree"": 3}",0.0001642164116816055,6.181412559840096e-06
+physics_ridge,bending_stress_mpa,"{""alpha"": 0.3, ""degree"": 3}",0.0006163447591023287,5.531955642287795e-05
+physics_ridge,bending_stress_mpa,"{""alpha"": 2.0, ""degree"": 3}",0.003229407904597277,0.0002528374528601103
+physics_ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 0.03, ""degree"": 2}",239.46386471871088,9.57519307704178
+physics_ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 0.3, ""degree"": 2}",238.97077311488638,9.447450241779944
+physics_ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 2.0, ""degree"": 2}",238.69454096598915,9.125898064764138
+physics_ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 0.03, ""degree"": 3}",43.701083736398175,2.085149203530289
+physics_ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 0.3, ""degree"": 3}",43.569311250154975,2.234540277939047
+physics_ridge,torsional_stiffness_nm_per_deg,"{""alpha"": 2.0, ""degree"": 3}",53.18081534325677,3.3004359990711896
+physics_ridge,torsion_stress_mpa,"{""alpha"": 0.03, ""degree"": 2}",3.1224960868080216,0.08081662599966762
+physics_ridge,torsion_stress_mpa,"{""alpha"": 0.3, ""degree"": 2}",3.119981126476899,0.08348337300782598
+physics_ridge,torsion_stress_mpa,"{""alpha"": 2.0, ""degree"": 2}",3.12712792416819,0.08562529354070339
+physics_ridge,torsion_stress_mpa,"{""alpha"": 0.03, ""degree"": 3}",2.8048150714815994,0.07910362758770087
+physics_ridge,torsion_stress_mpa,"{""alpha"": 0.3, ""degree"": 3}",2.7608809304104382,0.0759466029102987
+physics_ridge,torsion_stress_mpa,"{""alpha"": 2.0, ""degree"": 3}",2.7358115819839113,0.07505422540902686

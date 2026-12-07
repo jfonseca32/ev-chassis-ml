@@ -1,0 +1,121 @@
+{
+  "settings": {
+    "dataset": "data/generated/ev_ladder_frame_bending_torsion_v1",
+    "output": "artifacts/ml/course_v1",
+    "seed": 20261207,
+    "strategy": "grade",
+    "calibration_fraction": 0.15,
+    "test_fraction": 0.15,
+    "folds": 3,
+    "jobs": 1,
+    "deflection_limit_mm": 3.0,
+    "stiffness_limit_nm_per_deg": 5000.0,
+    "min_yield_factor": 2.0,
+    "learning_curve": false
+  },
+  "input_sha256": {
+    "manifest.json": "9442fd8a7bb29bbee81971e96c818bc442ba1f560c9ce5a1ed56cab2cc554bfe",
+    "bending.csv": "6eaae5d83abcf113aa97ecf2fe79a71366fb3b0baaa3b497c6735ca1940d0f12",
+    "torsion.csv": "b0702a08dd78e2da4a3cf95b038a536e6d9e1237ea7636ce824d4f3cac801f8f"
+  },
+  "split_sha256": "97e329e3c295d48f730d28916bc5800c9af03f23e76ff5c2fb28b3824f9917a8",
+  "split_counts": {
+    "development": 6963,
+    "test": 1520,
+    "calibration": 1517
+  },
+  "split_group_counts": {
+    "calibration": 62,
+    "development": 287,
+    "test": 62
+  },
+  "raw_features": [
+    "wheelbase_m",
+    "overall_width_m",
+    "rail_width_m",
+    "rail_height_m",
+    "rail_thickness_m",
+    "crossmember_width_m",
+    "crossmember_height_m",
+    "crossmember_thickness_m",
+    "youngs_modulus_pa",
+    "shear_modulus_pa",
+    "poissons_ratio"
+  ],
+  "geometry_features": [
+    "wheelbase_m",
+    "overall_width_m",
+    "rail_width_m",
+    "rail_height_m",
+    "rail_thickness_m",
+    "crossmember_width_m",
+    "crossmember_height_m",
+    "crossmember_thickness_m"
+  ],
+  "targets_and_units": {
+    "bending_deflection_mm": "mm",
+    "bending_stress_mpa": "MPa",
+    "torsional_stiffness_nm_per_deg": "N\u00b7m/deg",
+    "torsion_stress_mpa": "MPa"
+  },
+  "selected_parameters": {
+    "median": {
+      "bending_deflection_mm": {},
+      "bending_stress_mpa": {},
+      "torsional_stiffness_nm_per_deg": {},
+      "torsion_stress_mpa": {}
+    },
+    "ridge": {
+      "bending_deflection_mm": {
+        "alpha": 0.03
+      },
+      "bending_stress_mpa": {
+        "alpha": 0.03
+      },
+      "torsional_stiffness_nm_per_deg": {
+        "alpha": 2.0
+      },
+      "torsion_stress_mpa": {
+        "alpha": 2.0
+      }
+    },
+    "extra_trees": {
+      "bending_deflection_mm": {
+        "min_samples_leaf": 1
+      },
+      "bending_stress_mpa": {
+        "min_samples_leaf": 1
+      },
+      "torsional_stiffness_nm_per_deg": {
+        "min_samples_leaf": 1
+      },
+      "torsion_stress_mpa": {
+        "min_samples_leaf": 1
+      }
+    },
+    "physics_ridge": {
+      "bending_deflection_mm": {
+        "degree": 3,
+        "alpha": 0.3
+      },
+      "bending_stress_mpa": {
+        "degree": 3,
+        "alpha": 0.03
+      },
+      "torsional_stiffness_nm_per_deg": {
+        "degree": 3,
+        "alpha": 0.3
+      },
+      "torsion_stress_mpa": {
+        "degree": 3,
+        "alpha": 2.0
+      }
+    }
+  },
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1"
+  },
+  "elapsed_s": 43.01679843099555
+}

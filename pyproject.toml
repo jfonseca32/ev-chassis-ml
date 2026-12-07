@@ -10,6 +10,7 @@ dependencies = [
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "PyNiteFEA",
+    "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
 ]
 
@@ -28,7 +29,7 @@ build-backend = "hatchling.build"
 packages = ["src/chassis"]
 
 [tool.basedpyright]
-include = ["src", "tests", "studies"]
+include = ["src", "tests", "studies", "notebooks/_support"]
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]
