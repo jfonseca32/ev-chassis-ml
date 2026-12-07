@@ -5,7 +5,7 @@ from dataclasses import replace
 import pytest
 
 from chassis import BeamMember, BeamModel, Node, RectangularTube
-from chassis.materials import REFERENCE_STEEL
+from studies import REFERENCE_STEEL
 
 
 @pytest.fixture

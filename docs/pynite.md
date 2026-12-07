@@ -6,13 +6,15 @@ converts member section orientations to PyNite roll angles and returns
 results keyed by the original node and member IDs.
 
 ```python
-from chassis.geometry import build_ladder, reference_ladder_geometry
-from chassis.loads import FIXED_DOFS, LoadCase, NodalLoad, StaticAnalysis, Support
-from chassis.materials import REFERENCE_STEEL
+from chassis.geometry import build_ladder
+from studies import REFERENCE_STEEL, reference_ladder_geometry
+from chassis.loads import FIXED_DOFS, LoadCase, NodalLoad, Support
+from chassis.simulation import Simulation
 from chassis.solvers import solve_linear
 
 frame = build_ladder(geometry=reference_ladder_geometry(), material=REFERENCE_STEEL)
-analysis = StaticAnalysis(
+simulation = Simulation(
+    model=frame,
     supports=(
         Support(node_id="rear_left", restrained=FIXED_DOFS),
         Support(node_id="rear_right", restrained=FIXED_DOFS),
@@ -24,7 +26,7 @@ analysis = StaticAnalysis(
         ),
     ),
 )
-result = solve_linear(model=frame, analysis=analysis)
+result = solve_linear(simulation)
 case = result.cases["demo"]
 print(case.nodes["front_left"].displacement_m)
 ```
@@ -44,8 +46,8 @@ If explicit loads already account for that weight, set
 `loads_include_member_weight=True` so an analysis cannot count it twice.
 
 Member forces are sampled in local axes at evenly spaced positions and
-at active member load boundaries. Increasing `force_samples_per_member`
-improves resolution. The values use PyNite's signs and are discrete samples,
+at active member load boundaries. Increasing `Simulation.force_samples_per_member`
+improves result resolution. The values use PyNite's signs and are discrete samples,
 so a sampled maximum can undershoot an interior peak.
 
 If a solve fails, `SolverError` (or its subclass `UnstableModelError`)

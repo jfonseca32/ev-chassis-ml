@@ -6,9 +6,9 @@ from math import isfinite
 from chassis._validation import require_positive_finite
 
 
-@dataclass(frozen=True, kw_only=True)
+@dataclass(frozen=True, kw_only=True, init=False)
 class Material:
-    """Store SI material inputs and derive the isotropic shear modulus.
+    """Store linear elastic material properties in SI units.
 
     Parameters
     ----------
@@ -23,6 +23,9 @@ class Material:
     yield_strength_pa : float or None, optional
         Yield strength in pascals, when known. Linear elastic analysis can
         run without it. Yield-based safety factors require it.
+    shear_modulus_pa : float or None, optional
+        Shear modulus in pascals. If omitted or None, calculate and store
+        it using the isotropic relation E / (2 * (1 + nu)).
 
     Raises
     ------
@@ -35,47 +38,58 @@ class Material:
     youngs_modulus_pa: float
     poissons_ratio: float
     density_kg_m3: float
-    yield_strength_pa: float | None = None
+    yield_strength_pa: float | None
+    shear_modulus_pa: float
 
-    def __post_init__(self) -> None:
-        """Validate the material inputs and derived shear modulus.
+    def __init__(
+        self,
+        *,
+        name: str,
+        youngs_modulus_pa: float,
+        poissons_ratio: float,
+        density_kg_m3: float,
+        yield_strength_pa: float | None = None,
+        shear_modulus_pa: float | None = None,
+    ) -> None:
+        """Validate and store material properties, deriving shear modulus if needed.
+
+        Parameters
+        ----------
+        name : str
+            Descriptive material name.
+        youngs_modulus_pa, density_kg_m3 : float
+            Young's modulus in pascals and density in kilograms per cubic meter.
+        poissons_ratio : float
+            Dimensionless Poisson's ratio.
+        yield_strength_pa : float or None, optional
+            Yield strength in pascals, if available.
+        shear_modulus_pa : float or None, optional
+            Shear modulus in pascals. None derives it from E and nu.
 
         Raises
         ------
         ValueError
             If a required physical property falls outside its valid range.
         """
-        if not self.name.strip():
+        if not name.strip():
             raise ValueError("name must not be blank")
-        if not isfinite(self.poissons_ratio) or not -1.0 < self.poissons_ratio < 0.5:
+        if not isfinite(poissons_ratio) or not -1.0 < poissons_ratio < 0.5:
             raise ValueError("poissons_ratio must be finite and between -1 and 0.5")
 
         require_positive_finite(
-            youngs_modulus_pa=self.youngs_modulus_pa,
-            density_kg_m3=self.density_kg_m3,
-            shear_modulus_pa=self.shear_modulus_pa,
+            youngs_modulus_pa=youngs_modulus_pa,
+            density_kg_m3=density_kg_m3,
         )
+        if shear_modulus_pa is None:
+            shear_modulus_pa = youngs_modulus_pa / (2.0 * (1.0 + poissons_ratio))
+        require_positive_finite(shear_modulus_pa=shear_modulus_pa)
 
-        if self.yield_strength_pa is not None:
-            require_positive_finite(yield_strength_pa=self.yield_strength_pa)
+        if yield_strength_pa is not None:
+            require_positive_finite(yield_strength_pa=yield_strength_pa)
 
-    @property
-    def shear_modulus_pa(self) -> float:
-        """Derive the shear modulus from the isotropic elastic relation.
-
-        Returns
-        -------
-        float
-            Shear modulus in pascals, given by E / (2 * (1 + nu)).
-        """
-        return self.youngs_modulus_pa / (2.0 * (1.0 + self.poissons_ratio))
-
-
-# Fixed nominal inputs for reproducible solver benchmarks and examples
-# Young's modulus reference: https://www.engineeringtoolbox.com/young-modulus-d_417.html
-REFERENCE_STEEL = Material(
-    name="Nominal steel",
-    youngs_modulus_pa=200e9,
-    poissons_ratio=0.30,
-    density_kg_m3=7_850,
-)
+        object.__setattr__(self, "name", name)
+        object.__setattr__(self, "youngs_modulus_pa", youngs_modulus_pa)
+        object.__setattr__(self, "poissons_ratio", poissons_ratio)
+        object.__setattr__(self, "density_kg_m3", density_kg_m3)
+        object.__setattr__(self, "yield_strength_pa", yield_strength_pa)
+        object.__setattr__(self, "shear_modulus_pa", shear_modulus_pa)

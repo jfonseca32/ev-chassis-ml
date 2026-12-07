@@ -8,6 +8,7 @@ from chassis.sections import (
     RectangularTube,
     SectionProperties,
 )
+from chassis.simulation import Simulation
 
 __all__ = [
     "BeamMember",
@@ -18,4 +19,5 @@ __all__ = [
     "Node",
     "RectangularTube",
     "SectionProperties",
+    "Simulation",
 ]

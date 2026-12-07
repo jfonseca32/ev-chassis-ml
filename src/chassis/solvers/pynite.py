@@ -3,6 +3,7 @@
 from contextlib import redirect_stderr, redirect_stdout
 from importlib.metadata import version
 from io import StringIO
+from logging import getLogger
 from math import atan2, degrees, hypot, isfinite
 from time import perf_counter
 
@@ -14,16 +15,17 @@ from chassis.loads import (
     MemberLineLoad,
     MemberPointLoad,
     NodalLoad,
-    StaticAnalysis,
 )
 from chassis.materials import Material
 from chassis.model import BeamModel, Vector3
 from chassis.results import CaseResult, LinearResult, MemberSample, NodeResult
 from chassis.sections import SectionProperties
+from chassis.simulation import Simulation
 
 # PyNite direction codes for global force and moment components
 _FORCES = ("FX", "FY", "FZ")
 _MOMENTS = ("MX", "MY", "MZ")
+_LOGGER = getLogger(__name__)
 
 
 class SolverError(RuntimeError):
@@ -54,22 +56,13 @@ class UnstableModelError(SolverError):
     """Report a mechanism or a rigid-body mode identified by PyNite."""
 
 
-def solve_linear(
-    *, model: BeamModel, analysis: StaticAnalysis, force_samples_per_member: int = 11
-) -> LinearResult:
+def solve_linear(simulation: Simulation) -> LinearResult:
     """Solve named load cases independently under one support set.
 
     Parameters
     ----------
-    model : BeamModel
-        Connected beam graph in global FLU coordinates.
-    analysis : StaticAnalysis
-        Shared support restraints and complete load cases in SI units.
-    force_samples_per_member : int, optional
-        Number of equally spaced internal-force samples per member,
-        including both ends. Point-load positions and line-load
-        endpoints are included as additional samples. Analogous to the
-        number of points in a bending moment diagram or the resol.
+    simulation : Simulation
+        Model in global FLU coordinates, supports, load cases, and output sampling.
 
     Returns
     -------
@@ -79,9 +72,8 @@ def solve_linear(
     Raises
     ------
     ValueError
-        If a referenced ID or member load position is invalid, the number
-        of force samples is below two, or PyNite finds an intermediate node
-        that would implicitly split a member.
+        If a referenced ID or member load position is invalid, or PyNite
+        finds an intermediate node that would implicitly split a member.
     UnstableModelError
         If PyNite identifies a singular stiffness matrix or unstable DOFs.
     SolverError
@@ -91,15 +83,14 @@ def solve_linear(
     -----
     PyNite prints its diagnostics. Capturing them temporarily redirects
     process-wide streams. Use separate processes for concurrent solves.
+    Successful solves emit a completion message at the INFO log level.
     """
-    if force_samples_per_member < 2:
-        raise ValueError("force_samples_per_member must be at least two")
-
+    model = simulation.model
     started = perf_counter()  # Time the solver and result extraction for reporting
     backend = _build_model(
         model
     )  # Create PyNite geometry with the same section axes as the domain graph
-    for support in analysis.supports:
+    for support in simulation.supports:
         if support.node_id not in backend.nodes:
             raise ValueError(f"support references unknown node {support.node_id!r}")
 
@@ -118,7 +109,7 @@ def solve_linear(
 
     # Apply loads and record their positions along each member for result extraction
     load_positions_by_case: dict[str, dict[str, set[float]]] = {}
-    for case in analysis.cases:
+    for case in simulation.cases:
         load_positions_by_case[case.name] = _add_case(backend, case)
 
         # PyNite solves combinations internally, each public case has unit factor
@@ -131,7 +122,7 @@ def solve_linear(
             backend.analyze_linear(check_stability=True)  # Run the solver
     except Exception as error:
         reason = str(error) or type(error).__name__
-        case_names = ", ".join(repr(case.name) for case in analysis.cases)
+        case_names = ", ".join(repr(case.name) for case in simulation.cases)
         if (
             "stiffness matrix is singular" in reason.lower()
             or "unstable node" in reason.lower()
@@ -154,12 +145,13 @@ def solve_linear(
 
     # Extract results for each case and reject nonfinite values
     results: dict[str, CaseResult] = {}
-    for case in analysis.cases:
+    for case in simulation.cases:
         try:
             results[case.name] = _read_case(
                 backend=backend,
-                name=case.name,
-                force_samples_per_member=force_samples_per_member,
+                model=model,
+                load_case=case,
+                force_samples_per_member=simulation.force_samples_per_member,
                 extra_positions_m=load_positions_by_case[case.name],
             )
         except Exception as error:
@@ -168,11 +160,20 @@ def solve_linear(
                 solver_output=output.getvalue(),
             ) from error
 
-    return LinearResult(
+    result = LinearResult(
+        simulation=simulation,
         cases=results,
         solver_version=version("PyNiteFEA"),
         elapsed_s=perf_counter() - started,
     )
+    _LOGGER.info(
+        "Solved %s in %.3f s (%d nodes, %d members)",
+        ", ".join(results),
+        result.elapsed_s,
+        len(model.nodes),
+        len(model.members),
+    )
+    return result
 
 
 def _build_model(model: BeamModel) -> FEModel3D:
@@ -366,7 +367,8 @@ def _add_case(backend: FEModel3D, case: LoadCase) -> dict[str, set[float]]:
 def _read_case(
     *,
     backend: FEModel3D,
-    name: str,
+    model: BeamModel,
+    load_case: LoadCase,
     force_samples_per_member: int,
     extra_positions_m: dict[str, set[float]],
 ) -> CaseResult:
@@ -376,8 +378,10 @@ def _read_case(
     ----------
     backend : FEModel3D
         Solved PyNite model.
-    name : str
-        Name of the solved case and its matching PyNite combination.
+    model : BeamModel
+        Frame used in the solve.
+    load_case : LoadCase
+        Applied loads for the matching PyNite combination.
     force_samples_per_member : int
         Number of evenly spaced member force samples.
     extra_positions_m : dict of str to set of float
@@ -389,6 +393,7 @@ def _read_case(
     CaseResult
         Global nodal results and sorted local member samples.
     """
+    name = load_case.name
     # Extract nodal results
     nodes = {
         node_id: NodeResult(
@@ -433,7 +438,7 @@ def _read_case(
             for x_m in sorted(sample_positions_m)
         )
 
-    return CaseResult(nodes=nodes, members=members)
+    return CaseResult(model=model, load_case=load_case, nodes=nodes, members=members)
 
 
 def _result_vector(x: float, y: float, z: float) -> Vector3:

@@ -1,5 +1,6 @@
 """Verify the adapter with independent elastic beam solutions."""
 
+from dataclasses import replace
 from itertools import pairwise
 from math import cos, pi, sin
 
@@ -19,12 +20,12 @@ from chassis.loads import (
     MemberLineLoad,
     MemberPointLoad,
     NodalLoad,
-    StaticAnalysis,
     Support,
 )
-from chassis.materials import REFERENCE_STEEL
 from chassis.model import Vector3
+from chassis.simulation import Simulation
 from chassis.solvers import UnstableModelError, solve_linear
+from studies import REFERENCE_STEEL
 
 _LENGTH_M = 2.0
 _E_PA = 200e9
@@ -81,8 +82,8 @@ def test_axial_extension_and_reaction() -> None:
     """Check extension against FL/EA and the signed axial reaction."""
     force_n = 2_000.0
     result = solve_linear(
-        model=_beam(),
-        analysis=StaticAnalysis(
+        Simulation(
+            model=_beam(),
             supports=(Support(node_id="start", restrained=FIXED_DOFS),),
             cases=(
                 LoadCase(
@@ -103,7 +104,8 @@ def test_axial_extension_and_reaction() -> None:
 
 def test_rotated_section_changes_the_bending_axis() -> None:
     """Check a 90 degree roll swaps strong and weak bending response."""
-    analysis = StaticAnalysis(
+    simulation = Simulation(
+        model=_beam(),
         supports=(Support(node_id="start", restrained=FIXED_DOFS),),
         cases=(
             LoadCase(
@@ -113,7 +115,7 @@ def test_rotated_section_changes_the_bending_axis() -> None:
         ),
     )
     for axis, inertia in (((0.0, 0.0, 1.0), _IY_M4), ((0.0, -1.0, 0.0), _IZ_M4)):
-        result = solve_linear(model=_beam(z_reference=axis), analysis=analysis).cases[
+        result = solve_linear(replace(simulation, model=_beam(z_reference=axis))).cases[
             "vertical"
         ]
         deflection = -1_000 * _LENGTH_M**3 / (3 * _E_PA * inertia)
@@ -127,7 +129,7 @@ def test_rotated_section_changes_the_bending_axis() -> None:
     # The lateral movement at an oblique roll checks the rotation sign.
     theta = pi / 6
     axis = (0.0, -sin(theta), cos(theta))
-    oblique = solve_linear(model=_beam(z_reference=axis), analysis=analysis).cases[
+    oblique = solve_linear(replace(simulation, model=_beam(z_reference=axis))).cases[
         "vertical"
     ]
     scale = -1_000 * _LENGTH_M**3 / (3 * _E_PA)
@@ -143,8 +145,8 @@ def test_circular_tube_torsion() -> None:
     tube = CircularTube(outer_diameter_m=0.060, thickness_m=0.004)
     torque_nm = 400.0
     result = solve_linear(
-        model=_beam(section=tube),
-        analysis=StaticAnalysis(
+        Simulation(
+            model=_beam(section=tube),
             supports=(Support(node_id="start", restrained=FIXED_DOFS),),
             cases=(
                 LoadCase(
@@ -167,7 +169,8 @@ def test_circular_tube_torsion() -> None:
 def test_simply_supported_bending_and_sample_resolution() -> None:
     """Check midspan deflection and peak moment with coarse and fine samples."""
     force_n = 1_000.0
-    analysis = StaticAnalysis(
+    simulation = Simulation(
+        model=_beam(),
         supports=(
             Support(node_id="start", restrained=("DX", "DY", "DZ", "RX")),
             Support(node_id="end", restrained=("DY", "DZ")),
@@ -183,7 +186,7 @@ def test_simply_supported_bending_and_sample_resolution() -> None:
     expected_m = -force_n * _LENGTH_M**3 / (48 * _E_PA * _IY_M4)
     for count in (2, 17):
         result = solve_linear(
-            model=model, analysis=analysis, force_samples_per_member=count
+            replace(simulation, model=model, force_samples_per_member=count)
         ).cases["midspan"]
         assert result.nodes["middle"].displacement_m[2] == pytest.approx(expected_m)
         assert result.nodes["start"].reaction_force_n[2] == pytest.approx(force_n / 2)
@@ -199,7 +202,8 @@ def test_simply_supported_bending_and_sample_resolution() -> None:
 
 def test_member_loads_and_self_weight_equilibrium() -> None:
     """Check signed reaction equilibrium for member loads and gravity."""
-    analysis = StaticAnalysis(
+    simulation = Simulation(
+        model=_beam(),
         supports=(Support(node_id="start", restrained=FIXED_DOFS),),
         cases=(
             LoadCase(name="gravity_only", gravity_m_s2=9.81),
@@ -223,7 +227,7 @@ def test_member_loads_and_self_weight_equilibrium() -> None:
             ),
         ),
     )
-    solved = solve_linear(model=_beam(), analysis=analysis, force_samples_per_member=2)
+    solved = solve_linear(replace(simulation, force_samples_per_member=2))
     result = solved.cases["service"]
     weight_n = 7_850 * 0.001216 * _LENGTH_M * 9.81
     resultant_n = weight_n + 400 + 600
@@ -266,8 +270,8 @@ def test_rejects_unrestrained_rigid_body_modes() -> None:
     """Classify a free beam as unstable instead of returning invalid results."""
     with pytest.raises(UnstableModelError):
         solve_linear(
-            model=_beam(),
-            analysis=StaticAnalysis(
+            Simulation(
+                model=_beam(),
                 supports=(),
                 cases=(
                     LoadCase(
@@ -283,7 +287,8 @@ def test_refining_samples_captures_the_distributed_load_peak() -> None:
     """Recover the analytical interior moment when sampling includes midspan."""
     intensity_n_per_m = 600.0
     model = _beam()
-    analysis = StaticAnalysis(
+    simulation = Simulation(
+        model=_beam(),
         supports=(
             Support(node_id="start", restrained=("DX", "DY", "DZ", "RX")),
             Support(node_id="end", restrained=("DY", "DZ")),
@@ -302,10 +307,10 @@ def test_refining_samples_captures_the_distributed_load_peak() -> None:
         ),
     )
     coarse = solve_linear(
-        model=model, analysis=analysis, force_samples_per_member=2
+        replace(simulation, model=model, force_samples_per_member=2)
     ).cases["distributed"]
     fine = solve_linear(
-        model=model, analysis=analysis, force_samples_per_member=9
+        replace(simulation, model=model, force_samples_per_member=9)
     ).cases["distributed"]
     coarse_peak = max(abs(sample.moment_nm[1]) for sample in coarse.members["start"])
     fine_peak = max(abs(sample.moment_nm[1]) for sample in fine.members["start"])

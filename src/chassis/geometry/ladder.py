@@ -1,4 +1,4 @@
-"""Generate symmetric ladder frames from longitudinal rail stations."""
+"""Generate symmetric ladder frames from longitudinal rail stations, as opposed to defining a BeamModel by hand."""
 
 from dataclasses import dataclass
 from itertools import count, pairwise
@@ -8,10 +8,6 @@ from chassis._validation import require_positive_finite
 from chassis.materials import Material
 from chassis.model import BeamMember, BeamModel, Node
 from chassis.sections import BeamSection, RectangularTube
-
-type BraceSpan = tuple[
-    float, float
-]  # (right_x_m, left_x_m) stations of a diagonal brace
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -36,6 +32,12 @@ class RailStation:
         """Check that both station coordinates are finite."""
         if not isfinite(self.x_m) or not isfinite(self.z_m):
             raise ValueError("rail station x_m and z_m must be finite")
+
+
+# Used to type hint the brace spans in LadderGeometry
+type BraceSpan = tuple[
+    float, float
+]  # (right_x_m, left_x_m) stations of a diagonal brace
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -216,51 +218,6 @@ def build_ladder(*, geometry: LadderGeometry, material: Material) -> BeamModel:
             )
 
     return BeamModel(nodes=tuple(nodes), members=tuple(members))
-
-
-def reference_ladder_geometry(
-    *, wheelbase_m: float = 2.45, overall_width_m: float = 1.52
-) -> LadderGeometry:
-    """Return the beam idealization of the Nawale et al. reference ladder.
-
-    Parameters
-    ----------
-    wheelbase_m, overall_width_m : float, optional
-        Axle spacing and outside rail width in meters. Defaults match the
-        reference dimensions.
-
-    Returns
-    -------
-    LadderGeometry
-        Five-cross-member ladder with a stepped rail profile.
-
-    Notes
-    -----
-    See docs/reference-model.md for the CAD mapping and assumed axle stations.
-    """
-    return LadderGeometry(
-        wheelbase_m=wheelbase_m,
-        overall_width_m=overall_width_m,
-        rail_section=RectangularTube(width_m=0.086, height_m=0.129, thickness_m=0.0076),
-        crossmember_section=RectangularTube(
-            width_m=0.055, height_m=0.082, thickness_m=0.005
-        ),
-        rail_profile=(
-            RailStation(x_m=-0.62, z_m=0.0),
-            RailStation(x_m=0.0, z_m=0.0),
-            RailStation(x_m=0.1069 * wheelbase_m, z_m=0.25),
-            RailStation(x_m=0.8366 * wheelbase_m, z_m=0.25),
-            RailStation(x_m=wheelbase_m, z_m=-0.10),
-            RailStation(x_m=wheelbase_m + 0.91, z_m=-0.10),
-        ),
-        crossmember_x_m=(
-            -0.17,
-            0.1959 * wheelbase_m,
-            0.4816 * wheelbase_m,
-            0.7673 * wheelbase_m,
-            0.9999 * wheelbase_m + 0.18,
-        ),
-    )
 
 
 def _rail_height(profile: tuple[RailStation, ...], x_m: float) -> float:

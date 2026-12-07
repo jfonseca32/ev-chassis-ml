@@ -3,8 +3,8 @@
 import pytest
 from Pynite import FEModel3D
 
-from chassis.materials import REFERENCE_STEEL
 from chassis.sections import RectangularTube
+from studies import REFERENCE_STEEL
 
 
 def test_cantilever_tip_loads() -> None:

@@ -8,6 +8,8 @@ Models use the right-handed FLU frame (+X forward, +Y left, +Z up).
 See the [PyNite model notes](docs/pynite.md) for modeling conventions.
 See the [reference ladder geometry](docs/reference-model.md) for the CAD
 mapping, assumptions, and a Python example.
+Run the [reference simulations](docs/reference-simulations.md) to inspect
+bending, torsion, and the comparison with the published results.
 
 ## Setup
 
