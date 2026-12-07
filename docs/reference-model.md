@@ -61,8 +61,8 @@ numbered IDs. The four axle IDs stay the same.
 
 Rails are directed forward and cross-members from right to left. Beam
 local z is the projection of global up onto the member's cross-section
-plane, and local y follows by the right-hand rule. The upcoming solver
-adapter will map that basis to PyNite's member orientation.
+plane, and local y follows by the right-hand rule. The
+[solver adapter](pynite.md) maps that basis to PyNite's member orientation.
 
 ## Inspect the generated centerlines
 

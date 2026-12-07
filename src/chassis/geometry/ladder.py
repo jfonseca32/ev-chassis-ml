@@ -7,7 +7,7 @@ from math import isfinite
 from chassis._validation import require_positive_finite
 from chassis.materials import Material
 from chassis.model import BeamMember, BeamModel, Node
-from chassis.sections import RectangularTube
+from chassis.sections import BeamSection, RectangularTube
 
 type BraceSpan = tuple[
     float, float
@@ -49,9 +49,10 @@ class LadderGeometry:
         and the front is at x = wheelbase_m.
     overall_width_m : float
         Outside-to-outside rail width in meters.
-    rail_section, crossmember_section : RectangularTube
-        Tube sections for the rails and transverse members. Braces use
-        the cross-member section.
+    rail_section : RectangularTube
+        Tube section whose outside width sets the lateral rail spacing.
+    crossmember_section : BeamSection
+        Cross-section for transverse members and braces.
     rail_profile : tuple of RailStation
         Rail centerline stations from rear to front. Intermediate
         elevations are linearly interpolated.
@@ -71,7 +72,7 @@ class LadderGeometry:
     wheelbase_m: float
     overall_width_m: float
     rail_section: RectangularTube
-    crossmember_section: RectangularTube
+    crossmember_section: BeamSection
     rail_profile: tuple[RailStation, ...]
     crossmember_x_m: tuple[float, ...]
     brace_spans: tuple[BraceSpan, ...] = ()

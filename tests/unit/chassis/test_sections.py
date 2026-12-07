@@ -1,8 +1,10 @@
 """Unit tests for the chassis.sections module."""
 
+from math import pi
+
 import pytest
 
-from chassis.sections import RectangularTube, SectionProperties
+from chassis.sections import CircularTube, RectangularTube, SectionProperties
 
 
 class TestRectangularTube:
@@ -63,6 +65,50 @@ class TestRectangularTube:
         """
         with pytest.raises(ValueError, match=message):
             RectangularTube(width_m=width_m, height_m=height_m, thickness_m=thickness_m)
+
+
+class TestCircularTube:
+    """Check annular section properties and dimension validation."""
+
+    def test_matches_annulus_reference_values(self) -> None:
+        """Check area, centroidal bending inertias, and the torsion constant."""
+        section = CircularTube(outer_diameter_m=0.060, thickness_m=0.004).properties
+        outer_radius_m, inner_radius_m = 0.030, 0.026
+        area_m2 = pi * (outer_radius_m**2 - inner_radius_m**2)
+        polar_inertia_m4 = pi * (outer_radius_m**4 - inner_radius_m**4) / 2
+
+        assert section.area_m2 == pytest.approx(area_m2, rel=1e-12, abs=0)
+        assert section.iy_m4 == pytest.approx(polar_inertia_m4 / 2, rel=1e-12, abs=0)
+        assert section.iz_m4 == pytest.approx(polar_inertia_m4 / 2, rel=1e-12, abs=0)
+        assert section.j_m4 == pytest.approx(polar_inertia_m4, rel=1e-12, abs=0)
+
+    @pytest.mark.parametrize(
+        ("outer_diameter_m", "thickness_m", "message"),
+        [
+            (0.0, 0.004, "outer_diameter_m"),
+            (float("nan"), 0.004, "outer_diameter_m"),
+            (0.060, -0.004, "thickness_m"),
+            (0.060, float("inf"), "thickness_m"),
+            (0.060, 0.030, "hollow interior"),
+            (0.060, 0.031, "hollow interior"),
+        ],
+    )
+    def test_rejects_invalid_dimensions(
+        self, outer_diameter_m: float, thickness_m: float, message: str
+    ) -> None:
+        """Check that invalid dimensions raise a descriptive ValueError.
+
+        Parameters
+        ----------
+        outer_diameter_m : float
+            Outside diameter in meters.
+        thickness_m : float
+            Wall thickness in meters.
+        message : str
+            Expected substring of the error message.
+        """
+        with pytest.raises(ValueError, match=message):
+            CircularTube(outer_diameter_m=outer_diameter_m, thickness_m=thickness_m)
 
 
 class TestSectionProperties:
