@@ -70,6 +70,7 @@ def _model_id(model: BeamModel) -> str:
         {"nodes": [asdict(node) for node in model.nodes], "members": members}
     )
 
+
 def case_rows(
     result: LinearResult,
     *,
@@ -126,13 +127,13 @@ def case_rows(
     rows: list[CaseRow] = []
     for name, case in result.cases.items():
         selected = metrics(case) if metrics is not None else {}
-        
+
         if (
             set(IDENTITY_COLUMNS).intersection(selected)
             or inputs.keys() & selected.keys()
         ):
             raise ValueError("metric columns must not repeat identity or input columns")
-        
+
         rows.append(
             {
                 "model_id": model_id,
