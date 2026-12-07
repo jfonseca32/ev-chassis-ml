@@ -21,4 +21,9 @@ uv sync --locked
 uv run ruff check .
 uv run ruff format --check .
 uv run basedpyright src
+uv run pytest -q
 ```
+
+Unit tests mirror the source layout beneath `tests/unit/`. For example,
+`src/chassis/sections.py` maps to `tests/unit/chassis/test_sections.py`.
+Analytical solver benchmarks live in `tests/verification/`.
