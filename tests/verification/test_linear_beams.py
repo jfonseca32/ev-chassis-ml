@@ -14,7 +14,7 @@ from chassis import (
     Node,
     RectangularTube,
 )
-from chassis.loads import (
+from chassis.models.loads import (
     FIXED_DOFS,
     LoadCase,
     MemberLineLoad,
@@ -22,16 +22,16 @@ from chassis.loads import (
     NodalLoad,
     Support,
 )
-from chassis.model import Vector3
-from chassis.simulation import Simulation
+from chassis.models.model import Vector3
+from chassis.models.simulation import Simulation
 from chassis.solvers import UnstableModelError, solve_linear
-from studies import REFERENCE_STEEL
 
 _LENGTH_M = 2.0
 _E_PA = 200e9
 _TUBE = RectangularTube(width_m=0.060, height_m=0.100, thickness_m=0.004)
 _IY_M4 = 1.6256853333333333e-6
 _IZ_M4 = 7.220053333333333e-7
+from tests._materials import TEST_STEEL
 
 
 def _beam(
@@ -69,7 +69,7 @@ def _beam(
                 member_id=start,
                 start_node_id=start,
                 end_node_id=end,
-                material=REFERENCE_STEEL,
+                material=TEST_STEEL,
                 section=section,
                 local_z_reference=z_reference,
             )

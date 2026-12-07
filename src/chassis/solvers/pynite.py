@@ -10,17 +10,17 @@ from time import perf_counter
 from Pynite import FEModel3D
 from Pynite.PhysMember import PhysMember
 
-from chassis.loads import (
+from chassis.models.loads import (
     LoadCase,
     MemberLineLoad,
     MemberPointLoad,
     NodalLoad,
 )
-from chassis.materials import Material
-from chassis.model import BeamModel, Vector3
+from chassis.models.materials import Material
+from chassis.models.model import BeamModel, Vector3
+from chassis.models.sections import SectionProperties
+from chassis.models.simulation import Simulation
 from chassis.results import CaseResult, LinearResult, MemberSample, NodeResult
-from chassis.sections import SectionProperties
-from chassis.simulation import Simulation
 
 # PyNite direction codes for global force and moment components
 _FORCES = ("FX", "FY", "FZ")
@@ -45,7 +45,15 @@ class SolverError(RuntimeError):
     """
 
     def __init__(self, message: str, *, solver_output: str = "") -> None:
-        """Store solver output and include it in the exception message."""
+        """Store solver diagnostics and include them in the exception message.
+
+        Parameters
+        ----------
+        message : str
+            Description of the failed analysis or load case.
+        solver_output : str, optional
+            Captured solver diagnostics, also stored as an attribute.
+        """
         self.solver_output: str = solver_output
         if output := solver_output.strip():
             message = f"{message}\n\nPyNite output:\n{output}"

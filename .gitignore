@@ -12,7 +12,7 @@ dist/
 .ipynb_checkpoints/
 
 # Local data and generated results
-/data/raw/
-/data/processed/
-/data/generated/
+/data/generated/*
+!/data/generated/ev_ladder_frame_bending_torsion_v1/
+!/data/generated/paper_comparison/
 /artifacts/

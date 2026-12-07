@@ -1,20 +1,10 @@
-"""Shared geometry and material presets for the ladder studies."""
+"""Reference ladder centerlines, tube sections, and axle node IDs."""
 
-from chassis.geometry import LadderGeometry, RailStation
-from chassis.materials import Material
-from chassis.sections import RectangularTube
+from chassis.models.geometry import LadderGeometry, RailStation
+from chassis.models.sections import RectangularTube
 
 REAR_AXLE = ("rear_left", "rear_right")
 FRONT_AXLE = ("front_left", "front_right")
-
-# Fixed nominal inputs for reproducible solver benchmarks and examples
-# Young's modulus reference: https://www.engineeringtoolbox.com/young-modulus-d_417.html
-REFERENCE_STEEL = Material(
-    name="Nominal steel",
-    youngs_modulus_pa=200e9,
-    poissons_ratio=0.30,
-    density_kg_m3=7_850,
-)
 
 
 def reference_ladder_geometry(
@@ -40,10 +30,19 @@ def reference_ladder_geometry(
     return LadderGeometry(
         wheelbase_m=wheelbase_m,
         overall_width_m=overall_width_m,
-        rail_section=RectangularTube(width_m=0.086, height_m=0.129, thickness_m=0.0076),
-        crossmember_section=RectangularTube(
-            width_m=0.055, height_m=0.082, thickness_m=0.005
+        # The nominal rectangular sections come from the reference design
+        rail_section=RectangularTube(
+            width_m=0.086,
+            height_m=0.129,
+            thickness_m=0.0076,
         ),
+        crossmember_section=RectangularTube(
+            width_m=0.055,
+            height_m=0.082,
+            thickness_m=0.005,
+        ),
+        # Interior bends scale with wheelbase
+        # The end overhangs stay fixed
         rail_profile=(
             RailStation(x_m=-0.62, z_m=0.0),
             RailStation(x_m=0.0, z_m=0.0),
@@ -52,6 +51,7 @@ def reference_ladder_geometry(
             RailStation(x_m=wheelbase_m, z_m=-0.10),
             RailStation(x_m=wheelbase_m + 0.91, z_m=-0.10),
         ),
+        # Each cross-member connects the two rails at the same x station
         crossmember_x_m=(
             -0.17,
             0.1959 * wheelbase_m,

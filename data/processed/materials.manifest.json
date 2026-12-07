@@ -1,0 +1,13 @@
+{
+  "source_url": "https://raw.githubusercontent.com/purushottamnawale/material-selection-using-machine-learning/3eed7a5ba6618c418f4231724b2aec3225fc7fe5/Data.csv",
+  "source_revision": "3eed7a5ba6618c418f4231724b2aec3225fc7fe5",
+  "source_sha256": "14c0b5ef03dd27e2c0b8ac0108de38e717805341d406da8293aaf21e2a91048c",
+  "catalog_sha256": "1263689b996f60cb53cf49a0e0d576af933c622f612b0f95a7f052c0f43dd240",
+  "max_shear_relative_error": 0.1,
+  "admitted": 643,
+  "rejected": 909,
+  "families": {
+    "steel": 399,
+    "aluminum": 244
+  }
+}

@@ -66,18 +66,24 @@ plane, and local y follows by the right-hand rule. The
 
 ## Inspect the generated centerlines
 
-`REFERENCE_STEEL` supplies fixed nominal elastic properties and density
-so the geometry example and solver benchmarks can run before the material
-catalog is imported. You can pass any valid `Material` to `build_ladder`.
+The example defines nominal steel properties so it can run before the
+material catalog is imported. You can pass any valid `Material` to `build_ladder`.
 The reference material has no assigned grade or yield strength. Use a
 material with a known yield strength for yield-based safety factors.
 
 ```python
-from chassis.geometry import build_ladder
-from studies import REFERENCE_STEEL, reference_ladder_geometry
+from chassis.models.geometry import build_ladder
+from chassis.models.materials import Material
+from studies import reference_ladder_geometry
 
 geometry = reference_ladder_geometry()
-frame = build_ladder(geometry=geometry, material=REFERENCE_STEEL)
+material = Material(
+    name="Nominal steel",
+    youngs_modulus_pa=200e9,
+    poissons_ratio=0.30,
+    density_kg_m3=7_850.0,
+)
+frame = build_ladder(geometry=geometry, material=material)
 for member in frame.members:
     start = frame.node(member.start_node_id).position_m
     end = frame.node(member.end_node_id).position_m
