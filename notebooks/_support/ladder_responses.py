@@ -13,14 +13,15 @@ from chassis.models.materials import Material
 from chassis.models.sections import RectangularTube
 from chassis.solvers import solve_linear
 from studies._case_metrics import case_responses, torsion_responses
-from studies._fixtures import (
+from studies._fixtures import bending_simulation, torsion_simulation
+from studies.ev_ladder_frame_bending_torsion import (
     BENDING_REGION_LOADS_N,
-    bending_simulation,
-    torsion_simulation,
+    FRONT_AXLE,
+    REAR_AXLE,
+    reference_ladder_geometry,
 )
 from studies.ml.dataset import DIMENSIONS
 from studies.ml.models import ResponseModel, model_inputs, predict_target
-from studies.reference_ladder import reference_ladder_geometry
 
 ROLL_TORQUE_NM = 5_000.0
 
@@ -237,16 +238,27 @@ def direct_responses(
     geometry = design_geometry(dimensions)
     model = build_ladder(geometry=geometry, material=material)
     bending = case_responses(
-        solve_linear(bending_simulation(model=model)).cases["static_bending"]
+        solve_linear(
+            bending_simulation(
+                model=model,
+                front_axle=FRONT_AXLE,
+                rear_axle=REAR_AXLE,
+                region_loads_n=BENDING_REGION_LOADS_N,
+            )
+        ).cases["static_bending"]
     )
     torsion = torsion_responses(
         solve_linear(
             torsion_simulation(
                 model=model,
                 name="fixed_torque_torsion",
+                front_axle=FRONT_AXLE,
+                rear_axle=REAR_AXLE,
                 force_per_side_n=ROLL_TORQUE_NM / geometry.centerline_spacing_m,
             )
-        ).cases["fixed_torque_torsion"]
+        ).cases["fixed_torque_torsion"],
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
     )
     return np.asarray(
         [

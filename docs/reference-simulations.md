@@ -1,8 +1,11 @@
 # Reference bending and torsion simulations
 
-The paper comparison and dataset sweep share the reference ladder geometry
-and load fixtures. The paper command solves bending and fixed-force torsion
-and saves one row per case in `data/generated/paper_comparison/results.csv`.
+The paper comparison builds its frame independently, including the two end
+members visible in the paper's Fusion model. The paper command solves bending
+and fixed-force torsion and saves one row per case in
+`data/generated/paper_comparison/results.csv`. The dataset sweep uses its own
+open-ended geometry. Both studies use the load fixture helpers and supply
+their own axle and loaded member IDs.
 
 ```bash
 uv run python -m studies.paper_comparison --table-7-variants
@@ -25,8 +28,13 @@ from chassis.models.materials import Material
 from chassis.analysis.metrics import PeakMoment, PeakVerticalDeflection
 from chassis.analysis.plots import PlotMemberMoment
 from chassis.solvers import solve_linear
-from studies import reference_ladder_geometry
 from studies._fixtures import bending_simulation
+from studies.ev_ladder_frame_bending_torsion import (
+    BENDING_REGION_LOADS_N,
+    FRONT_AXLE,
+    REAR_AXLE,
+    reference_ladder_geometry,
+)
 
 material = Material(
     name="Nominal steel",
@@ -35,7 +43,14 @@ material = Material(
     density_kg_m3=7_850.0,
 )
 model = build_ladder(geometry=reference_ladder_geometry(), material=material)
-result = solve_linear(bending_simulation(model=model))
+result = solve_linear(
+    bending_simulation(
+        model=model,
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
+        region_loads_n=BENDING_REGION_LOADS_N,
+    )
+)
 case = result.cases["static_bending"]
 node_id, displacement_m = PeakVerticalDeflection(result=case).calculate()
 print(node_id, displacement_m)
@@ -102,7 +117,7 @@ same rear clamp. All cases omit extra member self-weight. [Nawale et al., Figure
 - Mass sums density × section area × centerline length over all members.
   Connection overlaps, welds, and unmodeled components are excluded.
 
-## Baseline and comparison with Fusion 360
+## Open-ended course baseline
 
 With the default geometry and nominal steel, the beam model gives a mass
 of 272.29 kg, signed peak vertical bending displacement of +1.010 mm
@@ -111,6 +126,8 @@ torsion peak nominal stress of 52.10 MPa. Relative twist at 5,000 N·m is
 0.006362 rad, for a stiffness of about 13,717 N·m/deg. The sampled stress
 peaks agreed at 11, 41, and 81 regular samples per member for this model.
 The verification tests check support equilibrium and elastic scaling.
+
+## Closed-end frame comparison with Fusion 360
 
 Figure 8 shows about 0.19 mm of peak total displacement for the paper's
 static case. The beam case gives about 1.21 mm of peak total **nodal**
@@ -124,60 +141,10 @@ loads, rail dimensions and elastic moduli. Cross-member dimensions,
 wheelbase, overall width, density, and Poisson's ratio use the reference
 presets. [Nawale et al., Figures 8–12 and Table 7](https://doi.org/10.1088/1742-6596/2601/1/012014)
 
-| Table 7 rail variant | Beam mass (kg) | Reported chassis mass (kg) | Beam peak nodal total displacement (mm) | Beam peak nominal stress (MPa) |
-| --- | ---: | ---: | ---: | ---: |
-| AISI 4130, 79 × 118 × 7.9 mm, 205 GPa | 261.13 | 344 | 25.96 | 171.55 |
-| ASTM A36, 91 × 136 × 9.1 mm, 200 GPa | 322.51 | 470 | 17.39 | 161.78 |
-
-These differences leave the beam model uncalibrated against the paper.
-Use its response metrics to compare designs under the documented beam
-fixtures. Reproduce the torsion comparison with the separate paper load case.
-
-```python
-from dataclasses import replace
-from math import hypot
-
-from chassis.models.geometry import build_ladder
-from chassis.models.materials import Material
-from chassis.analysis.metrics import FrameMass, NominalStress
-from chassis.models.sections import RectangularTube
-from chassis.solvers import solve_linear
-from studies import reference_ladder_geometry
-from studies._fixtures import torsion_simulation
-
-variants = (
-    ("AISI 4130", 0.079, 0.118, 0.0079, 205e9),
-    ("ASTM A36", 0.091, 0.136, 0.0091, 200e9),
-)
-for name, width_m, height_m, thickness_m, youngs_modulus_pa in variants:
-    geometry = replace(
-        reference_ladder_geometry(),
-        rail_section=RectangularTube(
-            width_m=width_m, height_m=height_m, thickness_m=thickness_m
-        ),
-    )
-    material = Material(
-        name=name,
-        youngs_modulus_pa=youngs_modulus_pa,
-        poissons_ratio=0.30,
-        density_kg_m3=7_850.0,
-    )
-    model = build_ladder(geometry=geometry, material=material)
-    simulation = replace(
-        torsion_simulation(
-            model=model, name="paper_torsion", force_per_side_n=11_246.0
-        ),
-        force_samples_per_member=41,
-    )
-    solved = solve_linear(simulation)
-    case = solved.cases["paper_torsion"]
-    max_total_mm = 1e3 * max(
-        hypot(*node.displacement_m) for node in case.nodes.values()
-    )
-    stress_mpa = NominalStress(result=case).calculate().peak.equivalent_pa / 1e6
-    print(name, FrameMass(result=solved).calculate(), max_total_mm, stress_mpa)
-```
-
+| Table 7 rail variant | Open-end mass (kg) | Closed-end mass (kg) | Reported mass (kg) | Closed-end peak nodal displacement (mm) | Closed-end peak nominal stress (MPa) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AISI 4130, 79 × 118 × 7.9 mm, 205 GPa | 261.13 | 350.84 | 344 | 25.71 | 135.85 |
+| ASTM A36, 91 × 136 × 9.1 mm, 200 GPa | 322.51 | 433.48 | 470 | 15.62 | 93.93 |
 
 ## Dataset generation
 

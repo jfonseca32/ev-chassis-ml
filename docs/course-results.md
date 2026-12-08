@@ -10,7 +10,7 @@ The course dataset contains 10,000 designs, evenly divided between aluminum and 
 
 The material importer retains source identifiers and normalizes units. The admitted aluminum entries share their elastic constants and density, while their yield strengths vary. The steel entries span multiple elastic property combinations. The inputs for structural response prediction are the dimensions and elastic properties. The yield strength is used separately when classifying a design under the screening limits. The [EDA notebook](../notebooks/dataset_eda.ipynb) shows response distributions, geometry coverage, and the effect of changing a screening threshold.
 
-The reference comparison produced 1.215 mm of peak total nodal bending displacement. The paper reports about 0.19 mm from the Fusion contour. Our nominal geometry gives 21.993 mm in the matched-force torsion fixture, while the published contour gives 9.991 mm. The paper leaves details of supports and load patches uncertain. In the earlier sensitivity exercise, clamping axle rotations brought the beam bending displacement to 0.196 mm. Under the default paper-comparison assumptions, the modeled masses of the 4130 and A36 variants are 261.1 kg and 322.5 kg, compared with 344 kg and 470 kg reported in Table 7. These discrepancies define the limit of the paper comparison. The learning targets and design verification refer to the documented beam model and its fixtures. [Paper, §§3 and 6](https://doi.org/10.1088/1742-6596/2601/1/012014) · [Reference simulation notes](reference-simulations.md)
+The paper comparison includes the two transverse end closures from the Fusion model. They are modeled as straight tubes connected to the rail tips. The comparison uses the paper's regional bending loads and opposing torsion forces with the axle supports documented in the fixture notes. [Paper, Figures 6–12 and Table 7](https://doi.org/10.1088/1742-6596/2601/1/012014) · [Reference simulation notes](reference-simulations.md)
 
 ## 3. Models and evaluation
 
@@ -58,5 +58,3 @@ The hybrid found a frame about 1.8% heavier with more stiffness margin. The time
 ## 5. Conclusions
 
 Physics-informed features improved all four errors on the geometry test relative to the raw Ridge and Extra Trees baselines. The exact bending solution removed the need to approximate bending for the fixed symmetric fixture. Learned torsion enabled much faster batch screening, but the concentration of deferrals near the boundary and the difference between predicted and verified optimization margins justify using PyNite for shortlisted designs.
-
-The most promising accuracy extension is to recover member-level nominal torsion stresses for designs near governing-member switches and test whether the separate stress predictions improve the global peak. For a physical validation claim, the next evidence would be a matched fixture and shell, solid, or measured chassis results with documented supports, loads, and measurement points.

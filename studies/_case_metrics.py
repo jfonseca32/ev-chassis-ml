@@ -10,7 +10,6 @@ from chassis.analysis.metrics import (
 )
 from chassis.results import CaseResult
 from chassis.results.export import CaseRow
-from studies.reference_ladder import FRONT_AXLE, REAR_AXLE
 
 
 def case_responses(case: CaseResult) -> CaseRow:
@@ -44,13 +43,17 @@ def case_responses(case: CaseResult) -> CaseRow:
     }
 
 
-def torsion_responses(case: CaseResult) -> CaseRow:
+def torsion_responses(
+    case: CaseResult, *, front_axle: tuple[str, str], rear_axle: tuple[str, str]
+) -> CaseRow:
     """Select common responses and the relative axle twist and stiffness metrics for torsion cases.
 
     Parameters
     ----------
     case : CaseResult
         Ladder case loaded by a pure nodal roll couple.
+    front_axle, rear_axle : tuple of str
+        Left and right node IDs for each axle, in that order.
 
     Returns
     -------
@@ -62,12 +65,12 @@ def torsion_responses(case: CaseResult) -> CaseRow:
         **case_responses(case),
         "relative_twist_rad": RelativeTwist(
             result=case,
-            front_nodes=FRONT_AXLE,
-            rear_nodes=REAR_AXLE,
+            front_nodes=front_axle,
+            rear_nodes=rear_axle,
         ).calculate(),
         "torsional_stiffness_nm_per_rad": TorsionalStiffness(
             result=case,
-            front_nodes=FRONT_AXLE,
-            rear_nodes=REAR_AXLE,
+            front_nodes=front_axle,
+            rear_nodes=rear_axle,
         ).calculate(),
     }

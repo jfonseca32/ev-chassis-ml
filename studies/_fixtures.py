@@ -1,4 +1,4 @@
-"""Build the reference ladder's bending and torsion load cases and supports."""
+"""Build bending and torsion fixtures at caller-selected frame locations."""
 
 from math import isclose
 
@@ -6,17 +6,15 @@ from chassis._validation import require_positive_finite
 from chassis.models.loads import FIXED_DOFS, LoadCase, NodalLoad, Support
 from chassis.models.model import BeamModel
 from chassis.models.simulation import Simulation
-from studies.reference_ladder import FRONT_AXLE, REAR_AXLE
-
-BENDING_REGION_LOADS_N = (
-    ("crossmember-0", 5_199.30),
-    ("crossmember-2", 10_349.55),
-    ("crossmember-4", 3_335.40),
-)
 
 
 def torsion_simulation(
-    *, model: BeamModel, name: str, force_per_side_n: float
+    *,
+    model: BeamModel,
+    name: str,
+    front_axle: tuple[str, str],
+    rear_axle: tuple[str, str],
+    force_per_side_n: float,
 ) -> Simulation:
     """Build the rear-clamped torsion fixture and front force couple.
 
@@ -26,6 +24,8 @@ def torsion_simulation(
         Ladder supplying the axle geometry.
     name : str
         Name of the solved case.
+    front_axle, rear_axle : tuple of str
+        Left and right node IDs for each axle, in that order.
     force_per_side_n : float
         Positive magnitude of each opposing vertical force in newtons.
 
@@ -41,15 +41,15 @@ def torsion_simulation(
     """
     # A common x and z on each axle keeps the front load pair aligned along Y
     require_positive_finite(force_per_side_n=force_per_side_n)
-    axle_spacing_m(model=model, axle=FRONT_AXLE)
-    axle_spacing_m(model=model, axle=REAR_AXLE)
+    axle_spacing_m(model=model, axle=front_axle)
+    axle_spacing_m(model=model, axle=rear_axle)
 
     # Upward on the left and downward on the right gives positive roll in FLU
-    left, right = FRONT_AXLE
+    left, right = front_axle
     return Simulation(
         model=model,
         supports=tuple(
-            Support(node_id=node_id, restrained=FIXED_DOFS) for node_id in REAR_AXLE
+            Support(node_id=node_id, restrained=FIXED_DOFS) for node_id in rear_axle
         ),  # Rear axle nodes are fully fixed to prevent rigid-body motion
         cases=(
             LoadCase(
@@ -106,28 +106,37 @@ def axle_spacing_m(*, model: BeamModel, axle: tuple[str, str]) -> float:
     return ly - ry
 
 
-def bending_simulation(*, model: BeamModel) -> Simulation:
-    """Map the paper's component forces to the reference ladder.
+def bending_simulation(
+    *,
+    model: BeamModel,
+    front_axle: tuple[str, str],
+    rear_axle: tuple[str, str],
+    region_loads_n: tuple[tuple[str, float], ...],
+) -> Simulation:
+    """Distribute vertical loads across specified members with axle supports.
 
     Parameters
     ----------
     model : BeamModel
-        Five-cross-member ladder with the named front and rear axle nodes,
-        such as a model from ``build_ladder``.
+        Frame supplying the loaded members and axle nodes.
+    front_axle, rear_axle : tuple of str
+        Left and right node IDs for each axle, in that order.
+    region_loads_n : tuple of tuple of str and float
+        Member ID and positive downward force in newtons for each region.
 
     Returns
     -------
     Simulation
         One bending case. Regional loads are split evenly across the two
-        endpoints of the rear, middle, and front cross-members. Axle nodes
+        endpoints of each specified member. Axle nodes
         are restrained vertically with additional in-plane restraints at
         the rear to prevent rigid-body motion.
 
     Raises
     ------
     ValueError
-        If the required cross-members are absent, or axle nodes are absent
-        or misaligned.
+        If a load magnitude is invalid, a named member is absent, or axle
+        nodes are absent or misaligned.
 
     Notes
     -----
@@ -135,40 +144,30 @@ def bending_simulation(*, model: BeamModel) -> Simulation:
     component loading shown in Nawale et al. Extra self-weight is disabled.
     """
     # Axle nodes must exist and be aligned along global Y to apply the loads
-    axle_spacing_m(model=model, axle=REAR_AXLE)
-    axle_spacing_m(model=model, axle=FRONT_AXLE)
-    crossmembers = {
-        member.member_id: member
-        for member in model.members
-        if member.member_id.startswith("crossmember-")
-    }
-    if crossmembers.keys() != {f"crossmember-{index}" for index in range(5)}:
-        raise ValueError(
-            "reference bending requires five numbered ladder cross-members"
-        )
+    axle_spacing_m(model=model, axle=rear_axle)
+    axle_spacing_m(model=model, axle=front_axle)
+    members = {member.member_id: member for member in model.members}
 
-    # Split each published regional resultant between the two rail joints
-    loads = tuple(
-        NodalLoad(
-            node_id=node_id,
-            force_n=(0.0, 0.0, -force_n / 2),
+    loads = []
+    for member_id, force_n in region_loads_n:
+        require_positive_finite(force_n=force_n)
+        if member_id not in members:
+            raise ValueError(f"missing bending load member {member_id!r}")
+        member = members[member_id]
+        loads.extend(
+            NodalLoad(node_id=node_id, force_n=(0.0, 0.0, -force_n / 2))
+            for node_id in (member.start_node_id, member.end_node_id)
         )
-        for member_id, force_n in BENDING_REGION_LOADS_N
-        for node_id in (
-            crossmembers[member_id].start_node_id,
-            crossmembers[member_id].end_node_id,
-        )
-    )
 
     # The rear in-plane restraints prevent rigid-body motion
     # All axle rotations remain free in this bending fixture
     return Simulation(
         model=model,
         supports=(
-            Support(node_id="rear_left", restrained=("DX", "DY", "DZ")),
-            Support(node_id="rear_right", restrained=("DX", "DZ")),
-            Support(node_id="front_left", restrained=("DZ",)),
-            Support(node_id="front_right", restrained=("DZ",)),
+            Support(node_id=rear_axle[0], restrained=("DX", "DY", "DZ")),
+            Support(node_id=rear_axle[1], restrained=("DX", "DZ")),
+            Support(node_id=front_axle[0], restrained=("DZ",)),
+            Support(node_id=front_axle[1], restrained=("DZ",)),
         ),
-        cases=(LoadCase(name="static_bending", loads=loads),),
+        cases=(LoadCase(name="static_bending", loads=tuple(loads)),),
     )

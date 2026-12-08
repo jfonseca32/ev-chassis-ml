@@ -74,7 +74,7 @@ material with a known yield strength for yield-based safety factors.
 ```python
 from chassis.models.geometry import build_ladder
 from chassis.models.materials import Material
-from studies import reference_ladder_geometry
+from studies.ev_ladder_frame_bending_torsion import reference_ladder_geometry
 
 geometry = reference_ladder_geometry()
 material = Material(

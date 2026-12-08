@@ -8,7 +8,7 @@ results keyed by the original node and member IDs.
 ```python
 from chassis.models.geometry import build_ladder
 from chassis.models.materials import Material
-from studies import reference_ladder_geometry
+from studies.ev_ladder_frame_bending_torsion import reference_ladder_geometry
 from chassis.models.loads import FIXED_DOFS, LoadCase, NodalLoad, Support
 from chassis.models.simulation import Simulation
 from chassis.solvers import solve_linear

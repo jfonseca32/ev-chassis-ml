@@ -5,6 +5,11 @@ from chassis.models.sections import RectangularTube
 
 REAR_AXLE = ("rear_left", "rear_right")
 FRONT_AXLE = ("front_left", "front_right")
+BENDING_REGION_LOADS_N = (
+    ("crossmember-0", 5_199.30),
+    ("crossmember-2", 10_349.55),
+    ("crossmember-4", 3_335.40),
+)
 
 
 def reference_ladder_geometry(

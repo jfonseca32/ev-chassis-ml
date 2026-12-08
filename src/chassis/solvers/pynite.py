@@ -95,33 +95,7 @@ def solve_linear(simulation: Simulation) -> LinearResult:
     """
     model = simulation.model
     started = perf_counter()  # Time the solver and result extraction for reporting
-    backend = _build_model(
-        model
-    )  # Create PyNite geometry with the same section axes as the domain graph
-    for support in simulation.supports:
-        if support.node_id not in backend.nodes:
-            raise ValueError(f"support references unknown node {support.node_id!r}")
-
-        restrained = support.restrained
-
-        # Get all restraints of the support
-        backend.def_support(
-            node_name=support.node_id,
-            support_DX="DX" in restrained,
-            support_DY="DY" in restrained,
-            support_DZ="DZ" in restrained,
-            support_RX="RX" in restrained,
-            support_RY="RY" in restrained,
-            support_RZ="RZ" in restrained,
-        )
-
-    # Apply loads and record their positions along each member for result extraction
-    load_positions_by_case: dict[str, dict[str, set[float]]] = {}
-    for case in simulation.cases:
-        load_positions_by_case[case.name] = _add_case(backend, case)
-
-        # PyNite solves combinations internally, each public case has unit factor
-        backend.add_load_combo(name=case.name, factors={case.name: 1.0})
+    backend, load_positions_by_case = _prepare_model(simulation)
 
     # Run the solver and capture its output for diagnostics if it fails
     output = StringIO()
@@ -182,6 +156,51 @@ def solve_linear(simulation: Simulation) -> LinearResult:
         len(model.members),
     )
     return result
+
+
+def _prepare_model(
+    simulation: Simulation,
+) -> tuple[FEModel3D, dict[str, dict[str, set[float]]]]:
+    """Translate a simulation to a PyNite model ready to render or solve.
+
+    Parameters
+    ----------
+    simulation : Simulation
+        Beam geometry, support restraints, and independent load cases.
+
+    Returns
+    -------
+    tuple
+        PyNite model with supports and loads, and load locations by case
+        and member for force sampling after the solve.
+    """
+    backend = _build_model(simulation.model)
+    for support in simulation.supports:
+        if support.node_id not in backend.nodes:
+            raise ValueError(f"support references unknown node {support.node_id!r}")
+
+        restrained = support.restrained
+
+        # Get all restraints of the support
+        backend.def_support(
+            node_name=support.node_id,
+            support_DX="DX" in restrained,
+            support_DY="DY" in restrained,
+            support_DZ="DZ" in restrained,
+            support_RX="RX" in restrained,
+            support_RY="RY" in restrained,
+            support_RZ="RZ" in restrained,
+        )
+
+    # Apply loads and record their positions along each member for result extraction
+    load_positions_by_case: dict[str, dict[str, set[float]]] = {}
+    for case in simulation.cases:
+        load_positions_by_case[case.name] = _add_case(backend, case)
+
+        # PyNite solves combinations internally, each public case has unit factor
+        backend.add_load_combo(name=case.name, factors={case.name: 1.0})
+
+    return backend, load_positions_by_case
 
 
 def _build_model(model: BeamModel) -> FEModel3D:

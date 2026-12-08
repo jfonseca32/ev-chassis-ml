@@ -4,14 +4,16 @@ import pytest
 
 from chassis.models.geometry import build_ladder
 from chassis.models.loads import NodalLoad
-from studies import (
-    FRONT_AXLE,
-    reference_ladder_geometry,
-)
 from studies._fixtures import (
     axle_spacing_m,
     bending_simulation,
     torsion_simulation,
+)
+from studies.ev_ladder_frame_bending_torsion import (
+    BENDING_REGION_LOADS_N,
+    FRONT_AXLE,
+    REAR_AXLE,
+    reference_ladder_geometry,
 )
 from tests._materials import TEST_STEEL
 
@@ -20,7 +22,12 @@ def test_bending_preserves_regional_resultants() -> None:
     """Check force and moment from symmetric loads at three physical stations."""
     geometry = reference_ladder_geometry(wheelbase_m=2.7)
     model = build_ladder(geometry=geometry, material=TEST_STEEL)
-    analysis = bending_simulation(model=model)
+    analysis = bending_simulation(
+        model=model,
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
+        region_loads_n=BENDING_REGION_LOADS_N,
+    )
 
     actual_forces: dict[float, float] = {}
     roll_moment_nm = pitch_moment_nm = 0.0
@@ -56,12 +63,18 @@ def test_torsion_load_presets_use_distinct_scaling(width_m: float) -> None:
     geometry = reference_ladder_geometry(overall_width_m=width_m)
     model = build_ladder(geometry=geometry, material=TEST_STEEL)
     torque_case = torsion_simulation(
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
         model=model,
         name="fixed_torque_torsion",
         force_per_side_n=5_000.0 / axle_spacing_m(model=model, axle=FRONT_AXLE),
     ).cases[0]
     paper_case = torsion_simulation(
-        model=model, name="paper_torsion", force_per_side_n=11_246.0
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
+        model=model,
+        name="paper_torsion",
+        force_per_side_n=11_246.0,
     ).cases[0]
 
     assert torque_case.name != paper_case.name
@@ -90,5 +103,9 @@ def test_torsion_rejects_invalid_force() -> None:
         ValueError, match="force_per_side_n must be finite and positive"
     ):
         torsion_simulation(
-            model=model, name="fixed_torque_torsion", force_per_side_n=0.0
+            front_axle=FRONT_AXLE,
+            rear_axle=REAR_AXLE,
+            model=model,
+            name="fixed_torque_torsion",
+            force_per_side_n=0.0,
         )

@@ -12,10 +12,13 @@ from chassis.analysis.metrics import PeakMoment
 from chassis.analysis.plots import PlotMemberMoment
 from chassis.models.geometry import build_ladder
 from chassis.solvers import solve_linear
-from studies import (
+from studies._fixtures import bending_simulation
+from studies.ev_ladder_frame_bending_torsion import (
+    BENDING_REGION_LOADS_N,
+    FRONT_AXLE,
+    REAR_AXLE,
     reference_ladder_geometry,
 )
-from studies._fixtures import bending_simulation
 from tests._materials import TEST_STEEL
 
 
@@ -33,7 +36,12 @@ def test_plot_uses_requested_local_component_and_distances(
         Position of the component in the stored moment tuple.
     """
     model = build_ladder(geometry=reference_ladder_geometry(), material=TEST_STEEL)
-    simulation = bending_simulation(model=model)
+    simulation = bending_simulation(
+        model=model,
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
+        region_loads_n=BENDING_REGION_LOADS_N,
+    )
     result = solve_linear(replace(simulation, force_samples_per_member=5))
     case_name = simulation.cases[0].name
     member_id = "left-rail-4"

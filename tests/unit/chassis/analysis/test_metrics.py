@@ -23,7 +23,11 @@ from chassis.models.geometry import build_ladder
 from chassis.models.loads import LoadCase
 from chassis.models.simulation import Simulation
 from chassis.results import CaseResult, LinearResult, MemberSample, NodeResult
-from studies import FRONT_AXLE, REAR_AXLE, reference_ladder_geometry
+from studies.ev_ladder_frame_bending_torsion import (
+    FRONT_AXLE,
+    REAR_AXLE,
+    reference_ladder_geometry,
+)
 from tests._materials import TEST_STEEL
 
 
