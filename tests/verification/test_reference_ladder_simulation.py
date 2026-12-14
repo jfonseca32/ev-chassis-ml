@@ -16,15 +16,16 @@ from chassis.models.loads import NodalLoad
 from chassis.models.model import BeamModel
 from chassis.results import LinearResult
 from chassis.solvers import solve_linear
-from studies import (
-    FRONT_AXLE,
-    REAR_AXLE,
-    reference_ladder_geometry,
-)
 from studies._fixtures import (
     axle_spacing_m,
     bending_simulation,
     torsion_simulation,
+)
+from studies.ev_ladder_frame_bending_torsion import (
+    BENDING_REGION_LOADS_N,
+    FRONT_AXLE,
+    REAR_AXLE,
+    reference_ladder_geometry,
 )
 from tests._materials import TEST_STEEL
 
@@ -67,9 +68,16 @@ def _assert_vertical_equilibrium(*, result: LinearResult) -> None:
 def test_reference_simulations_balance_reactions() -> None:
     """Verify both fixtures and the returned engineering metrics."""
     model = build_ladder(geometry=reference_ladder_geometry(), material=TEST_STEEL)
-    bending = bending_simulation(model=model)
+    bending = bending_simulation(
+        model=model,
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
+        region_loads_n=BENDING_REGION_LOADS_N,
+    )
     torsion = replace(
         torsion_simulation(
+            front_axle=FRONT_AXLE,
+            rear_axle=REAR_AXLE,
             model=model,
             name="fixed_torque_torsion",
             force_per_side_n=4_200.0 / axle_spacing_m(model=model, axle=FRONT_AXLE),
@@ -122,8 +130,15 @@ def _reference_deflection_and_stiffness(*, model: BeamModel) -> tuple[float, flo
     tuple of float
         Absolute peak vertical deflection in meters and stiffness in N·m/rad.
     """
-    bending = bending_simulation(model=model)
+    bending = bending_simulation(
+        model=model,
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
+        region_loads_n=BENDING_REGION_LOADS_N,
+    )
     torsion = torsion_simulation(
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
         model=model,
         name="fixed_torque_torsion",
         force_per_side_n=5_000.0 / axle_spacing_m(model=model, axle=FRONT_AXLE),
@@ -162,6 +177,8 @@ def test_reference_simulation_rejects_near_zero_twist() -> None:
     """Reject a twist too small for a useful torque-to-angle ratio."""
     model = build_ladder(geometry=reference_ladder_geometry(), material=TEST_STEEL)
     analysis = torsion_simulation(
+        front_axle=FRONT_AXLE,
+        rear_axle=REAR_AXLE,
         model=model,
         name="fixed_torque_torsion",
         force_per_side_n=1e-10 / axle_spacing_m(model=model, axle=FRONT_AXLE),

@@ -5,7 +5,7 @@ from dataclasses import replace
 import pytest
 
 from chassis.models.geometry import RailStation, build_ladder
-from studies import reference_ladder_geometry
+from studies.ev_ladder_frame_bending_torsion import reference_ladder_geometry
 from tests._materials import TEST_STEEL
 
 

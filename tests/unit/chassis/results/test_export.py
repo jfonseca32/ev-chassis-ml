@@ -8,7 +8,12 @@ from chassis.models.geometry import build_ladder
 from chassis.results import CaseResult, LinearResult
 from chassis.results.export import case_rows, write_case_table
 from studies._fixtures import bending_simulation, torsion_simulation
-from studies.reference_ladder import reference_ladder_geometry
+from studies.ev_ladder_frame_bending_torsion import (
+    BENDING_REGION_LOADS_N,
+    FRONT_AXLE,
+    REAR_AXLE,
+    reference_ladder_geometry,
+)
 from tests._materials import TEST_STEEL
 
 
@@ -22,8 +27,19 @@ def test_case_tables_share_model_identity(tmp_path: Path) -> None:
     """
     model = build_ladder(geometry=reference_ladder_geometry(), material=TEST_STEEL)
     simulations = [
-        bending_simulation(model=model),
-        torsion_simulation(model=model, name="torsion", force_per_side_n=1000.0),
+        bending_simulation(
+            model=model,
+            front_axle=FRONT_AXLE,
+            rear_axle=REAR_AXLE,
+            region_loads_n=BENDING_REGION_LOADS_N,
+        ),
+        torsion_simulation(
+            model=model,
+            front_axle=FRONT_AXLE,
+            rear_axle=REAR_AXLE,
+            name="torsion",
+            force_per_side_n=1000.0,
+        ),
     ]
     rows = []
     for simulation in simulations:

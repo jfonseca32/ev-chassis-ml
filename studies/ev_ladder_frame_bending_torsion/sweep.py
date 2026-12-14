@@ -3,6 +3,7 @@
 from contextlib import closing
 from csv import DictReader
 from dataclasses import replace
+from functools import partial
 from hashlib import sha256
 from importlib.metadata import version
 from itertools import cycle, islice
@@ -23,8 +24,13 @@ from chassis.results.export import CaseRow, case_rows, write_case_table
 from chassis.solvers import SolverError, solve_linear
 from studies._case_metrics import case_responses, torsion_responses
 from studies._fixtures import bending_simulation, torsion_simulation
+from studies.ev_ladder_frame_bending_torsion import (
+    BENDING_REGION_LOADS_N,
+    FRONT_AXLE,
+    REAR_AXLE,
+    reference_ladder_geometry,
+)
 from studies.materials import CatalogEntry
-from studies.reference_ladder import reference_ladder_geometry
 
 # Sample section width and height before thickness. Those dimensions set each
 # tube's admissible wall thickness within the nominal bounds below.
@@ -185,11 +191,20 @@ def solve_design(dimensions: dict[str, float], entry: CatalogEntry) -> list[Case
     # The force pair makes a roll moment equal to one force times the track
     # Separate simulations attach the appropriate restraints to the same model
     force_per_side_n = TORQUE_NM / geometry.centerline_spacing_m
-    bending = solve_linear(bending_simulation(model=model))
+    bending = solve_linear(
+        bending_simulation(
+            model=model,
+            front_axle=FRONT_AXLE,
+            rear_axle=REAR_AXLE,
+            region_loads_n=BENDING_REGION_LOADS_N,
+        )
+    )
     torsion = solve_linear(
         torsion_simulation(
             model=model,
             name=CASE_NAMES[1],
+            front_axle=FRONT_AXLE,
+            rear_axle=REAR_AXLE,
             force_per_side_n=force_per_side_n,
         )
     )
@@ -206,7 +221,9 @@ def solve_design(dimensions: dict[str, float], entry: CatalogEntry) -> list[Case
         *case_rows(
             torsion,
             inputs={**inputs, "applied_roll_torque_nm": TORQUE_NM},
-            metrics=torsion_responses,
+            metrics=partial(
+                torsion_responses, front_axle=FRONT_AXLE, rear_axle=REAR_AXLE
+            ),
         ),
     ]
 
@@ -255,7 +272,6 @@ def run_sweep(
             root / "studies/_fixtures.py",
             root / "studies/_case_metrics.py",
             root / "studies/materials.py",
-            root / "studies/reference_ladder.py",
             root / "uv.lock",
         ]
     ):
