@@ -4,6 +4,8 @@ This project investigates how accurately machine learning models can predict
 the structural response of an EV ladder-frame chassis. PyNite beam simulations
 provide the training targets for static bending and torsion.
 
+[Read the full technical report](docs/EV_Chassis_ML_Report.pdf)
+
 Models use the right-handed FLU frame (+X forward, +Y left, +Z up).
 See the [PyNite model notes](docs/pynite.md) for modeling conventions.
 See the [reference ladder geometry](docs/reference-model.md) for the CAD
